@@ -5,8 +5,17 @@
     <link>https://docs.shani.dev/</link>
     <description>Comprehensive technical documentation for Shanios — the immutable Linux OS.</description>
     <language>en-IN</language>
-    <lastBuildDate>Sun, 22 Nov 2026 17:14:33 GMT</lastBuildDate>
+    <lastBuildDate>Thu, 03 Dec 2026 16:11:22 GMT</lastBuildDate>
     <atom:link href="https://docs.shani.dev/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Dracut Initramfs Module</title>
+      <link>https://docs.shani.dev/doc/arch/dracut-module/</link>
+      <guid isPermaLink="true">https://docs.shani.dev/doc/arch/dracut-module/</guid>
+      <description>Shanios ships a custom dracut module (99shanios) that adds three hooks to the initramfs. These hooks implement the two features that require early-boot acc…</description>
+      <pubDate>Thu, 03 Dec 2026 00:00:00 GMT</pubDate>
+      <category>Architecture</category>
+      <author>Shrinivas Kumbhar</author>
+    </item>
     <item>
       <title>FAQ</title>
       <link>https://docs.shani.dev/doc/faq/</link>
@@ -138,15 +147,6 @@
       <link>https://docs.shani.dev/doc/arch/build-pipeline/</link>
       <guid isPermaLink="true">https://docs.shani.dev/doc/arch/build-pipeline/</guid>
       <description>Shanios images are produced by a multi-stage build pipeline that takes a package list, an overlay filesystem, and a profile-specific customization script, …</description>
-      <pubDate>Fri, 28 Aug 2026 00:00:00 GMT</pubDate>
-      <category>Architecture</category>
-      <author>Shrinivas Kumbhar</author>
-    </item>
-    <item>
-      <title>Dracut Initramfs Module</title>
-      <link>https://docs.shani.dev/doc/arch/dracut-module/</link>
-      <guid isPermaLink="true">https://docs.shani.dev/doc/arch/dracut-module/</guid>
-      <description>Shanios ships a custom dracut module (99shanios) that adds three hooks to the initramfs. These hooks implement the two features that require early-boot acc…</description>
       <pubDate>Fri, 28 Aug 2026 00:00:00 GMT</pubDate>
       <category>Architecture</category>
       <author>Shrinivas Kumbhar</author>

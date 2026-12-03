@@ -1,7 +1,7 @@
 ---
 title: Dracut Initramfs Module
 section: Architecture
-updated: 2026-08-28
+updated: 2026-12-03
 ---
 
 # Dracut Initramfs Module
@@ -13,7 +13,8 @@ Shanios ships a custom dracut module (`99shanios`) that adds three hooks to the 
 ## Module Location
 
 ```
-/usr/lib/dracut/modules.d/99shanios/
+/usr/lib/dracut/modules.d/99shanios/   (shipped by the shani-deploy package;
+│                                       source: shani-deploy/dracut/99shanios)
 ├── module-setup.sh              ← declares hooks and binaries
 ├── shanios-boot-failure-hook.sh ← pre-mount (priority 90)
 ├── shanios-overlay-etc.sh       ← pre-pivot (priority 50)
@@ -127,6 +128,60 @@ Boot attempt
        └─ check-boot-failure.timer (OnBootSec=15m)
             └─ if boot_in_progress && ! boot-ok → writes /data/boot_failure
 ```
+
+---
+
+## The `99shanios-splash` module (boot splash + touch OSK)
+
+A second dracut module lives beside `99shanios` (which shani-deploy ships) under
+`/usr/lib/dracut/modules.d/99shanios-splash/`. It is shipped by the
+`shani-splash` package (its own repo), not the image overlay, and
+`shani-dracut.conf` names it in `add_dracutmodules`. A profile that uses the
+shared overlay without the package fails its dracut run, so every desktop
+profile lists `shani-splash`; the server profile does not.
+
+It keeps Plymouth and adds a generated script theme, `shani-osk`, in
+shani-shell's colours and Inter. The same theme is the real root's Plymouth
+theme, so the boot, the LUKS prompt, shutdown and reboot all look the same. The
+theme's logo is the UKI firmware splash (`splash-shani.bmp`) at the same size
+and position, on the same flat black, so Plymouth taking over from systemd-stub
+changes nothing but the spinner. The passphrase card is the greeter's card.
+
+| File | Purpose |
+|------|---------|
+| `module-setup.sh` | Installs the helper, `libxkbcommon` and XKB data, the theme and logo, `plymouth/script.so`, `plymouthd.conf`, and the units. Links Inter as `/usr/share/fonts/Plymouth.ttf`, because the initramfs only has the freetype label plugin. Adds `uinput`, HID multitouch, Wacom and every touchscreen driver |
+| `plymouthd.conf` | `Theme=shani-osk` for the initramfs copy |
+| `shanios-osk-generate.service` | Runs `shanios-osk --generate` before `plymouth-start.service` to write `/run/shanios-osk/` (script and PNGs), then starts `--serve` in the background |
+| `plymouth-start.service.d/` | Orders Plymouth after the generator and adds `--ignore-serial-consoles` |
+
+On the real root, the package adds `shanios-osk-theme.service` (generates the
+theme for shutdown if the initramfs did not), `shanios-osk-serve.path` (starts
+the OSK for a password prompt asked after switch-root, such as gamescope's), and
+a `plymouth-quit.service` drop-in that quits with `--retain-splash` when a
+display manager is enabled, so no text console shows between the splash and
+the login screen.
+
+`/usr/lib/shanios/shanios-osk` is built from `src/shanios-osk.c` in shani-splash
+with `libxkbcommon`:
+
+- `--generate` lays out the keyboard from the active XKB layout. Every physical
+  key keeps its place, and every label is resolved per evdev code and level
+  (Shift, Caps, AltGr; dead keys show their accent).
+- `--serve` reads a touchscreen, then a tablet, then a mouse, and injects keys
+  through uinput. It types only while a request in `/run/systemd/ask-password`
+  is pending **and** `plymouth --ping` answers, so taps never reach a desktop
+  session.
+- `--layout W H` prints the key centres for a screen size; the testbed's OSK
+  robot reads it.
+
+The script has no pointer input, so the helper drives it with
+`plymouth display-message` control strings: `OSKS0/1` (show or hide the
+keyboard), `OSKB0/1` (a pointer exists), `OSKMscA` (Shift, Caps, AltGr),
+`OSKPnnn` (key flash), and `OSKCxxxxxyyyyy` (cursor position).
+
+Boot progress and unit names are not shown. Escape shows the console log in
+the theme colours. Recovery and auto-rollback put their message on the splash
+before rebooting.
 
 ---
 

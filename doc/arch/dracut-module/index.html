@@ -28,7 +28,7 @@
   <meta name="twitter:description" id="tw-desc"  content="Shanios ships a custom dracut module (99shanios) that adds three hooks to the initramfs. These hooks implement the two features that require early-boot acc…">
   <meta name="twitter:image"       id="tw-image" content="https://shani.dev/assets/images/gnome-screenshot.jpg">
 
-  <script type="application/ld+json" id="ld-doc">{"@context":"https://schema.org","@type":"TechArticle","headline":"Dracut Initramfs Module","description":"Shanios ships a custom dracut module (99shanios) that adds three hooks to the initramfs. These hooks implement the two features that require early-boot acc…","url":"https://docs.shani.dev/doc/arch/dracut-module/","datePublished":"2026-08-28T00:00:00.000Z","dateModified":"2026-08-28T00:00:00.000Z","author":{"@type":"Person","name":"Shrinivas Kumbhar"},"publisher":{"@type":"Organization","name":"Shanios Docs","logo":{"@type":"ImageObject","url":"https://shani.dev/assets/images/logo.svg"}},"image":"https://shani.dev/assets/images/gnome-screenshot.jpg","isPartOf":{"@type":"WebSite","name":"Shanios Docs","url":"https://docs.shani.dev"}}</script>
+  <script type="application/ld+json" id="ld-doc">{"@context":"https://schema.org","@type":"TechArticle","headline":"Dracut Initramfs Module","description":"Shanios ships a custom dracut module (99shanios) that adds three hooks to the initramfs. These hooks implement the two features that require early-boot acc…","url":"https://docs.shani.dev/doc/arch/dracut-module/","datePublished":"2026-12-03T00:00:00.000Z","dateModified":"2026-12-03T00:00:00.000Z","author":{"@type":"Person","name":"Shrinivas Kumbhar"},"publisher":{"@type":"Organization","name":"Shanios Docs","logo":{"@type":"ImageObject","url":"https://shani.dev/assets/images/logo.svg"}},"image":"https://shani.dev/assets/images/gnome-screenshot.jpg","isPartOf":{"@type":"WebSite","name":"Shanios Docs","url":"https://docs.shani.dev"}}</script>
   <script type="application/ld+json" id="ld-breadcrumb">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Shanios Docs","item":"https://docs.shani.dev/"},{"@type":"ListItem","position":2,"name":"Dracut Initramfs Module","item":"https://docs.shani.dev/doc/arch/dracut-module/"}]}</script>
 
   <link rel="alternate" type="application/rss+xml" title="Shanios Docs Feed" href="/feed.xml">
@@ -227,7 +227,7 @@
         <h1 class="doc-title">Dracut Initramfs Module</h1>
         <div class="doc-meta">
           <span class="doc-meta__badge">Architecture</span>
-          <span><i class="fa-regular fa-clock"></i> 2026-08-28</span>
+          <span><i class="fa-regular fa-clock"></i> 2026-12-03</span>
         </div>
       </div>
       <div class="prose"><p>Shanios ships a custom dracut module (<code>99shanios</code>) that adds three hooks to the initramfs. These hooks implement the two features that require early-boot access before the root filesystem is available to userspace: <strong>boot failure detection</strong> and <strong><code>/etc</code> OverlayFS mounting</strong>.</p>
@@ -317,6 +317,23 @@
        │
        └─ check-boot-failure.timer (OnBootSec=15m)
             └─ if boot_in_progress &amp;&amp; ! boot-ok → writes /data/boot_failure</code></pre>
+<hr>
+<h2 id="the-99shanios-splash-module-boot-splash-touch-osk">The <code>99shanios-splash</code> module (boot splash + touch OSK)</h2>
+<p>A second dracut module lives beside <code>99shanios</code> under <code>/usr/lib/dracut/modules.d/99shanios-splash/</code>. It is shipped by the <code>shani-splash</code> package (its own repo), not the image overlay, and <code>shani-dracut.conf</code> names it in <code>add_dracutmodules</code>. A profile that uses the shared overlay without the package fails its dracut run, so every desktop profile lists <code>shani-splash</code>; the server profile does not.</p>
+<p>It keeps Plymouth and adds a generated script theme, <code>shani-osk</code>, in shani-shell's colours and Inter. The same theme is the real root's Plymouth theme, so the boot, the LUKS prompt, shutdown and reboot all look the same. The theme's logo is the UKI firmware splash (<code>splash-shani.bmp</code>) at the same size and position, on the same flat black, so Plymouth taking over from systemd-stub changes nothing but the spinner. The passphrase card is the greeter's card.</p>
+<table><thead><tr><th>File</th><th>Purpose</th></tr></thead><tbody><tr><td><code>module-setup.sh</code></td><td>Installs the helper, <code>libxkbcommon</code> and XKB data, the theme and logo, <code>plymouth/script.so</code>, <code>plymouthd.conf</code>, and the units. Links Inter as <code>/usr/share/fonts/Plymouth.ttf</code>, because the initramfs only has the freetype label plugin. Adds <code>uinput</code>, HID multitouch, Wacom and every touchscreen driver</td></tr><tr><td><code>plymouthd.conf</code></td><td><code>Theme=shani-osk</code> for the initramfs copy</td></tr><tr><td><code>shanios-osk-generate.service</code></td><td>Runs <code>shanios-osk --generate</code> before <code>plymouth-start.service</code> to write <code>/run/shanios-osk/</code> (script and PNGs), then starts <code>--serve</code> in the background</td></tr><tr><td><code>plymouth-start.service.d/</code></td><td>Orders Plymouth after the generator and adds <code>--ignore-serial-consoles</code></td></tr></tbody></table>
+<p>On the real root, the package adds <code>shanios-osk-theme.service</code> (generates the theme for shutdown if the initramfs did not), <code>shanios-osk-serve.path</code> (starts the OSK for a password prompt asked after switch-root, such as gamescope's), and a <code>plymouth-quit.service</code> drop-in that quits with <code>--retain-splash</code> when a display manager is enabled, so no text console shows between the splash and the login screen.</p>
+<p><code>/usr/lib/shanios/shanios-osk</code> is built from <code>src/shanios-osk.c</code> in shani-splash with <code>libxkbcommon</code>:</p>
+<ul>
+<li><code>--generate</code> lays out the keyboard from the active XKB layout. Every physical</li>
+<p>key keeps its place, and every label is resolved per evdev code and level (Shift, Caps, AltGr; dead keys show their accent).</p>
+<li><code>--serve</code> reads a touchscreen, then a tablet, then a mouse, and injects keys</li>
+<p>through uinput. It types only while a request in <code>/run/systemd/ask-password</code> is pending <strong>and</strong> <code>plymouth --ping</code> answers, so taps never reach a desktop session.</p>
+<li><code>--layout W H</code> prints the key centres for a screen size; the testbed's OSK</li>
+<p>robot reads it.</p>
+</ul>
+<p>The script has no pointer input, so the helper drives it with <code>plymouth display-message</code> control strings: <code>OSKS0/1</code> (show or hide the keyboard), <code>OSKB0/1</code> (a pointer exists), <code>OSKMscA</code> (Shift, Caps, AltGr), <code>OSKPnnn</code> (key flash), and <code>OSKCxxxxxyyyyy</code> (cursor position).</p>
+<p>Boot progress and unit names are not shown. Escape shows the console log in the theme colours. Recovery and auto-rollback put their message on the splash before rebooting.</p>
 <hr>
 <h2 id="rebuilding-the-module">Rebuilding the Module</h2>
 <p>The module is rebuilt automatically by every <code>shani-deploy</code> run and every <code>gen-efi configure</code> call. To rebuild manually:</p>

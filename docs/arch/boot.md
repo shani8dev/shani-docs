@@ -163,11 +163,43 @@ After login, the Shani Cassini agent reads this boot state through `shani-deploy
 
 If full-disk encryption is enabled, the initramfs unlocks the LUKS2 container before mounting the Btrfs partition:
 
-- **Manual:** Plymouth passphrase prompt (keyboard layout from `rd.vconsole.keymap`)
+- **Manual:** Plymouth passphrase prompt (keyboard layout from `/etc/vconsole.conf`)
 - **TPM2 auto-unlock:** `systemd-cryptenroll` binds the key to PCR values; no passphrase required if the boot chain is unmodified
 - **Recovery:** Boot from USB → `cryptsetup open /dev/sdXY shani_root` → mount and repair
 
 The initramfs includes `/etc/crypttab` (via `dracut.conf.d/99-crypt-key.conf`) so the LUKS device is known at early-boot time.
+
+### Touchscreen keyboard at the unlock prompt
+
+Desktop images also ship a small on-screen keyboard for touch-only machines. The
+`99shanios-splash` dracut module installs a generated Plymouth script theme and
+`/usr/lib/shanios/shanios-osk`, which:
+
+1. Reads `XKBLAYOUT`/`XKBMODEL`/`XKBVARIANT`/`XKBOPTIONS` from `/etc/vconsole.conf`
+   and builds the same libxkbcommon keymap Plymouth uses.
+2. Writes `/run/shanios-osk/generated.script` before `plymouth-start.service`, so
+   the theme draws only keys the active layout can produce, in that layout's
+   real Unicode characters.
+3. Watches a direct-touch device and injects the matching evdev keycodes through
+   `/dev/uinput` while a password request is pending in `/run/systemd/ask-password`.
+4. Watches an evdev mouse/touchscreen, draws a cursor, and sends the generated
+   theme `OSKXA…OSKXP / OSKYA…OSKYP` cursor updates or `OSKS0/1` OSK visibility changes through
+   `plymouth display-message`.
+
+The theme includes the usual boot splash pieces: logo, spinner, progress bar,
+system-update messages, keyboard-layout indicator and a fade-out at the end.
+Physical keyboards keep working, and Escape still drops to the console prompt.
+
+The theme also shows an **OSK** button in the top right corner. With a mouse,
+click the button to toggle the keyboard, then click a key to type it. With a
+touchscreen, a tap on the lower third of the screen types directly; the button
+is not needed there because touch taps already map to keys.
+
+Notes:
+- `plymouth.enable=0` or `rd.plymouth=0` disables both units.
+- Non-Latin layouts are supported; Level 5 keys are not shown, and compose/dead
+  key sequences are not handled by the first version.
+- The server profile masks all `plymouth-*.service` and does not run the OSK.
 
 ## Checking Boot State
 

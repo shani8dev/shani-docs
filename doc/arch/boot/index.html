@@ -325,11 +325,32 @@ resume_offset=&lt;offset&gt;               # from `btrfs inspect-internal map-sw
 <h2 id="luks2-unlock">LUKS2 Unlock</h2>
 <p>If full-disk encryption is enabled, the initramfs unlocks the LUKS2 container before mounting the Btrfs partition:</p>
 <ul>
-<li><strong>Manual:</strong> Plymouth passphrase prompt (keyboard layout from <code>rd.vconsole.keymap</code>)</li>
+<li><strong>Manual:</strong> Plymouth passphrase prompt (keyboard layout from <code>/etc/vconsole.conf</code>)</li>
 <li><strong>TPM2 auto-unlock:</strong> <code>systemd-cryptenroll</code> binds the key to PCR values; no passphrase required if the boot chain is unmodified</li>
 <li><strong>Recovery:</strong> Boot from USB → <code>cryptsetup open /dev/sdXY shani_root</code> → mount and repair</li>
 </ul>
 <p>The initramfs includes <code>/etc/crypttab</code> (via <code>dracut.conf.d/99-crypt-key.conf</code>) so the LUKS device is known at early-boot time.</p>
+<h3 id="touchscreen-keyboard-at-the-unlock-prompt">Touchscreen keyboard at the unlock prompt</h3>
+<p>Desktop images also ship a small on-screen keyboard for touch-only machines. The <code>99shanios-splash</code> dracut module installs a generated Plymouth script theme and <code>/usr/lib/shanios/shanios-osk</code>, which:</p>
+<ol>
+<li>Reads <code>XKBLAYOUT</code>/<code>XKBMODEL</code>/<code>XKBVARIANT</code>/<code>XKBOPTIONS</code> from <code>/etc/vconsole.conf</code></li>
+<p>and builds the same libxkbcommon keymap Plymouth uses.</p>
+<li>Writes <code>/run/shanios-osk/generated.script</code> before <code>plymouth-start.service</code>, so</li>
+<p>the theme draws only keys the active layout can produce, in that layout's real Unicode characters.</p>
+<li>Watches a direct-touch device and injects the matching evdev keycodes through</li>
+<p><code>/dev/uinput</code> while a password request is pending in <code>/run/systemd/ask-password</code>.</p>
+<li>Watches an evdev mouse/touchscreen, draws a cursor, and sends the generated</li>
+<p>theme <code>OSKXA…OSKXP / OSKYA…OSKYP</code> cursor updates or <code>OSKS0/1</code> OSK visibility changes through <code>plymouth display-message</code>.</p>
+</ol>
+<p>The theme includes the usual boot splash pieces: logo, spinner, progress bar, system-update messages, keyboard-layout indicator and a fade-out at the end. Physical keyboards keep working, and Escape still drops to the console prompt.</p>
+<p>The theme also shows an <strong>OSK</strong> button in the top right corner. With a mouse, click the button to toggle the keyboard, then click a key to type it. With a touchscreen, a tap on the lower third of the screen types directly; the button is not needed there because touch taps already map to keys.</p>
+<p>Notes:</p>
+<ul>
+<li><code>plymouth.enable=0</code> or <code>rd.plymouth=0</code> disables both units.</li>
+<li>Non-Latin layouts are supported; Level 5 keys are not shown, and compose/dead</li>
+<p>key sequences are not handled by the first version.</p>
+<li>The server profile masks all <code>plymouth-*.service</code> and does not run the OSK.</li>
+</ul>
 <h2 id="checking-boot-state">Checking Boot State</h2>
 <pre><code class="language-bash"># Which slot am I running?
 cat /data/current-slot

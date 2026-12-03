@@ -238,7 +238,7 @@
 <hr>
 <h2 id="podman-default-runtime">Podman (Default Runtime)</h2>
 <p>Podman is the default daemonless, rootless container runtime. Its CLI is identical to Docker's. <code>podman.socket</code> is socket-activated at boot. The <code>podman-docker</code> drop-in is pre-installed — existing <code>docker</code> commands work without modification.</p>
-<p><strong>Pods</strong> (pre-installed on every edition) provides a graphical interface for managing containers, images, volumes, and networks.</p>
+<p><strong>Pods</strong> (pre-installed on the GNOME, KDE Plasma and COSMIC editions) provides a graphical interface for managing containers, images, volumes, and networks. On the niri edition the shell's own <strong>Containers</strong> app does this job, alongside your Distrobox toolboxes.</p>
 <h3 id="basic-commands">Basic Commands</h3>
 <pre><code class="language-bash"># Pull and run an interactive container
 podman run -it --rm ubuntu:24.04 bash

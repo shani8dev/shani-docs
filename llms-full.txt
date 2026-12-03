@@ -173,11 +173,43 @@ After login, the Shani Cassini agent reads this boot state through `shani-deploy
 
 If full-disk encryption is enabled, the initramfs unlocks the LUKS2 container before mounting the Btrfs partition:
 
-- **Manual:** Plymouth passphrase prompt (keyboard layout from `rd.vconsole.keymap`)
+- **Manual:** Plymouth passphrase prompt (keyboard layout from `/etc/vconsole.conf`)
 - **TPM2 auto-unlock:** `systemd-cryptenroll` binds the key to PCR values; no passphrase required if the boot chain is unmodified
 - **Recovery:** Boot from USB → `cryptsetup open /dev/sdXY shani_root` → mount and repair
 
 The initramfs includes `/etc/crypttab` (via `dracut.conf.d/99-crypt-key.conf`) so the LUKS device is known at early-boot time.
+
+### Touchscreen keyboard at the unlock prompt
+
+Desktop images also ship a small on-screen keyboard for touch-only machines. The
+`99shanios-splash` dracut module installs a generated Plymouth script theme and
+`/usr/lib/shanios/shanios-osk`, which:
+
+1. Reads `XKBLAYOUT`/`XKBMODEL`/`XKBVARIANT`/`XKBOPTIONS` from `/etc/vconsole.conf`
+   and builds the same libxkbcommon keymap Plymouth uses.
+2. Writes `/run/shanios-osk/generated.script` before `plymouth-start.service`, so
+   the theme draws only keys the active layout can produce, in that layout's
+   real Unicode characters.
+3. Watches a direct-touch device and injects the matching evdev keycodes through
+   `/dev/uinput` while a password request is pending in `/run/systemd/ask-password`.
+4. Watches an evdev mouse/touchscreen, draws a cursor, and sends the generated
+   theme `OSKXA…OSKXP / OSKYA…OSKYP` cursor updates or `OSKS0/1` OSK visibility changes through
+   `plymouth display-message`.
+
+The theme includes the usual boot splash pieces: logo, spinner, progress bar,
+system-update messages, keyboard-layout indicator and a fade-out at the end.
+Physical keyboards keep working, and Escape still drops to the console prompt.
+
+The theme also shows an **OSK** button in the top right corner. With a mouse,
+click the button to toggle the keyboard, then click a key to type it. With a
+touchscreen, a tap on the lower third of the screen types directly; the button
+is not needed there because touch taps already map to keys.
+
+Notes:
+- `plymouth.enable=0` or `rd.plymouth=0` disables both units.
+- Non-Latin layouts are supported; Level 5 keys are not shown, and compose/dead
+  key sequences are not handled by the first version.
+- The server profile masks all `plymouth-*.service` and does not run the OSK.
 
 ## Checking Boot State
 
@@ -530,7 +562,7 @@ Both use AWS OIDC for authentication (no long-lived keys).
 # Dracut Initramfs Module
 
 URL: https://docs.shani.dev/doc/arch/dracut-module/
-Updated: 2026-08-28
+Updated: 2026-12-03
 
 Shanios ships a custom dracut module (99shanios) that adds three hooks to the initramfs. These hooks implement the two features that require early-boot acc…
 
@@ -657,6 +689,60 @@ Boot attempt
        └─ check-boot-failure.timer (OnBootSec=15m)
             └─ if boot_in_progress && ! boot-ok → writes /data/boot_failure
 ```
+
+---
+
+## The `99shanios-splash` module (boot splash + touch OSK)
+
+A second dracut module lives beside `99shanios` under
+`/usr/lib/dracut/modules.d/99shanios-splash/`. It is shipped by the
+`shani-splash` package (its own repo), not the image overlay, and
+`shani-dracut.conf` names it in `add_dracutmodules`. A profile that uses the
+shared overlay without the package fails its dracut run, so every desktop
+profile lists `shani-splash`; the server profile does not.
+
+It keeps Plymouth and adds a generated script theme, `shani-osk`, in
+shani-shell's colours and Inter. The same theme is the real root's Plymouth
+theme, so the boot, the LUKS prompt, shutdown and reboot all look the same. The
+theme's logo is the UKI firmware splash (`splash-shani.bmp`) at the same size
+and position, on the same flat black, so Plymouth taking over from systemd-stub
+changes nothing but the spinner. The passphrase card is the greeter's card.
+
+| File | Purpose |
+|------|---------|
+| `module-setup.sh` | Installs the helper, `libxkbcommon` and XKB data, the theme and logo, `plymouth/script.so`, `plymouthd.conf`, and the units. Links Inter as `/usr/share/fonts/Plymouth.ttf`, because the initramfs only has the freetype label plugin. Adds `uinput`, HID multitouch, Wacom and every touchscreen driver |
+| `plymouthd.conf` | `Theme=shani-osk` for the initramfs copy |
+| `shanios-osk-generate.service` | Runs `shanios-osk --generate` before `plymouth-start.service` to write `/run/shanios-osk/` (script and PNGs), then starts `--serve` in the background |
+| `plymouth-start.service.d/` | Orders Plymouth after the generator and adds `--ignore-serial-consoles` |
+
+On the real root, the package adds `shanios-osk-theme.service` (generates the
+theme for shutdown if the initramfs did not), `shanios-osk-serve.path` (starts
+the OSK for a password prompt asked after switch-root, such as gamescope's), and
+a `plymouth-quit.service` drop-in that quits with `--retain-splash` when a
+display manager is enabled, so no text console shows between the splash and
+the login screen.
+
+`/usr/lib/shanios/shanios-osk` is built from `src/shanios-osk.c` in shani-splash
+with `libxkbcommon`:
+
+- `--generate` lays out the keyboard from the active XKB layout. Every physical
+  key keeps its place, and every label is resolved per evdev code and level
+  (Shift, Caps, AltGr; dead keys show their accent).
+- `--serve` reads a touchscreen, then a tablet, then a mouse, and injects keys
+  through uinput. It types only while a request in `/run/systemd/ask-password`
+  is pending **and** `plymouth --ping` answers, so taps never reach a desktop
+  session.
+- `--layout W H` prints the key centres for a screen size; the testbed's OSK
+  robot reads it.
+
+The script has no pointer input, so the helper drives it with
+`plymouth display-message` control strings: `OSKS0/1` (show or hide the
+keyboard), `OSKB0/1` (a pointer exists), `OSKMscA` (Shift, Caps, AltGr),
+`OSKPnnn` (key flash), and `OSKCxxxxxyyyyy` (cursor position).
+
+Boot progress and unit names are not shown. Escape shows the console log in
+the theme colours. Recovery and auto-rollback put their message on the splash
+before rebooting.
 
 ---
 
@@ -53021,7 +53107,7 @@ All subvolumes survive every OS update and atomic rollback untouched.
 
 Podman is the default daemonless, rootless container runtime. Its CLI is identical to Docker's. `podman.socket` is socket-activated at boot. The `podman-docker` drop-in is pre-installed — existing `docker` commands work without modification.
 
-**Pods** (pre-installed on every edition) provides a graphical interface for managing containers, images, volumes, and networks.
+**Pods** (pre-installed on the GNOME, KDE Plasma and COSMIC editions) provides a graphical interface for managing containers, images, volumes, and networks. On the niri edition the shell's own **Containers** app does this job, alongside your Distrobox toolboxes.
 
 ### Basic Commands
 
@@ -53473,7 +53559,7 @@ Distrobox is the recommended way to run software that requires traditional packa
 
 Distrobox is the recommended way to run software that requires traditional package managers on Shanios. It creates a full mutable Linux container (Ubuntu, Fedora, Arch, etc.) with seamless desktop integration — your home directory, display, audio, GPU, and USB devices are all available inside. Container data lives in the `@containers` Btrfs subvolume and survives every OS update and rollback untouched.
 
-**BoxBuddy** (pre-installed on both GNOME and KDE editions) provides a graphical interface for creating and managing Distrobox containers without the terminal — open it from your application launcher.
+**BoxBuddy** (pre-installed on the GNOME, KDE Plasma and COSMIC editions) provides a graphical interface for creating and managing Distrobox containers without the terminal — open it from your application launcher. On the niri edition the shell's **Containers** app creates, opens, upgrades and removes toolboxes and puts their apps in your launcher.
 
 ## Creating a Container
 

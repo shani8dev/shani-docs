@@ -34,7 +34,7 @@
     "title": "Dracut Initramfs Module",
     "section": "Architecture",
     "description": "Shanios ships a custom dracut module (99shanios) that adds three hooks to the initramfs. These hooks implement the two features that require early-boot acc…",
-    "updated": "2026-08-28",
+    "updated": "2026-12-03",
     "order": 999,
     "draft": false,
     "keywords": ""
