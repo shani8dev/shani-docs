@@ -50,6 +50,35 @@ H1_RE = re.compile(r"<h1[\s>]")
 DESCRIPTION_RE = re.compile(r'<meta\s+name="description"[^>]*content="([^"]*)"')
 
 
+# An old address (redirects.json): a page that only sends the reader on. The
+# rules for real pages (own title, description, breadcrumb, CSP) do not apply;
+# these do: canonical, refresh and link name the same page, and it exists.
+REFRESH_RE = re.compile(r'<meta http-equiv="refresh" content="0; url=([^"]+)"')
+CANONICAL_RE = re.compile(r'<link rel="canonical" href="https://docs\.shani\.dev([^"]+)"')
+
+
+def parses(html):
+    parser = html5lib.HTMLParser(strict=False)
+    parser.parse(html)
+    return not parser.errors
+
+
+def redirect_problem(html):
+    """None when the redirect is sound, otherwise what is wrong with it."""
+    to = REFRESH_RE.search(html).group(1)
+    canonical = CANONICAL_RE.search(html)
+    if not canonical or canonical.group(1) != to:
+        return f"canonical does not match the refresh target {to}"
+    if f'<a href="{to}">' not in html:
+        return f"no plain link to {to}"
+    target = os.path.join(ROOT, to.strip("/"), "index.html")
+    if not os.path.isfile(target):
+        return f"{to} does not exist"
+    if REFRESH_RE.search(open(target, encoding="utf-8").read()):
+        return f"{to} is itself a redirect"
+    return None
+
+
 def pages():
     found = sorted(glob.glob(os.path.join(ROOT, "doc", "**", "index.html"), recursive=True))
     for extra in ("index.html", "404.html"):
@@ -65,6 +94,22 @@ def main():
         print("check-html: no generated pages found - run `node generate-manifest.js` first",
               file=sys.stderr)
         return 1
+
+    redirects = {}
+    for f in files:
+        with open(f, encoding="utf-8") as fh:
+            html = fh.read()
+        if REFRESH_RE.search(html):
+            redirects[f] = html
+    files = [f for f in files if f not in redirects]
+    bad_redirects = 0
+    for f, html in redirects.items():
+        problem = redirect_problem(html)
+        if not problem and (CONTROL_RE.search(html) or not parses(html)):
+            problem = "not valid HTML"
+        if problem:
+            bad_redirects += 1
+            print(f"BAD REDIRECT  {os.path.relpath(f, ROOT)}: {problem}")
 
     parse_problems = collections.defaultdict(list)
     control = []
@@ -200,10 +245,12 @@ def main():
           f"{len(dupe_desc)} shared description(s), "
           f"{len(no_desc)} without description, "
           f"{len(no_crumb)} without BreadcrumbList, "
-          f"{len(no_csp)} without CSP")
+          f"{len(no_csp)} without CSP; "
+          f"{len(redirects)} redirects, {bad_redirects} bad")
 
     bad = (errored or control or dupes or untitled
-           or multi_h1 or dupe_desc or no_desc or no_crumb or no_csp)
+           or multi_h1 or dupe_desc or no_desc or no_crumb or no_csp
+           or bad_redirects)
     if bad:
         print("\nHTML validation FAILED", file=sys.stderr)
         return 1
