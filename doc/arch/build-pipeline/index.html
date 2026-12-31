@@ -242,12 +242,9 @@
 <h3 id="1-base-image-build-base-imagesh">1. Base Image (<code>build-base-image.sh</code>)</h3>
 <p>The core stage. Creates a Btrfs subvolume, pacstraps the package list from <code>image_profiles/&lt;profile&gt;/Packages-{Base,Desktop,Extras}</code>, applies the shared overlay (base configs, systemd units), then runs the profile-specific customization script:</p>
 <ul>
-<li><code>niri-customization.sh</code> — sets up the niri session with Shani Shell and its greeter</li>
-<li><code>gnome-customization.sh</code> — enables GNOME services, installs GNOME-specific Flatpaks</li>
-<li><code>plasma-customization.sh</code> — enables KDE services, Kvantum theme override</li>
-<li><code>cosmic-customization.sh</code> — enables COSMIC services</li>
-<li><code>gamescope-customization.sh</code> — the gaming console session</li>
-<li><code>kiosk-customization.sh</code> — enables Cage + labwc, configures unattended GDM autologin, mounts tmpfs home</li>
+<li><code>niri-customization.sh</code>, <code>gnome-customization.sh</code>, <code>plasma-customization.sh</code>, <code>cosmic-customization.sh</code> — empty placeholders; each desktop's services, settings and Flatpak list come from its <code>shani-desktop-*</code> package and the profile's package and Flatpak lists</li>
+<li><code>gamescope-customization.sh</code> — prepares the console image: pre-downloads the Steam client bootstrap so the first launch does not have to (the console's own contents live in <code>shani-desktop-gamescope</code>)</li>
+<li><code>kiosk-customization.sh</code> — wires the ephemeral-home units into <code>sysinit.target</code> and enables GDM, whose autologin starts the kiosk session</li>
 <li><code>server-customization.sh</code> — enables cloud-init, sshd, firewalld, disables GUI services</li>
 </ul>
 <p>The result is snapshotted as a Btrfs send-stream and compressed with Zstandard.</p>

@@ -46,12 +46,9 @@ build.sh <command> -p <profile>
 
 The core stage. Creates a Btrfs subvolume, pacstraps the package list from `image_profiles/<profile>/Packages-{Base,Desktop,Extras}`, applies the shared overlay (base configs, systemd units), then runs the profile-specific customization script:
 
-- `niri-customization.sh` — sets up the niri session with Shani Shell and its greeter
-- `gnome-customization.sh` — enables GNOME services, installs GNOME-specific Flatpaks
-- `plasma-customization.sh` — enables KDE services, Kvantum theme override
-- `cosmic-customization.sh` — enables COSMIC services
-- `gamescope-customization.sh` — the gaming console session
-- `kiosk-customization.sh` — enables Cage + labwc, configures unattended GDM autologin, mounts tmpfs home
+- `niri-customization.sh`, `gnome-customization.sh`, `plasma-customization.sh`, `cosmic-customization.sh` — empty placeholders; each desktop's services, settings and Flatpak list come from its `shani-desktop-*` package and the profile's package and Flatpak lists
+- `gamescope-customization.sh` — prepares the console image: pre-downloads the Steam client bootstrap so the first launch does not have to (the console's own contents live in `shani-desktop-gamescope`)
+- `kiosk-customization.sh` — wires the ephemeral-home units into `sysinit.target` and enables GDM, whose autologin starts the kiosk session
 - `server-customization.sh` — enables cloud-init, sshd, firewalld, disables GUI services
 
 The result is snapshotted as a Btrfs send-stream and compressed with Zstandard.
