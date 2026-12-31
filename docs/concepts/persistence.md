@@ -6,7 +6,7 @@ updated: 2026-08-28
 
 # Persistence Strategy
 
-Shanios selectively persists data across immutable system updates through bind mounts and dedicated Btrfs subvolumes.
+Shani OS selectively persists data across immutable system updates through bind mounts and dedicated Btrfs subvolumes.
 
 ## Three Categories
 

@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * generate-manifest.js
- * Shanios Docs — FULL generator (manifest + sitemap + PWA + static stubs + drift check)
+ * Shani OS Docs — FULL generator (manifest + sitemap + PWA + static stubs + drift check)
  *
  * What it does:
  *   docs/manifest.json        — metadata index for every .md doc (no bodies)
@@ -429,8 +429,8 @@ const HOME_MARKER_END   = '<!--PRERENDERED-DOCS-END-->';
 const HOME_BLOCK_RE = new RegExp(
   `(?:<div class="content__inner" id="doc-content" role="article">\\s*)?` +
   `${HOME_MARKER_START}[\\s\\S]*?${HOME_MARKER_END}(?:\\s*</div>)?`);
-const SITE_TITLE      = getConfig('SITE_TITLE',      'Shanios Docs');
-const SITE_DESC       = getConfig('SITE_DESCRIPTION','Technical documentation for Shanios.');
+const SITE_TITLE      = getConfig('SITE_TITLE',      'Shani OS Docs');
+const SITE_DESC       = getConfig('SITE_DESCRIPTION','Technical documentation for Shani OS.');
 const AUTHOR          = getConfig('AUTHOR_NAME',     'Shrinivas Kumbhar');
 const LANG            = getConfig('LANG', getConfig('DATE_LOCALE', 'en-IN'));
 const PWA_NAME        = getConfig('PWA_NAME',        SITE_TITLE);
@@ -563,7 +563,7 @@ function buildRedirectStub(toSlug) {
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <title>Moved — Shanios Docs</title>
+  <title>Moved — Shani OS Docs</title>
   <link rel="canonical" href="${abs}">
   <meta http-equiv="refresh" content="0; url=${escHtml(url)}">
   <script>location.replace(${JSON.stringify(url)} + location.hash);</script>
@@ -893,7 +893,7 @@ function checkDrift(docSlugs, navSlugs) {
 
 // ── Build ─────────────────────────────────────────────────────────
 function build() {
-  console.log(`\n  Shanios Docs — generator\n`);
+  console.log(`\n  Shani OS Docs — generator\n`);
 
   if (!fs.existsSync(DOCS_DIR)) {
     console.error(`✗ docs/ directory not found at: ${DOCS_DIR}`);
@@ -1145,7 +1145,7 @@ function absoluteDocLinks(md, slug) {
 // crawlers (GPTBot, ClaudeBot, PerplexityBot, …) can ingest the docs
 // without executing JavaScript.
 function generateLlmsFiles() {
-  const summary = 'Comprehensive technical documentation for Shanios — the immutable Linux OS with atomic blue-green updates. Architecture, installation, networking, security hardening, servers, containers, and troubleshooting reference for every subsystem.';
+  const summary = 'Comprehensive technical documentation for Shani OS — the immutable Linux OS with atomic blue-green updates. Architecture, installation, networking, security hardening, servers, containers, and troubleshooting reference for every subsystem.';
 
   // Group by top-level section (slug prefix), preserving nav order.
   const sections = {};

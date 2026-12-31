@@ -6,16 +6,16 @@ updated: 2026-08-28
 
 # Compliance & Benchmarks
 
-How Shanios maps to common audit frameworks, what is satisfied by construction versus what remains an administrative action, and how to generate evidence for each control area.
+How Shani OS maps to common audit frameworks, what is satisfied by construction versus what remains an administrative action, and how to generate evidence for each control area.
 
-Immutability changes the compliance equation in one specific way: most configuration-management controls exist to detect or prevent drift on a mutable system. On Shanios the OS cannot drift. `/usr` is physically read-only, the running system always corresponds to a GPG-signed image, and every OS change is an atomic, logged slot deployment. Controls that target **system integrity** are satisfied by construction; controls that target **operational process** (access reviews, backup testing, centralised retention) remain yours to run, exactly as on any other distribution.
+Immutability changes the compliance equation in one specific way: most configuration-management controls exist to detect or prevent drift on a mutable system. On Shani OS the OS cannot drift. `/usr` is physically read-only, the running system always corresponds to a GPG-signed image, and every OS change is an atomic, logged slot deployment. Controls that target **system integrity** are satisfied by construction; controls that target **operational process** (access reviews, backup testing, centralised retention) remain yours to run, exactly as on any other distribution.
 
 | Category | Meaning | Owner |
 |---|---|---|
-| Satisfied by design | True of every stock Shanios machine, verifiable on-box with one command | The platform |
+| Satisfied by design | True of every stock Shani OS machine, verifiable on-box with one command | The platform |
 | Admin action | Default is safe but incomplete; site policy must finish the job | You |
 
-The mapping below references benchmark *areas* deliberately at that level of granularity — for example, "the CIS Arch Linux benchmark's boot area" rather than a specific control number. Shanios has not been certified against any scheme; control IDs must be mapped against the exact benchmark revision your auditors use.
+The mapping below references benchmark *areas* deliberately at that level of granularity — for example, "the CIS Arch Linux benchmark's boot area" rather than a specific control number. Shani OS has not been certified against any scheme; control IDs must be mapped against the exact benchmark revision your auditors use.
 
 Using this page in an assessment:
 
@@ -30,7 +30,7 @@ Using this page in an assessment:
 
 Every row below holds on a stock installation with no additional hardening.
 
-| Benchmark area | Shanios default | Evidence command |
+| Benchmark area | Shani OS default | Evidence command |
 |---|---|---|
 | Filesystem integrity (CIS Arch Linux benchmark — filesystem area) | `/usr` mounted read-only, even for root; IMA/EVM listed in the LSM stack (no policy shipped, runtime measurement not enabled) | `findmnt /` ; `cat /sys/kernel/security/ima/active` (empty unless a policy is loaded) |
 | Boot chain (boot area) | Shim + MOK-signed UKIs under Secure Boot; kernel cmdline embedded in the UKI, boot menu editor disabled | `bootctl status` ; `shani-health --security` |
@@ -115,7 +115,7 @@ sudo ausearch -k privilege_escalation --start today
 
 ## Honest Limitations
 
-- **No certification.** Shanios has not been assessed against CIS, ISO 27001, SOC 2, FedRAMP/FIPS, or any other scheme. Nothing here should be read as a claim of certification.
+- **No certification.** Shani OS has not been assessed against CIS, ISO 27001, SOC 2, FedRAMP/FIPS, or any other scheme. Nothing here should be read as a claim of certification.
 - **Informational mapping only.** Benchmark areas above are indicative anchors, not control mappings. Map them yourself against the benchmark revision in scope for your audit.
 - **Site-specific tailoring is mandatory.** Encryption choice, log destinations, access reviews, backup drills, and exception handling depend on your environment and cannot come from an OS image.
 - **Benchmarks evolve.** A stock install passing today's Arch Linux benchmark areas may need re-validation when the benchmark updates.

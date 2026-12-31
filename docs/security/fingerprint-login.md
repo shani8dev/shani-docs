@@ -6,7 +6,7 @@ updated: 2026-09-26
 
 # Fingerprint Login
 
-Shanios installs `fprintd` and `libfprint` on every edition through the
+Shani OS installs `fprintd` and `libfprint` on every edition through the
 `shani-peripherals` package, and `fprintd` is enabled at boot, so supported
 readers are detected without installing anything. **Whether a fingerprint can
 actually unlock your machine depends on the edition**, and it is worth being
@@ -65,7 +65,7 @@ kwriteconfig6 --file kscreenlockerrc --group Authenticators --key Fingerprint tr
 Enroll graphically in **System Settings → Users → Fingerprint**, or with
 `fprintd-enroll` as above.
 
-**The Plasma login screen does not support fingerprints.** Shanios Plasma logs
+**The Plasma login screen does not support fingerprints.** Shani OS Plasma logs
 in through Plasma's own login manager, `plasma-login-manager`
 (`/usr/bin/plasmalogin`), **not** SDDM. It ships three PAM services —
 `plasmalogin`, `plasmalogin-autologin` and `plasmalogin-greeter` — and the one

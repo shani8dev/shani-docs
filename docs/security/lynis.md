@@ -117,7 +117,7 @@ sudo mkdir -p /var/log/lynis
 |---------|--------------------|
 | `umask` too permissive | Set `umask 027` in `/etc/profile` |
 | SSH root login enabled | Set `PermitRootLogin no` in `/etc/ssh/sshd_config` |
-| Bootloader editor not password-protected / UKI cmdline mutable | Not applicable on Shanios — the bootloader editor is disabled and the kernel command line is baked into the signed UKI at build time, so the boot chain cannot be altered from the boot menu (see [Security Features](features)) |
+| Bootloader editor not password-protected / UKI cmdline mutable | Not applicable on Shani OS — the bootloader editor is disabled and the kernel command line is baked into the signed UKI at build time, so the boot chain cannot be altered from the boot menu (see [Security Features](features)) |
 | Core dumps not restricted | Add `* hard core 0` to `/etc/security/limits.conf` |
 | USB storage not disabled | Add `install usb-storage /bin/false` to a modprobe drop-in if USB mass storage is not needed |
 | Auditd not running | Enable `auditd` if compliance logging is required — see the [Audit](audit) page |

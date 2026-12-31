@@ -6,7 +6,7 @@ updated: 2026-08-29
 
 # GPU Acceleration & HPC Containers
 
-Shanios is an immutable OS built for reproducibility. GPU drivers are pre-installed and OS-managed, while heavy user-space stacks (CUDA, ROCm, OpenMPI, NCCL) run **exclusively in containers or Apptainer images**. This keeps the host lean and makes research environments fully portable.
+Shani OS is an immutable OS built for reproducibility. GPU drivers are pre-installed and OS-managed, while heavy user-space stacks (CUDA, ROCm, OpenMPI, NCCL) run **exclusively in containers or Apptainer images**. This keeps the host lean and makes research environments fully portable.
 
 ## 📋 Quick-Start Decision Framework
 
@@ -66,7 +66,7 @@ pip install torch torchvision torchaudio \
   --index-url https://download.pytorch.org/whl/cu121
 ```
 
-> 💡 **Tip:** On Shanios, `shani-deploy` updates host NVIDIA drivers and the CDI spec automatically. No image rebuild is required — the change propagates to all existing containers on next `podman restart`.
+> 💡 **Tip:** On Shani OS, `shani-deploy` updates host NVIDIA drivers and the CDI spec automatically. No image rebuild is required — the change propagates to all existing containers on next `podman restart`.
 
 ---
 
@@ -184,7 +184,7 @@ clinfo | grep -i intel
 
 ## 🧬 Apptainer (HPC & Cluster Ready)
 
-Apptainer is pre-installed on Shanios and produces `.sif` files — the standard portable image format for HPC clusters. Unlike Docker or Podman, Apptainer runs rootless by default, which is required on most clusters.
+Apptainer is pre-installed on Shani OS and produces `.sif` files — the standard portable image format for HPC clusters. Unlike Docker or Podman, Apptainer runs rootless by default, which is required on most clusters.
 
 ### Basic Usage
 
@@ -267,13 +267,13 @@ podman exec node1 mpirun --host node1,node2 -np 8 python3 /workspace/benchmark.p
 
 - **Persistence:** All container data persists in the `@containers` Btrfs subvolume.
 - **Driver updates:** Running `shani-deploy` updates host drivers and changes propagate to containers automatically — no image rebuilds required.
-- **Rootless containers:** Podman runs rootless by default on Shanios. If a container requires privileged device access (e.g., `/dev/kfd`), ensure your user is in the correct groups rather than using `--privileged`.
+- **Rootless containers:** Podman runs rootless by default on Shani OS. If a container requires privileged device access (e.g., `/dev/kfd`), ensure your user is in the correct groups rather than using `--privileged`.
 - **Common pitfalls:**
-  - **`podman run` hangs on GPU device mount:** `nvidia-container-toolkit` is **not** pre-installed on Shanios — for raw Podman you must add it to the host first (see the Container Toolkit section above) and ensure the CDI spec exists at `/etc/cdi/nvidia.yaml`. Regenerate with `sudo nvidia-ctk cdi generate --output=/etc/cdi/nvidia.yaml` if missing. If you run into the immutable-root install limit, use Distrobox, which handles CDI automatically.
+  - **`podman run` hangs on GPU device mount:** `nvidia-container-toolkit` is **not** pre-installed on Shani OS — for raw Podman you must add it to the host first (see the Container Toolkit section above) and ensure the CDI spec exists at `/etc/cdi/nvidia.yaml`. Regenerate with `sudo nvidia-ctk cdi generate --output=/etc/cdi/nvidia.yaml` if missing. If you run into the immutable-root install limit, use Distrobox, which handles CDI automatically.
   - **`torch.cuda.is_available()` returns False after driver update:** Regenerate the CDI spec (`shani-deploy` handles this) and restart the container — NVIDIA container images bind to the driver version at build time.
   - **AMD ROCm `HSA_OVERRIDE_GFX_VERSION` not set:** Always set it based on your GPU generation (see the GPU Containers table). Defaulting to `10.3.0` on RDNA 3 cards will cause runtime errors.
   - **Distrobox GPU not visible:** Distrobox shares host `/dev` nodes by default, but if using `--additional-flags`, ensure the flags include both `--device=/dev/dri` and `--device=/dev/kfd` (for ROCm) or just `--device=/dev/dri` (for CUDA).
-  - **Apptainer `--nv` flag has no effect:** On Shanios, Apptainer injects the host driver automatically when running rootless. The `--nv` flag is informational only; verify with `apptainer exec myimage.nv nvidia-smi`.
+  - **Apptainer `--nv` flag has no effect:** On Shani OS, Apptainer injects the host driver automatically when running rootless. The `--nv` flag is informational only; verify with `apptainer exec myimage.nv nvidia-smi`.
 
 ---
 

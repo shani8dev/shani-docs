@@ -6,7 +6,7 @@ updated: 2026-08-28
 
 # Bluetooth
 
-Shanios pre-installs the full BlueZ stack (`shani-bluetooth`) and enables the Bluetooth daemon by default on every edition — pairing works out of the box with no setup.
+Shani OS pre-installs the full BlueZ stack (`shani-bluetooth`) and enables the Bluetooth daemon by default on every edition — pairing works out of the box with no setup.
 
 ## What's Pre-Installed
 

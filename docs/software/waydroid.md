@@ -6,7 +6,7 @@ updated: 2026-08-28
 
 # Android (Waydroid)
 
-Waydroid runs a full Android system in a container on Shanios. It integrates with the Wayland compositor so Android apps appear as native windows. Waydroid is pre-installed and pre-configured — you just need to initialise it.
+Waydroid runs a full Android system in a container on Shani OS. It integrates with the Wayland compositor so Android apps appear as native windows. Waydroid is pre-installed and pre-configured — you just need to initialise it.
 
 ## What's Pre-installed
 
@@ -43,7 +43,7 @@ sudo waydroid-script install gapps
 
 After installing GApps, open the Play Store and sign in with your Google account. You may need to register your device ID at `google.com/android/uncertified` if the Play Store blocks downloads.
 
-**ARM app compatibility** is handled by `libhoudini` (Intel's ARM-to-x86 translation), included in the Shanios Waydroid setup. Most ARM-compiled Android apps run transparently.
+**ARM app compatibility** is handled by `libhoudini` (Intel's ARM-to-x86 translation), included in the Shani OS Waydroid setup. Most ARM-compiled Android apps run transparently.
 
 ## Basic Usage
 
@@ -157,7 +157,7 @@ No manual firewall configuration is needed.
 sudo waydroid-helper init --force
 
 # Binder is provided by the rust_binder module built into the Arch `linux` kernel,
-# so no `modprobe` is needed on Shanios. If /dev/binder is missing, the module
+# so no `modprobe` is needed on Shani OS. If /dev/binder is missing, the module
 # may not have loaded — force it and re-check:
 sudo modprobe binder_linux 2>/dev/null || true
 

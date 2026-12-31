@@ -6,7 +6,7 @@ updated: 2026-08-28
 
 # Getting Started
 
-A complete walkthrough: choose your edition, download and verify the ISO, install, and configure Shanios for daily use.
+A complete walkthrough: choose your edition, download and verify the ISO, install, and configure Shani OS for daily use.
 
 ## Choosing Your Edition
 
@@ -33,7 +33,7 @@ Access your BIOS/UEFI via F2, F10, Del, or Esc at startup, then:
 
 1. Disable legacy/CSM mode — enable UEFI boot
 2. Disable Fast Boot
-3. Leave Secure Boot **enabled** — Shanios boots MOK-signed UKIs and the installer handles MOK enrollment automatically (MokManager appears on first USB boot to confirm). Only disable it as an exception, if your specific machine's firmware refuses third-party keys.
+3. Leave Secure Boot **enabled** — Shani OS boots MOK-signed UKIs and the installer handles MOK enrollment automatically (MokManager appears on first USB boot to confirm). Only disable it as an exception, if your specific machine's firmware refuses third-party keys.
 4. Set SATA mode to AHCI
 5. Enable Intel VT-x or AMD-V
 
@@ -73,11 +73,11 @@ sudo dd bs=4M if=signed_shanios-gnome-2026.05.18-x86_64.iso \
     of=/dev/sdX status=progress oflag=sync
 ```
 
-> **Do not use Ventoy.** Ventoy's ISO mounting method conflicts with the Shanios bootloader.
+> **Do not use Ventoy.** Ventoy's ISO mounting method conflicts with the Shani OS bootloader.
 
 ## Installation
 
-Boot from the USB (press F12, F2, or Del at startup and select the USB). Select **"Install Shanios"** from the boot menu.
+Boot from the USB (press F12, F2, or Del at startup and select the USB). Select **"Install Shani OS"** from the boot menu.
 
 The installer walks you through:
 
@@ -196,14 +196,14 @@ No — the immutable root means changes would be overwritten on the next update.
 Nothing. Your home directory is in `@home`, Flatpak apps are in `@flatpak`, Nix packages in `@nix`, Snap packages in `@snapd` — all completely independent of the OS slots. An OS rollback never touches any of them.
 
 **Can I dual boot?**
-Possible but not recommended — other OSes may overwrite the Shanios bootloader. A virtual machine via virt-manager or GNOME Boxes is the more reliable approach for running Windows alongside Shanios.
+Possible but not recommended — other OSes may overwrite the Shani OS bootloader. A virtual machine via virt-manager or GNOME Boxes is the more reliable approach for running Windows alongside Shani OS.
 
 **How do I find apps?**
 [Flathub.org](https://flathub.org) has the full Flatpak catalogue. GNOME Software and KDE Discover let you browse from the desktop. For CLI tools, [search.nixos.org](https://search.nixos.org/packages) covers the Nix package set.
 
 ## See Also
 
-- [What is Shanios?](what-is-shanios) — core concepts
+- [What is Shani OS?](what-is-shanios) — core concepts
 - [Migrating from Traditional Linux](migrating) — workflow mapping table
 - [What's Included](whats-included) — full software stack
 - [Atomic Updates](../concepts/atomic-updates.md) — how `shani-deploy` works

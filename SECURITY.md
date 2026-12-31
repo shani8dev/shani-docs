@@ -2,7 +2,7 @@
 
 ## Trust Model
 
-`shani-docs` is the authored Markdown documentation site for Shanios
+`shani-docs` is the authored Markdown documentation site for Shani OS
 (`docs.shani.dev`). It is a static SPA that reads `docs/` at runtime and
 renders them as HTML. The trust model is simple:
 
@@ -26,7 +26,7 @@ renders them as HTML. The trust model is simple:
 
 ## Reporting a Vulnerability
 
-If you discover a security vulnerability in any Shanios project, please report it
+If you discover a security vulnerability in any Shani OS project, please report it
 responsibly by opening a private security advisory on GitHub.
 
 Please include:
@@ -36,4 +36,4 @@ Please include:
 - Suggested fix (if any)
 
 We will acknowledge receipt within 72 hours and provide a detailed response
-within 7 days. Thank you for helping keep Shanios secure.
+within 7 days. Thank you for helping keep Shani OS secure.

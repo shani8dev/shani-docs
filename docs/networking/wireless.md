@@ -97,7 +97,7 @@ If you see ping spikes or stuttering on real-time traffic (calls, games) on batt
 
 ## Known Chip-Family Notes
 
-**Broadcom** — many chips work out of the box via the in-kernel `brcmfmac` or `b43` drivers. However, some older Broadcom chips require the proprietary **broadcom-wl** driver, which exists only in the AUR and therefore **cannot be host-installed on Shanios' immutable root**. If your chip requires it, file an image-inclusion request at [github.com/shani8dev](https://github.com/shani8dev) so a future image can carry it.
+**Broadcom** — many chips work out of the box via the in-kernel `brcmfmac` or `b43` drivers. However, some older Broadcom chips require the proprietary **broadcom-wl** driver, which exists only in the AUR and therefore **cannot be host-installed on Shani OS' immutable root**. If your chip requires it, file an image-inclusion request at [github.com/shani8dev](https://github.com/shani8dev) so a future image can carry it.
 
 **Realtek** — some USB adapters prefer newer kernels with updated `rtw88`/`rtw89` support; these arrive automatically via OS updates since the kernel ships per-slot with each deploy.
 

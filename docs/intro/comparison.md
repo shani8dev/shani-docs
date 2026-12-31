@@ -1,20 +1,20 @@
 ---
-title: How Shanios Compares
+title: How Shani OS Compares
 section: Introduction
 updated: 2026-08-28
 ---
 
-# How Shanios Compares
+# How Shani OS Compares
 
 Immutable, atomic-update Linux distributions share one idea: the running system is never modified in place. Updates land as a complete, verified image; rollback is a switch, not a repair. Beyond that shared core, each project takes a different route — different base distro, different update unit, different philosophy about where users install software.
 
-This page positions Shanios honestly against the other mainstream options, including the cases where an alternative is the better choice. It is a positioning document, not marketing. Claims about other distributions describe their documented default behaviour and are kept deliberately conservative.
+This page positions Shani OS honestly against the other mainstream options, including the cases where an alternative is the better choice. It is a positioning document, not marketing. Claims about other distributions describe their documented default behaviour and are kept deliberately conservative.
 
 ## Landscape Overview
 
 | Project | Core mechanism | One-line summary |
 |---------|----------------|------------------|
-| Shanios | Full-image blue-green slot deploys via `shani-deploy` | Arch-fresh immutable desktop, zero-maintenance updates |
+| Shani OS | Full-image blue-green slot deploys via `shani-deploy` | Arch-fresh immutable desktop, zero-maintenance updates |
 | Fedora Silverblue | ostree deployments (rpm-ostree / Fedora Atomic) | Upstream-supported GNOME workstation from Fedora |
 | openSUSE MicroOS / Aeon | `transactional-update` + btrfs snapshots (snapper) | Rolling release with transaction-level snapshots |
 | NixOS | Nix generations built from declarative config | Config-as-code; reproducibility of everything |
@@ -22,7 +22,7 @@ This page positions Shanios honestly against the other mainstream options, inclu
 
 ## Big Table
 
-| | Shanios | Fedora Silverblue | openSUSE MicroOS / Aeon | NixOS | VanillaOS |
+| | Shani OS | Fedora Silverblue | openSUSE MicroOS / Aeon | NixOS | VanillaOS |
 |---|---|---|---|---|---|
 | **Base distro** | Arch Linux | Fedora | openSUSE Tumbleweed | Independent (nixpkgs) | Debian |
 | **Update unit** | Full image, blue-green slot deploy (`shani-deploy`) | ostree deployment (rpm-ostree / Fedora Atomic) | Transactional update + btrfs snapshot (snapper) | Nix generation (not image-based) | ABRoot A/B partition |
@@ -37,7 +37,7 @@ This page positions Shanios honestly against the other mainstream options, inclu
 
 ## Update Mechanics Compared
 
-| Aspect | Shanios | Others |
+| Aspect | Shani OS | Others |
 |--------|---------|--------|
 | What gets replaced | Whole root image, written to the inactive slot | Deployment tree, snapshot, generation, or partition depending on project |
 | Verification before switch | GPG signature + SHA256 checksum mandatory | Varies; ostree and snapper verify differently |
@@ -50,17 +50,17 @@ Where applications come from on each system:
 
 | System | Desktop apps | CLI tools | Dev environments |
 |--------|-------------|-----------|------------------|
-| Shanios | Flatpak (primary) | Nix, Distrobox | Distrobox/Podman containers |
+| Shani OS | Flatpak (primary) | Nix, Distrobox | Distrobox/Podman containers |
 | Silverblue | Flatpak | toolbox containers; rpm-ostree layering discouraged | toolbox |
 | MicroOS / Aeon | Flatpak | Distrobox, zypper via transaction | Distrobox/containers |
 | NixOS | nixpkgs (incl. desktop apps) | nixpkgs | nix-shell / flakes |
 | VanillaOS | Flatpak, apx | apx containers | apx |
 
-Shanios keeps the base image small and stable; user-chosen software lives in layers that survive every update and rollback untouched.
+Shani OS keeps the base image small and stable; user-chosen software lives in layers that survive every update and rollback untouched.
 
 ## Rollback in Practice
 
-| Scenario | Shanios response |
+| Scenario | Shani OS response |
 |----------|------------------|
 | Update deployed but not yet booted | Previous slot untouched; reboot switches forward |
 | New slot fails to boot | Automatic fallback to previous slot |
@@ -71,7 +71,7 @@ The guarantee is simple: the previous working image is always resident on disk, 
 
 ## Honest Strengths of Each Alternative
 
-Every distribution below does something better than Shanios does today. If that thing matters to you, use that distribution.
+Every distribution below does something better than Shani OS does today. If that thing matters to you, use that distribution.
 
 ### Fedora Silverblue
 
@@ -106,7 +106,7 @@ Every distribution below does something better than Shanios does today. If that 
 - Clean, simple A/B partitioning story that is easy to explain and reason about.
 - Debian's package archive and ABI stability carry over for container workloads.
 
-## Where Shanios Differs
+## Where Shani OS Differs
 
 - **Arch freshness as a base** — current kernels, drivers, and desktop stacks without manual maintenance; freshness arrives through full-image deploys, not incremental package churn on a live system.
 - **Multiple desktop editions from one pipeline** — GNOME and KDE Plasma ship through the same signed-image process today, with COSMIC built by the identical pipeline and shipping today, plus a headless Server profile. Most projects treat non-default desktops as secondary spins.
@@ -117,26 +117,26 @@ Every distribution below does something better than Shanios does today. If that 
 
 ## Telemetry and Trust
 
-| | Shanios | Notes on the others |
+| | Shani OS | Notes on the others |
 |---|---------|---------------------|
 | Telemetry collected | None | Silverblue: opt-in Fedora countme, disabled by default; others: none notable |
 | Update image verification | GPG + SHA256 mandatory per deploy | ostree verifies commits; snapper snapshots are local-state based |
 | Build provenance | Public codebase; claims independently verifiable | Varies by project |
 
-## When NOT to Choose Shanios
+## When NOT to Choose Shani OS
 
 These are real reasons to pick something else:
 
 - You need specific distro certifications or vendor support contracts tied to RHEL/openSUSE/Ubuntu lineage.
 - You want declarative, config-as-code management of the whole system — choose NixOS.
 - Your workflow depends on rpm/dnf ecosystem tooling or building custom RPM layers — Silverblue fits better.
-- You rely heavily on out-of-tree kernel modules built via DKMS against a mutable kernel tree; immutable image bases make this painful everywhere, and Shanios offers no layering escape hatch.
+- You rely heavily on out-of-tree kernel modules built via DKMS against a mutable kernel tree; immutable image bases make this painful everywhere, and Shani OS offers no layering escape hatch.
 - You need per-transaction snapshot granularity rather than whole-slot rollback — MicroOS/snapper handles that better.
 - Your team standardises on Debian packaging internals — VanillaOS stays closer to that world.
 
-None of these disqualify Shanios for general desktop use; they are workload boundaries. Choosing the right tool here is the point of this page.
+None of these disqualify Shani OS for general desktop use; they are workload boundaries. Choosing the right tool here is the point of this page.
 
-## Migrating to Shanios
+## Migrating to Shani OS
 
 | Coming from | Start here |
 |-------------|-----------|
@@ -145,7 +145,7 @@ None of these disqualify Shanios for general desktop use; they are workload boun
 
 ## See Also
 
-- [What is Shanios?](what-is-shanios)
+- [What is Shani OS?](what-is-shanios)
 - [What's Included](whats-included)
 - [Switching from Windows](switching-from-windows)
-- Blog: [Shanios vs Alternatives](https://blog.shani.dev/post/shani-os-vs-alternatives)
+- Blog: [Shani OS vs Alternatives](https://blog.shani.dev/post/shani-os-vs-alternatives)

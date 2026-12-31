@@ -6,7 +6,7 @@ updated: 2026-08-28
 
 # LUKS Management
 
-Full-disk encryption with LUKS2 must be enabled during the Shanios installer — it is a single checkbox on the disk setup screen. There is no in-place conversion from an unencrypted installation.
+Full-disk encryption with LUKS2 must be enabled during the Shani OS installer — it is a single checkbox on the disk setup screen. There is no in-place conversion from an unencrypted installation.
 
 ## If You Missed Encryption at Install
 
@@ -30,7 +30,7 @@ Attempting to encrypt an existing installation by hand requires: backing up all 
 
 ## Why LUKS2 with argon2id
 
-Shanios uses LUKS2 with the `argon2id` key derivation function. `argon2id` is memory-hard — it requires a large amount of RAM to compute, making GPU and ASIC brute-force attacks orders of magnitude more expensive than with older PBKDF2-based setups. LUKS2 also supports up to 32 keyslots, allowing a passphrase, keyfile, and TPM2-sealed key all active simultaneously.
+Shani OS uses LUKS2 with the `argon2id` key derivation function. `argon2id` is memory-hard — it requires a large amount of RAM to compute, making GPU and ASIC brute-force attacks orders of magnitude more expensive than with older PBKDF2-based setups. LUKS2 also supports up to 32 keyslots, allowing a passphrase, keyfile, and TPM2-sealed key all active simultaneously.
 
 The installer's disk setup step runs exactly one command for this: `cryptsetup -q luksFormat --pbkdf argon2id <partition>`. It pins the PBKDF to `argon2id` and nothing else — cipher, key size, memory cost, and parallelism all come from cryptsetup 2.x's own LUKS2 defaults:
 
@@ -164,7 +164,7 @@ See [TPM2 Enrollment](tpm2) for full details including PCR policy, PIN options, 
 **Have a backup keyfile:**
 
 ```bash
-# Boot from Shanios USB
+# Boot from Shani OS USB
 sudo cryptsetup open /dev/nvme0n1p2 shani_root \
   --key-file /path/to/luks-keyfile
 sudo mount -o subvol=@home /dev/mapper/shani_root /mnt/home
@@ -173,7 +173,7 @@ sudo mount -o subvol=@home /dev/mapper/shani_root /mnt/home
 **Corrupted header, have a header backup:**
 
 ```bash
-# Boot from Shanios USB
+# Boot from Shani OS USB
 sudo cryptsetup luksHeaderRestore /dev/nvme0n1p2 \
   --header-backup-file luks-header-backup.img
 sudo cryptsetup open /dev/nvme0n1p2 shani_root

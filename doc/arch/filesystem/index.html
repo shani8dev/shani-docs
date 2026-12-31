@@ -6,16 +6,16 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; img-src 'self' https://shani.dev data:; connect-src 'self' https://api.github.com https://raw.githubusercontent.com">
 
   <!-- ═══ SEO ══════════════════════════════════════════════════════════ -->
-<title>Filesystem Structure — Shanios Docs</title>
-  <meta name="description" id="meta-desc"     content="Shanios uses Btrfs with a sophisticated subvolume layout housed in a single Btrfs partition (plus a 1 GB FAT32 ESP). The design separates the immutable OS …">
+<title>Filesystem Structure — Shani OS Docs</title>
+  <meta name="description" id="meta-desc"     content="Shani OS uses Btrfs with a sophisticated subvolume layout housed in a single Btrfs partition (plus a 1 GB FAT32 ESP). The design separates the immutable OS…">
   <meta name="keywords"    id="meta-keywords" content="">
   <meta name="author"      content="Shrinivas Kumbhar">
   <meta name="robots"      content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
   <link rel="canonical"    id="canonical-url" href="https://docs.shani.dev/doc/arch/filesystem/">
 
-  <meta property="og:site_name" id="og-site-name" content="Shanios Docs">
+  <meta property="og:site_name" id="og-site-name" content="Shani OS Docs">
   <meta property="og:title"     id="og-title"     content="Filesystem Structure">
-  <meta property="og:description" id="og-desc"    content="Shanios uses Btrfs with a sophisticated subvolume layout housed in a single Btrfs partition (plus a 1 GB FAT32 ESP). The design separates the immutable OS …">
+  <meta property="og:description" id="og-desc"    content="Shani OS uses Btrfs with a sophisticated subvolume layout housed in a single Btrfs partition (plus a 1 GB FAT32 ESP). The design separates the immutable OS…">
   <meta property="og:type"      id="og-type"      content="article">
   <meta property="og:url"       id="og-url"       content="https://docs.shani.dev/doc/arch/filesystem/">
   <meta property="og:image"     id="og-image"     content="https://shani.dev/assets/images/gnome-screenshot.jpg">
@@ -25,13 +25,13 @@
   <meta name="twitter:card"        content="summary_large_image">
   <meta name="twitter:site"        id="tw-site"  content="@shani8dev">
   <meta name="twitter:title"       id="tw-title" content="Filesystem Structure">
-  <meta name="twitter:description" id="tw-desc"  content="Shanios uses Btrfs with a sophisticated subvolume layout housed in a single Btrfs partition (plus a 1 GB FAT32 ESP). The design separates the immutable OS …">
+  <meta name="twitter:description" id="tw-desc"  content="Shani OS uses Btrfs with a sophisticated subvolume layout housed in a single Btrfs partition (plus a 1 GB FAT32 ESP). The design separates the immutable OS…">
   <meta name="twitter:image"       id="tw-image" content="https://shani.dev/assets/images/gnome-screenshot.jpg">
 
-  <script type="application/ld+json" id="ld-doc">{"@context":"https://schema.org","@type":"TechArticle","headline":"Filesystem Structure","description":"Shanios uses Btrfs with a sophisticated subvolume layout housed in a single Btrfs partition (plus a 1 GB FAT32 ESP). The design separates the immutable OS …","url":"https://docs.shani.dev/doc/arch/filesystem/","datePublished":"2026-08-28T00:00:00.000Z","dateModified":"2026-08-28T00:00:00.000Z","author":{"@type":"Person","name":"Shrinivas Kumbhar"},"publisher":{"@type":"Organization","name":"Shanios Docs","logo":{"@type":"ImageObject","url":"https://shani.dev/assets/images/logo.svg"}},"image":"https://shani.dev/assets/images/gnome-screenshot.jpg","isPartOf":{"@type":"WebSite","name":"Shanios Docs","url":"https://docs.shani.dev"}}</script>
-  <script type="application/ld+json" id="ld-breadcrumb">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Shanios Docs","item":"https://docs.shani.dev/"},{"@type":"ListItem","position":2,"name":"Filesystem Structure","item":"https://docs.shani.dev/doc/arch/filesystem/"}]}</script>
+  <script type="application/ld+json" id="ld-doc">{"@context":"https://schema.org","@type":"TechArticle","headline":"Filesystem Structure","description":"Shani OS uses Btrfs with a sophisticated subvolume layout housed in a single Btrfs partition (plus a 1 GB FAT32 ESP). The design separates the immutable OS…","url":"https://docs.shani.dev/doc/arch/filesystem/","datePublished":"2026-08-28T00:00:00.000Z","dateModified":"2026-08-28T00:00:00.000Z","author":{"@type":"Person","name":"Shrinivas Kumbhar"},"publisher":{"@type":"Organization","name":"Shani OS Docs","logo":{"@type":"ImageObject","url":"https://shani.dev/assets/images/logo.svg"}},"image":"https://shani.dev/assets/images/gnome-screenshot.jpg","isPartOf":{"@type":"WebSite","name":"Shani OS Docs","url":"https://docs.shani.dev"}}</script>
+  <script type="application/ld+json" id="ld-breadcrumb">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Shani OS Docs","item":"https://docs.shani.dev/"},{"@type":"ListItem","position":2,"name":"Filesystem Structure","item":"https://docs.shani.dev/doc/arch/filesystem/"}]}</script>
 
-  <link rel="alternate" type="application/rss+xml" title="Shanios Docs Feed" href="/feed.xml">
+  <link rel="alternate" type="application/rss+xml" title="Shani OS Docs Feed" href="/feed.xml">
 
   <!-- ═══ PERFORMANCE ════════════════════════════════════════════════ -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -128,15 +128,15 @@
   <div id="page-loader" aria-hidden="true">
     <div class="loader__logo">
       <!-- FIX G: explicit width/height to reduce CLS -->
-      <img id="loader-logo-img" src="https://shani.dev/assets/images/logo.svg" alt="Shanios Docs" width="48" height="48">
+      <img id="loader-logo-img" src="https://shani.dev/assets/images/logo.svg" alt="Shani OS Docs" width="48" height="48">
     </div>
     <div class="loader__track"><div class="loader__bar"></div></div>
     <p class="loader__text">Loading wiki…</p>
   </div>
 
   <!-- ── Auspicious bar ───────────────────────────────────────────── -->
-  <div class="auspicious-bar" aria-label="Shanios">
-    <a href="https://shani.dev" id="auspicious-link" aria-label="Visit Shanios">॥ श्री ॥</a>
+  <div class="auspicious-bar" aria-label="Shani OS">
+    <a href="https://shani.dev" id="auspicious-link" aria-label="Visit Shani OS">॥ श्री ॥</a>
   </div>
 
   <!-- ── Top bar ──────────────────────────────────────────────────── -->
@@ -147,9 +147,9 @@
     </button>
 
     <!-- Logo -->
-    <a href="/" class="topbar__logo" aria-label="Shanios Docs home">
+    <a href="/" class="topbar__logo" aria-label="Shani OS Docs home">
       <!-- FIX G: explicit width/height to reduce CLS -->
-      <img src="" alt="Shanios" id="logo-img" width="24" height="24">
+      <img src="" alt="Shani OS" id="logo-img" width="24" height="24">
       <span class="topbar__logo-word logo__word">wiki</span>
     </a>
 
@@ -230,12 +230,12 @@
           <span><i class="fa-regular fa-clock"></i> 2026-08-28</span>
         </div>
       </div>
-      <div class="prose"><p>Shanios uses Btrfs with a sophisticated subvolume layout housed in a single Btrfs partition (plus a 1 GB FAT32 ESP). The design separates the immutable OS from all persistent state, so updates and rollbacks are atomic and data survives every slot switch.</p>
+      <div class="prose"><p>Shani OS uses Btrfs with a sophisticated subvolume layout housed in a single Btrfs partition (plus a 1 GB FAT32 ESP). The design separates the immutable OS from all persistent state, so updates and rollbacks are atomic and data survives every slot switch.</p>
 <h2 id="subvolume-layout">Subvolume Layout</h2>
 <table><thead><tr><th>Subvolume</th><th>Mount Point</th><th>Purpose</th></tr></thead><tbody><tr><td><code>@blue</code> / <code>@green</code></td><td><code>/</code></td><td>Root filesystems for blue-green deployment — alternates as active/standby. Mounted <strong>read-only</strong> by dracut; never in fstab.</td></tr><tr><td><code>@root</code></td><td><code>/root</code></td><td>Root user home — persists across slot switches</td></tr><tr><td><code>@home</code></td><td><code>/home</code></td><td>User data and personal configurations</td></tr><tr><td><code>@data</code></td><td><code>/data</code></td><td>Overlay storage and persistent service data (bind-mount source tree)</td></tr><tr><td><code>@nix</code></td><td><code>/nix</code></td><td>Nix package manager store — shared across both slots</td></tr><tr><td><code>@log</code></td><td><code>/var/log</code></td><td>System logs across reboots</td></tr><tr><td><code>@cache</code></td><td><code>/var/cache</code></td><td>Package manager cache</td></tr><tr><td><code>@flatpak</code></td><td><code>/var/lib/flatpak</code></td><td>Flatpak applications and runtimes — seeded at install time from the image's <code>flatpak_subvol</code> snapshot, so base runtimes are already present on first boot</td></tr><tr><td><code>@snapd</code></td><td><code>/var/lib/snapd</code></td><td>Snap package storage, revisions, and writable snap data — seeded the same way from <code>snapd_subvol</code></td></tr><tr><td><code>@waydroid</code></td><td><code>/var/lib/waydroid</code></td><td>Android system images and data</td></tr><tr><td><code>@containers</code></td><td><code>/var/lib/containers</code></td><td>Podman/Docker container storage</td></tr><tr><td><code>@machines</code></td><td><code>/var/lib/machines</code></td><td>systemd-nspawn containers</td></tr><tr><td><code>@lxc</code></td><td><code>/var/lib/lxc</code></td><td>LXC containers</td></tr><tr><td><code>@lxd</code></td><td><code>/var/lib/lxd</code></td><td>LXD container and VM storage</td></tr><tr><td><code>@libvirt</code></td><td><code>/var/lib/libvirt</code></td><td>Virtual machine disk images (nodatacow)</td></tr><tr><td><code>@qemu</code></td><td><code>/var/lib/qemu</code></td><td>Bare QEMU VM disk images (nodatacow)</td></tr><tr><td><code>@swap</code></td><td><code>/swap</code></td><td>Swap file container (nodatacow)</td></tr></tbody></table>
 <p>Unlike the other subvolumes (created empty with <code>btrfs subvolume create</code>), <code>@blue</code> and <code>@green</code> are seeded from the installed OS image: the installer extracts the base image into a subvolume named <code>shanios_base</code>, takes a read-only snapshot of it as <code>@blue</code>, then takes a read-only snapshot of <code>@blue</code> as <code>@green</code> — so both slots start out byte-identical — and deletes <code>shanios_base</code>. Every later <code>shani-deploy</code> update follows the same pattern against the <em>candidate</em> (inactive) slot: it snapshots the current candidate as a timestamped <code>@&lt;slot&gt;_backup_&lt;timestamp&gt;</code> safety copy, <code>btrfs receive</code>s the new OS image into a <code>temp_update/shanios_base</code> subvolume, deletes the old candidate, and snapshots the freshly received image into <code>@&lt;slot&gt;</code> (read-only) — so a deploy never touches the booted slot and a failure mid-extraction leaves the candidate untouched.</p>
 <h2 id="the-data-subvolume">The @data Subvolume</h2>
-<p><code>@data</code> is the heart of Shanios persistence. Its internal structure:</p>
+<p><code>@data</code> is the heart of Shani OS persistence. Its internal structure:</p>
 <pre><code>/data/
 ├── overlay/
 │   └── etc/

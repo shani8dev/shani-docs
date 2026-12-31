@@ -6,7 +6,7 @@ updated: 2026-08-28
 
 # Atomic Updates
 
-Shanios uses an intelligent multi-layered update system with automatic checking, user notifications, and the `shani-deploy` tool for atomic system updates. Updates are all-or-nothing — the running system is never touched while an update is being prepared.
+Shani OS uses an intelligent multi-layered update system with automatic checking, user notifications, and the `shani-deploy` tool for atomic system updates. Updates are all-or-nothing — the running system is never touched while an update is being prepared.
 
 ## Update Process Flow
 

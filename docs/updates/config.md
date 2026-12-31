@@ -6,7 +6,7 @@ updated: 2026-08-28
 
 # System Config
 
-All system configuration in Shanios follows standard Linux conventions — edit files in `/etc`, manage services with `systemctl`. Your changes are captured by the OverlayFS upper layer and survive every OS update and rollback.
+All system configuration in Shani OS follows standard Linux conventions — edit files in `/etc`, manage services with `systemctl`. Your changes are captured by the OverlayFS upper layer and survive every OS update and rollback.
 
 ## How the /etc Overlay Works
 
@@ -223,7 +223,7 @@ sudo timedatectl set-time '2026-08-21 14:30:00'
 
 ## PAM & sudo
 
-PAM (Pluggable Authentication Modules) configuration lives in `/etc/pam.d/` — one file per service (`login`, `sudo`, `sshd`, `system-login`, etc.), all captured by the `/etc` overlay. Shanios ships stock Arch PAM defaults — account lockout after repeated failed logins is **not** enabled out of the box and must be configured manually if you want it:
+PAM (Pluggable Authentication Modules) configuration lives in `/etc/pam.d/` — one file per service (`login`, `sudo`, `sshd`, `system-login`, etc.), all captured by the `/etc` overlay. Shani OS ships stock Arch PAM defaults — account lockout after repeated failed logins is **not** enabled out of the box and must be configured manually if you want it:
 
 ```bash
 # Add faillock to the login stack (edit both auth and account sections)
@@ -259,7 +259,7 @@ sudo nano /etc/sudoers.d/my-rules
 
 ## Hiding App-Launcher Entries
 
-Some CLI-only tools ship a `.desktop` file upstream even though they have no real GUI (`htop`, `vim`, `nvim`, `cups`, and similar packages) — without intervention these would clutter your application launcher. Shanios ships a pacman hook, `desktop-entry-hider`, that runs automatically after every package install or upgrade touching `/usr/share/applications/*.desktop`. It applies a curated list of overrides from `/etc/desktop-entry-hider/configs/` — one file per app, each appending a `NotShowIn=` line to that app's `.desktop` file so it's suppressed from the launcher without removing the file itself.
+Some CLI-only tools ship a `.desktop` file upstream even though they have no real GUI (`htop`, `vim`, `nvim`, `cups`, and similar packages) — without intervention these would clutter your application launcher. Shani OS ships a pacman hook, `desktop-entry-hider`, that runs automatically after every package install or upgrade touching `/usr/share/applications/*.desktop`. It applies a curated list of overrides from `/etc/desktop-entry-hider/configs/` — one file per app, each appending a `NotShowIn=` line to that app's `.desktop` file so it's suppressed from the launcher without removing the file itself.
 
 ```bash
 # See what desktop-entry-hider has configured

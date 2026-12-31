@@ -155,7 +155,7 @@ cat /lib/modules/$(uname -r)/modules.alias | grep iwlwifi
 
 ## Dracut and the Initramfs
 
-On Shani OS, the initramfs is built with **dracut**, but it is never built standalone — Shanios boots via signed Unified Kernel Images (UKIs), and regeneration happens through `gen-efi` during an OS deploy. Users do not rebuild the initramfs manually.
+On Shani OS, the initramfs is built with **dracut**, but it is never built standalone — Shani OS boots via signed Unified Kernel Images (UKIs), and regeneration happens through `gen-efi` during an OS deploy. Users do not rebuild the initramfs manually.
 
 ```bash
 # Force-include a module in the initramfs
@@ -186,7 +186,7 @@ ls /lib/firmware/amdgpu/          # AMD GPU firmware
 pacman -F /lib/firmware/iwlwifi-8265-36.ucode
 ```
 
-If the firmware your device needs is genuinely absent from the image, you cannot add it to the read-only host yourself: request it upstream / file an issue against Shanios so it's included in the next image build. As an interim workaround, load the device from inside a Distrobox container or via Nix-packaged userspace tooling that bundles its own firmware handling.
+If the firmware your device needs is genuinely absent from the image, you cannot add it to the read-only host yourself: request it upstream / file an issue against Shani OS so it's included in the next image build. As an interim workaround, load the device from inside a Distrobox container or via Nix-packaged userspace tooling that bundles its own firmware handling.
 
 ---
 

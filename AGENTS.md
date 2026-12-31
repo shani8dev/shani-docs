@@ -55,7 +55,7 @@ If you haven't seen it work (or fail) for real, it isn't verified.
 ## Test harness: shani-testbed (use it - and improve it, never invent around it)
 
 The ecosystem's real test harness is the sibling repo **`../shani-testbed`**
-(read its `README.md` and `AGENTS.md`). It installs a real ShaniOS image with
+(read its `README.md` and `AGENTS.md`). It installs a real Shani OS image with
 the real installer, boots its slots (`systemd-nspawn`, and UEFI + TPM VMs),
 runs real deploys and rollbacks, drives GUI apps through their accessibility
 tree, and checks web pages in a real headless browser. Every command runs from
@@ -206,7 +206,7 @@ with `iso-install --boot-only --console-exec=CMD`, for anything touching `/var`.
   which is how we know `config.md`'s `systemctl enable --now sshd` is correct);
   a page teaching unit authoring names units the reader is to create; and a
   unit's name need not match its package's. What is precise is a doc claiming a
-  **Shanios** unit that does not exist: we enumerate those exactly and there is
+  **Shani OS** unit that does not exist: we enumerate those exactly and there is
   no legitimate exception. A doc that *writes out* the unit first
   (`shani-health-report.timer`, shown in full before the `systemctl enable`
   that acts on it) is exempt, and an injected `shani-nonexistent-thing.timer`
@@ -478,7 +478,7 @@ not how it got that way.
   been serving silently. Two of those pages
   (`servers/kubernetes/overview.md`, `servers/devops/ci-cd.md`) carried a
   hand-written TOC copied from a *different* document — 55/58 and 13/15 of
-  their entries pointed at sections that did not exist in the page (Shanios OS
+  their entries pointed at sections that did not exist in the page (Shani OS OS
   install topics like `Distributions`/`Disk Layout` inside the Kubernetes
   overview). Root cause of the smaller class: the TOCs were written with a
   slugger that mapped `&`/em-dash to `--`, while `generate-manifest.js`'s
@@ -532,7 +532,7 @@ not how it got that way.
     links, 410 JSON-LD blocks parse, `doc/` byte-identical on a rerun.
   - **Duplicate `<title>` — FIXED.** `doc/troubleshooting/` and
     `doc/networking/troubleshooting/` both shipped
-    `Troubleshooting — Shanios Docs`. The networking one is now
+    `Troubleshooting — Shani OS Docs`. The networking one is now
     `Networking — Troubleshooting`, matching the `Parent — Page` convention
     the other nested pages use (`Kubernetes — Storage`, etc.).
   - **`tests/check-html.py` (new) gates all of the above** in the `validate`
@@ -651,7 +651,7 @@ above.
 
 | Section | Pages | Covers |
 |---|---|---|
-| **Introduction** | 8 | What is Shanios, comparison, getting started, migrating, optimizations, switching from Windows, user config, what's included |
+| **Introduction** | 8 | What is Shani OS, comparison, getting started, migrating, optimizations, switching from Windows, user config, what's included |
 | **Installation** | 4 | Requirements, pre-install, steps, first boot |
 | **Concepts** | 4 | Atomic updates, blue-green, immutability, persistence |
 | **Architecture** | 6 | Boot, Btrfs, build pipeline, dracut, filesystem, overlay |

@@ -6,7 +6,7 @@ updated: 2026-08-28
 
 # gen-efi Reference
 
-`gen-efi` is the Shanios UKI (Unified Kernel Image) builder and Secure Boot key manager. It wraps `dracut --uefi` and `sbsign`/`sbverify` to produce signed EFI binaries placed in `/boot/efi/EFI/shanios/`, and manages the full lifecycle of MOK (Machine Owner Key) keys and TPM2 enrollment.
+`gen-efi` is the Shani OS UKI (Unified Kernel Image) builder and Secure Boot key manager. It wraps `dracut --uefi` and `sbsign`/`sbverify` to produce signed EFI binaries placed in `/boot/efi/EFI/shanios/`, and manages the full lifecycle of MOK (Machine Owner Key) keys and TPM2 enrollment.
 
 `shani-deploy` calls `gen-efi configure <slot>` automatically inside a chroot of the new slot after every update. You only need to run `gen-efi` directly when managing security keys, rebuilding a UKI manually, troubleshooting boot issues, or diagnosing a corrupt UKI.
 

@@ -6,7 +6,7 @@ updated: 2026-08-30
 
 # AI-Assisted Development
 
-Shanios supports every major style of AI-assisted coding: cloud assistants (GitHub Copilot, Anthropic, OpenAI-backed tools), editor extensions (Continue, Cody, Cline, Kilo Code, JetBrains Junie), AI-native editors (Cursor, Devin Desktop, Zed), agentic terminal harnesses (OpenCode, Claude Code, aider, Gemini CLI, Codex CLI, Kilo CLI, Pi, OpenHands, Amp, Open Interpreter), and fully local models that never send your code anywhere. The immutable base stays untouched either way — all tooling lives in Flatpak, Nix, containers, AppImages, or your home directory.
+Shani OS supports every major style of AI-assisted coding: cloud assistants (GitHub Copilot, Anthropic, OpenAI-backed tools), editor extensions (Continue, Cody, Cline, Kilo Code, JetBrains Junie), AI-native editors (Cursor, Devin Desktop, Zed), agentic terminal harnesses (OpenCode, Claude Code, aider, Gemini CLI, Codex CLI, Kilo CLI, Pi, OpenHands, Amp, Open Interpreter), and fully local models that never send your code anywhere. The immutable base stays untouched either way — all tooling lives in Flatpak, Nix, containers, AppImages, or your home directory.
 
 ## Choosing an Approach
 
@@ -30,7 +30,7 @@ flatpak install flathub com.vscodium.codium   # telemetry-free alternative
 - **GitHub Copilot** — sign in via the extension; authentication and completions work inside the Flatpak sandbox with no extra configuration.
 - **Continue / Cody** — configure either for cloud APIs or point them at a local endpoint (below).
 - **Kilo Code** — Apache-2.0, forked from the Cline→Roo Code lineage (Roo Code itself was archived in May 2026). Installs from the VS Code Marketplace, or from **Open VSX** for VSCodium and other non-Microsoft builds — the official docs specifically list VSCodium among its supported Open VSX targets. BYOK across 400+ models, plus an MCP server marketplace for one-click tool integrations.
-- **JetBrains Junie** — JetBrains' own first-party agent (reached GA June 2026), distinct from Continue/Cody, distributed as a plugin across the whole JetBrains lineup (IntelliJ, PyCharm, WebStorm, GoLand, RubyMine, Rider, CLion, PhpStorm — all Flathub-installable on Shanios). Also ships a standalone CLI for terminal/CI use. Pricing is folded into JetBrains AI Pro/Ultimate, not sold separately.
+- **JetBrains Junie** — JetBrains' own first-party agent (reached GA June 2026), distinct from Continue/Cody, distributed as a plugin across the whole JetBrains lineup (IntelliJ, PyCharm, WebStorm, GoLand, RubyMine, Rider, CLion, PhpStorm — all Flathub-installable on Shani OS). Also ships a standalone CLI for terminal/CI use. Pricing is folded into JetBrains AI Pro/Ultimate, not sold separately.
 - API keys live in `~/.config` / `~/.var/app/<app>/config` under `@home` — they persist across updates and rollbacks.
 
 Agentic CLIs that expect Node.js run cleanly inside a Distrobox container or via Nix:
@@ -55,13 +55,13 @@ A separate track from editor extensions: whole IDEs built agent-first rather tha
 | **Devin Desktop** (formerly Windsurf) | Cognition acquired and rebranded Windsurf in June 2026 after a prior OpenAI-acquisition deal collapsed; Pro moved to a flat $20/mo, replacing per-message token-credit billing | AppImage — prefer a distro `.deb`/`.rpm` where the vendor offers one, since the AppImage tarball doesn't self-update |
 | **Zed** | Rust-based, GPU-accelerated editor. Its Agent Panel speaks the open Agent Client Protocol (ACP) — model-agnostic, and can drive an *external* CLI harness (Claude Code, Codex CLI, OpenCode) from inside the same panel, including multiple agents running in parallel on different parts of a codebase | Native Linux binary; ships its own edit-prediction model (Zeta2) |
 
-Both Cursor and Devin Desktop distribute as AppImages rather than distro packages on Linux — which fits Shanios well: an AppImage runs from anywhere in `@home` without touching the immutable root, same as any other portable binary on this OS. Neither needs anything beyond a normal desktop session; no container or Distrobox required unless you specifically want one for isolation (see Agent Sandboxing below).
+Both Cursor and Devin Desktop distribute as AppImages rather than distro packages on Linux — which fits Shani OS well: an AppImage runs from anywhere in `@home` without touching the immutable root, same as any other portable binary on this OS. Neither needs anything beyond a normal desktop session; no container or Distrobox required unless you specifically want one for isolation (see Agent Sandboxing below).
 
 ## Agentic CLIs & Harnesses
 
 Terminal-native coding agents (harnesses) drive whole tasks — editing files, running commands, iterating on failures. In 2026 they are the fastest-growing category of dev tooling. They are ordinary userland binaries, so they install into `~/.local/bin` (under `@home`, survives updates) or inside Distrobox without touching the immutable root:
 
-| Harness | Install on Shanios | Provider flexibility |
+| Harness | Install on Shani OS | Provider flexibility |
 |---|---|---|
 | **OpenCode** | `curl -fsSL https://opencode.ai/install \| bash` (lands in `~/.local/bin`) or `npm i -g opencode-ai` in Distrobox | Most flexible — 75+ providers via Models.dev, plus local models through Ollama-compatible endpoints |
 | **Claude Code** | `npm install -g @anthropic-ai/claude-code` (Distrobox/nvm) | Anthropic API; point `ANTHROPIC_BASE_URL` at compatible endpoints for other backends |
@@ -256,7 +256,7 @@ Beyond terminal harnesses running locally, 2026's other model is delegation: ass
 | **OpenAI Codex cloud** | chatgpt.com/codex prompt or `@codex` | Diff/PR from sandboxed VM |
 | **Cursor cloud agents** | Editor/mobile/ticket | PR plus run recording |
 
-Review discipline applies to all of them: read the diff, not the summary; never let an agent merge its own code; scope tasks tightly. On Shanios nothing special is required to consume their output — they open ordinary PRs against your hosted repos, which you then review and pull as usual.
+Review discipline applies to all of them: read the diff, not the summary; never let an agent merge its own code; scope tasks tightly. On Shani OS nothing special is required to consume their output — they open ordinary PRs against your hosted repos, which you then review and pull as usual.
 
 ## AI Code Review
 
@@ -464,11 +464,11 @@ Running untrusted LLM-generated code requires isolation beyond standard containe
 
 **Prompt injection mitigation:** never feed untrusted external content (emails, web pages, issue bodies) into the same agent context that has tool access. Run tools that touch sensitive data in isolated contexts without sharing that context with external input sources.
 
-For Shanios desktop users: run agentic workloads inside a Distrobox or Podman container with the restrictions above. The root filesystem needs no extra protection — it's already read-only regardless — but `@home` is already covered by `shani-backup`'s daily + pre-deploy snapshots (see [Backup & Recovery](../system/backup.md)); a manual one-off before a long autonomous run is still cheap insurance.
+For Shani OS desktop users: run agentic workloads inside a Distrobox or Podman container with the restrictions above. The root filesystem needs no extra protection — it's already read-only regardless — but `@home` is already covered by `shani-backup`'s daily + pre-deploy snapshots (see [Backup & Recovery](../system/backup.md)); a manual one-off before a long autonomous run is still cheap insurance.
 
 ## Privacy Posture
 
-Shanios ships with zero telemetry, but AI assistants are your choice to make:
+Shani OS ships with zero telemetry, but AI assistants are your choice to make:
 
 - **Local-only workflow** — code never leaves the machine; verify by blocking the endpoint or simply using no API keys. Agentic harnesses configured against Ollama keep file contents, diffs, and shell output entirely on-device.
 - **Cloud workflow** — read your vendor's data-retention terms before enabling; most offer opt-outs for training on your code (Copilot business tiers, API no-training defaults). Harnesses send more context than autocomplete extensions — full files and command output — so this choice matters more for agents.

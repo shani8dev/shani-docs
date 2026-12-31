@@ -1,7 +1,7 @@
 {
-  "name": "Shanios Docs",
+  "name": "Shani OS Docs",
   "short_name": "ShaniDocs",
-  "description": "Technical documentation for Shanios.",
+  "description": "Technical documentation for Shani OS.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#161514",

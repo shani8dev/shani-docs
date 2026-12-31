@@ -6,7 +6,7 @@ updated: 2026-08-28
 
 # Overlay Filesystem
 
-Shanios uses Linux OverlayFS to present a fully writable `/etc` on top of a read-only root filesystem. This is what makes the immutable OS feel transparent — you can edit any config file as normal, and your changes persist across every update and rollback.
+Shani OS uses Linux OverlayFS to present a fully writable `/etc` on top of a read-only root filesystem. This is what makes the immutable OS feel transparent — you can edit any config file as normal, and your changes persist across every update and rollback.
 
 ## How OverlayFS Works
 

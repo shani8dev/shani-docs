@@ -185,7 +185,7 @@ sudo firewall-cmd --reload
 
 Apache runs as the `http` user, so the files it serves must be readable by that user.
 
-> ⚠️ **Shanios does not use SELinux.** These commands come from the upstream documentation and will fail here — `semanage`, `setsebool`, `restorecon` and `ls -Z` are not installed, and Shanios enforces **AppArmor** (`lsm=landlock,lockdown,yama,integrity,apparmor,bpf`; see [AppArmor](../security/apparmor.md) and Cassini's LSM page). What actually governs a daemon's file access on Shanios is ordinary Unix ownership and permissions — fix those (`setfacl`, `chown`, `chmod`) and nothing SELinux-shaped. AppArmor profiles ship for third-party software; the image ships none of its own.
+> ⚠️ **Shani OS does not use SELinux.** These commands come from the upstream documentation and will fail here — `semanage`, `setsebool`, `restorecon` and `ls -Z` are not installed, and Shani OS enforces **AppArmor** (`lsm=landlock,lockdown,yama,integrity,apparmor,bpf`; see [AppArmor](../security/apparmor.md) and Cassini's LSM page). What actually governs a daemon's file access on Shani OS is ordinary Unix ownership and permissions — fix those (`setfacl`, `chown`, `chmod`) and nothing SELinux-shaped. AppArmor profiles ship for third-party software; the image ships none of its own.
 
 
 
@@ -212,9 +212,9 @@ curl -sI http://127.0.0.1:9000/ | head -1     # is the backend up at all?
 |-------|----------|
 | `AH00558: Could not reliably determine server's FQDN` | Add `ServerName localhost` to `httpd.conf` — cosmetic, does not affect operation |
 | Port 80/443 already in use | Caddy or another service owns the port — bind Apache to `127.0.0.1:8080` and proxy through Caddy |
-| `403 Forbidden` on directory | Check filesystem permissions and the `<Directory>` block's `Require` directive; check ownership and permissions (`ls -l`) — there is no SELinux context on Shanios |
+| `403 Forbidden` on directory | Check filesystem permissions and the `<Directory>` block's `Require` directive; check ownership and permissions (`ls -l`) — there is no SELinux context on Shani OS |
 | `Permission denied` in error log | Apache (`http` user) cannot read the file — fix ownership and permissions (`namei -l <path>`) |
-| Reverse proxy returns 503 | Shanios has no SELinux booleans. Check the proxy target is reachable and that `http` can reach it |
+| Reverse proxy returns 503 | Shani OS has no SELinux booleans. Check the proxy target is reachable and that `http` can reach it |
 | Config changes not taking effect | Run `sudo apachectl configtest` to validate, then `sudo systemctl reload httpd` |
 
 ## See Also

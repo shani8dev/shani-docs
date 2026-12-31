@@ -6,7 +6,7 @@ updated: 2026-08-28
 
 # Understanding Immutability
 
-Shanios's immutability fundamentally changes how you interact with the system. Understanding this concept is key to using Shanios effectively.
+Shani OS's immutability fundamentally changes how you interact with the system. Understanding this concept is key to using Shani OS effectively.
 
 ## What "Immutable" Actually Means Here
 

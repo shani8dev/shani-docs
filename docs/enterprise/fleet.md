@@ -6,19 +6,19 @@ updated: 2026-08-28
 
 # OEM & Fleet Deployment
 
-Shanios is designed for fleet-scale management. Every machine pulls from the same GPG-verified image. Updates are atomic and all-or-nothing. Rollback requires no reimaging. The fleet stays uniform because the OS is replaced wholesale on each update — never patched in place.
+Shani OS is designed for fleet-scale management. Every machine pulls from the same GPG-verified image. Updates are atomic and all-or-nothing. Rollback requires no reimaging. The fleet stays uniform because the OS is replaced wholesale on each update — never patched in place.
 
 Enterprise contact and OEM enquiries: [shani.dev — Enterprise & Vendors](https://shani.dev#enterprise).
 
 ## Why Immutability Solves Fleet Management
 
-Traditional fleet management tooling (Ansible, Puppet, Chef, Salt) solves a problem Shanios makes unnecessary: reconciling the actual state of a mutable system with the desired state. You write playbooks to install packages, configure files, enable services, and fix drift. You run them on a schedule.
+Traditional fleet management tooling (Ansible, Puppet, Chef, Salt) solves a problem Shani OS makes unnecessary: reconciling the actual state of a mutable system with the desired state. You write playbooks to install packages, configure files, enable services, and fix drift. You run them on a schedule.
 
-On Shanios, the root filesystem is physically read-only. A machine cannot drift from the OS image it booted. The only way the OS changes is through `shani-deploy`, which replaces it atomically. Configuration lives in the `/etc` OverlayFS overlay (in `@data`) — tracked separately from the OS image and surviving every update.
+On Shani OS, the root filesystem is physically read-only. A machine cannot drift from the OS image it booted. The only way the OS changes is through `shani-deploy`, which replaces it atomically. Configuration lives in the `/etc` OverlayFS overlay (in `@data`) — tracked separately from the OS image and surviving every update.
 
 The result is a fleet model that looks more like container orchestration than traditional desktop management: the OS is an image, deployments are image swaps, and per-machine state is limited and explicit.
 
-| Concern | Traditional Mutable Linux | Shanios |
+| Concern | Traditional Mutable Linux | Shani OS |
 |---|---|---|
 | Fleet uniformity | Drifts over time; requires reconciliation tools | Every machine on same channel runs identical verified image |
 | Bad update recovery | Reimage or manual rollback; often on-site | One SSH command (`shani-deploy -r`); automatic if unattended |
@@ -95,7 +95,7 @@ flatpak install myorg com.myorg.InternalApp
 
 ### Image Signing
 
-Every Shanios release is signed with key `7B927BFFD4A9EAAA8B666B77DE217F3DA8014792`, and `shani-deploy` hardcodes that fingerprint (`GPG_KEY_ID`) plus the CDN endpoint (`R2_BASE_URL="https://downloads.shani.dev"`) as `readonly` constants — there is no runtime flag or config file that repoints a stock `shani-deploy` binary at a different signing key or a private mirror. Machines running the stock tool always verify against, and download from, the public Shanios infrastructure (R2, with SourceForge-mirror auto-discovery as fallback).
+Every Shani OS release is signed with key `7B927BFFD4A9EAAA8B666B77DE217F3DA8014792`, and `shani-deploy` hardcodes that fingerprint (`GPG_KEY_ID`) plus the CDN endpoint (`R2_BASE_URL="https://downloads.shani.dev"`) as `readonly` constants — there is no runtime flag or config file that repoints a stock `shani-deploy` binary at a different signing key or a private mirror. Machines running the stock tool always verify against, and download from, the public Shani OS infrastructure (R2, with SourceForge-mirror auto-discovery as fallback).
 
 An OEM that needs its own signing key does so at the **image-build layer**, not at runtime on deployed machines — see [Custom & Cloud Image Building](#custom-cloud-image-building) below, where the Packer AMI pipeline accepts `PKR_VAR_gpg_public_key` to bake in an organisation's own key at build time. Redirecting the *ongoing* update pipeline (the `shani-deploy` running on already-deployed machines) to a private CDN or a different signing key requires forking `shani-deploy` (GPLv3, source available) and rebuilding the image with the patched constants — this is not a supported runtime configuration surface today.
 
@@ -156,10 +156,10 @@ A GitHub Actions workflow (`.github/workflows/build-ami.yml`) builds the AMI via
 
 [shani-builder](https://github.com/shani8dev/shani-builder) is the shared build infrastructure an OEM would need if customising further:
 
-- **`docker/`** — the privileged Arch-based container (`shrinivasvkumbhar/shani-builder`) that `shani-install-media` uses to assemble images/ISOs; it pre-imports the Shanios signing key and adds the `[shani]` pacman repo
+- **`docker/`** — the privileged Arch-based container (`shrinivasvkumbhar/shani-builder`) that `shani-install-media` uses to assemble images/ISOs; it pre-imports the Shani OS signing key and adds the `[shani]` pacman repo
 - **`pkg/pkg-builder.sh`** — a fully automated pipeline that builds, GPG-signs, and publishes custom Arch packages to a `repo-add`-managed package repository, driven entirely by environment variables (`SSH_PRIVATE_KEY`, `GPG_PRIVATE_KEY`, `GPG_PASSPHRASE`) rather than positional CLI args, so credentials never show up in `ps aux`
 
-The Docker image is based on `archlinux:base-devel` and pre-installs everything needed to build Shanios images: `pacman`, `btrfs-progs`, `zstd`, `squashfs-tools`, `archiso`, `dracut`, `systemd-ukify`, `sbsigntools`, and the Shanios signing keyring. It runs as a privileged container because image assembly requires `btrfs receive`, loop mounts, and chroot operations that need full host access.
+The Docker image is based on `archlinux:base-devel` and pre-installs everything needed to build Shani OS images: `pacman`, `btrfs-progs`, `zstd`, `squashfs-tools`, `archiso`, `dracut`, `systemd-ukify`, `sbsigntools`, and the Shani OS signing keyring. It runs as a privileged container because image assembly requires `btrfs receive`, loop mounts, and chroot operations that need full host access.
 
 Two GitHub Actions workflows orchestrate CI:
 
@@ -170,7 +170,7 @@ Building a fully custom OEM/AMI image is therefore a real, documented pipeline (
 
 ### Using the Shani OS Package Repo on Other Systems
 
-The `[shani]` pacman repository at `repo.shani.dev` is not locked to Shani OS installs. Any Arch-based distribution (Arch Linux, Manjaro, EndeavourOS, CachyOS, etc.) can add the repo to pull individual Shanios tools:
+The `[shani]` pacman repository at `repo.shani.dev` is not locked to Shani OS installs. Any Arch-based distribution (Arch Linux, Manjaro, EndeavourOS, CachyOS, etc.) can add the repo to pull individual Shani OS tools:
 
 ```ini
 # /etc/pacman.conf
@@ -186,7 +186,7 @@ sudo pacman-key --lsign-key 7B927BFFD4A9EAAA8B666B77DE217F3DA8014792
 sudo pacman -S shani-keyring
 ```
 
-Available packages include `gen-efi` (Secure Boot UKI generation), `shani-health` (system diagnostics), `shani-deploy` (atomic updates), and `shani-tools` (maintenance utilities) — useful for borrowing Shanios tooling without running the full OS.
+Available packages include `gen-efi` (Secure Boot UKI generation), `shani-health` (system diagnostics), `shani-deploy` (atomic updates), and `shani-tools` (maintenance utilities) — useful for borrowing Shani OS tooling without running the full OS.
 
 ---
 
@@ -211,7 +211,7 @@ sudo shani-deploy -t latest
 ### Automated Unattended Updates
 
 `shani-deploy` deliberately ships **no timer that deploys and reboots on its
-own**. The reboot moment is the one thing a fleet has to control, so Shanios
+own**. The reboot moment is the one thing a fleet has to control, so Shani OS
 leaves it to you; a timer that rebooted behind your back would defeat the
 maintenance-window model the rest of this page describes.
 
@@ -220,13 +220,13 @@ download is already finished when your window opens — see
 [Pre-staging Updates](#pre-staging-updates) below.
 
 If you still want the deploy itself on a schedule, drive `shani-deploy` from
-a timer you own. The unit names here are yours to choose; Shanios does not
+a timer you own. The unit names here are yours to choose; Shani OS does not
 provide them:
 
 ```ini
 # /etc/systemd/system/my-fleet-deploy.timer
 [Unit]
-Description=Scheduled Shanios deploy for this host
+Description=Scheduled Shani OS deploy for this host
 
 [Timer]
 OnCalendar=weekly
@@ -239,7 +239,7 @@ WantedBy=timers.target
 ```ini
 # /etc/systemd/system/my-fleet-deploy.service
 [Unit]
-Description=Scheduled Shanios deploy for this host
+Description=Scheduled Shani OS deploy for this host
 
 [Service]
 Type=oneshot
@@ -344,7 +344,7 @@ diff /data/overlay/etc/upper/ssh/sshd_config /etc/ssh/sshd_config
 
 ## School Labs and Shared Computing
 
-Shanios is particularly well-suited to environments where users cannot be trusted to preserve the OS — school labs, library terminals, shared workstations, kiosks.
+Shani OS is particularly well-suited to environments where users cannot be trusted to preserve the OS — school labs, library terminals, shared workstations, kiosks.
 
 A user cannot persistently corrupt the immutable root. Changes to system files are impossible. Changes to `/etc` via OverlayFS are per-machine and auditable.
 
@@ -439,7 +439,7 @@ ssh admin@machine-name.tailnet.ts.net 'sudo shani-deploy -r && sudo reboot'
 
 ## Security Posture for Enterprise Compliance
 
-Shanios's default security configuration is designed to pass enterprise security audits without additional hardening steps:
+Shani OS's default security configuration is designed to pass enterprise security audits without additional hardening steps:
 
 - Six simultaneous Linux Security Modules (AppArmor, Landlock, Lockdown, Yama, IMA/EVM listed with no policy shipped, BPF LSM)
 - Immutable root filesystem — even root cannot write to system paths at runtime
@@ -458,7 +458,7 @@ LUKS2 keys never leave the device. TPM2 sealing binds to PCRs 0 and 7 — the fi
 
 ## Gaps and Roadmap
 
-To keep this page honest about what exists versus what a larger enterprise deployment might expect, the following are **not** currently implemented anywhere in the Shanios codebase, and should not be assumed:
+To keep this page honest about what exists versus what a larger enterprise deployment might expect, the following are **not** currently implemented anywhere in the Shani OS codebase, and should not be assumed:
 
 - **No centralised fleet dashboard.** There is no web console or MDM-style server for viewing fleet-wide status, pushing configuration, or triggering updates across machines. Fleet coordination today means SSH/Tailscale plus your own scripting (cron + `shani-deploy` + `shani-health --verify`), as described above.
 - **No runtime-configurable private update mirror or signing key.** As covered above, `R2_BASE_URL` and `GPG_KEY_ID` are compile-time constants in `shani-deploy`. A private CDN or OEM signing key for *ongoing* updates requires forking the tool, not a config setting.

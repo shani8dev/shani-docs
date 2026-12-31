@@ -12,7 +12,7 @@ If you're coming from Ubuntu, Fedora, Arch, or any mutable Linux distro, the mai
 
 On a traditional Linux distribution, software installation means writing files into the OS root. The package manager is the single source of truth for what is installed.
 
-On Shanios, the OS root is frozen — a verified, signed image. You do not write into it because doing so would undermine the reliability guarantee: if you can add arbitrary packages to the OS, the OS is no longer the reproducible artefact that the update pipeline verified.
+On Shani OS, the OS root is frozen — a verified, signed image. You do not write into it because doing so would undermine the reliability guarantee: if you can add arbitrary packages to the OS, the OS is no longer the reproducible artefact that the update pipeline verified.
 
 Instead, persistent layers sit alongside the OS, each in its own Btrfs subvolume:
 
@@ -33,7 +33,7 @@ All of these survive every OS update and rollback. They are never touched by `sh
 
 ### GUI Applications
 
-| Traditional | Shanios |
+| Traditional | Shani OS |
 |---|---|
 | `sudo apt install firefox` | `flatpak install flathub org.mozilla.firefox` |
 | `sudo dnf install gimp` | `flatpak install flathub org.gimp.GIMP` |
@@ -45,7 +45,7 @@ Search for the Flatpak app ID at [flathub.org](https://flathub.org) or via `flat
 
 ### CLI Tools and Development Runtimes
 
-| Traditional | Shanios |
+| Traditional | Shani OS |
 |---|---|
 | `sudo apt install nodejs` | `nix-env -iA nixpkgs.nodejs` |
 | `sudo pacman -S python` | `nix-env -iA nixpkgs.python312` |
@@ -76,7 +76,7 @@ nix-env -iA nixpkgs.package-name
 
 Windows `.exe` software runs through Wine — no Windows licence required, no VM overhead for most apps.
 
-| Traditional | Shanios |
+| Traditional | Shani OS |
 |---|---|
 | Run a Windows `.exe` installer | Open with Bottles — creates an isolated Wine environment |
 | Install a Windows productivity tool | Bottles → Create bottle → Run Executable |
@@ -90,7 +90,7 @@ For portable AppImage tools: download the `.AppImage`, make it executable, and r
 
 ### System Updates
 
-| Traditional | Shanios |
+| Traditional | Shani OS |
 |---|---|
 | `sudo apt upgrade` | `sudo shani-deploy` |
 | `sudo pacman -Syu` | `sudo shani-deploy` |
@@ -102,7 +102,7 @@ For portable AppImage tools: download the `.AppImage`, make it executable, and r
 
 ### Containers and VMs
 
-| Traditional | Shanios |
+| Traditional | Shani OS |
 |---|---|
 | `docker run` | `podman run` (rootless, drop-in compatible) |
 | System-level service with `apt install` | `podman run` for containerised services; Distrobox for binaries |
@@ -111,7 +111,7 @@ For portable AppImage tools: download the `.AppImage`, make it executable, and r
 
 ### System-Level Software (Not Available on Host)
 
-| Traditional | Shanios Alternative |
+| Traditional | Shani OS Alternative |
 |---|---|
 | `sudo pacman -S foo` to the live root | Flatpak, Nix, Distrobox, Snap |
 | Modify `/usr`, `/bin`, `/lib` at runtime | `/etc` overlay for config; Distrobox for binaries |
@@ -174,7 +174,7 @@ sudo rm /data/overlay/etc/upper/path/to/file
 
 ## Installing a Development Environment
 
-A typical developer setup on Shanios:
+A typical developer setup on Shani OS:
 
 ```bash
 # CLI tools via Nix — no root, no conflicts, pinned versions

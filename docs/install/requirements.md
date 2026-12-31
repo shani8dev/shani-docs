@@ -16,11 +16,11 @@ updated: 2026-08-28
 | Firmware | UEFI (required) | UEFI with TPM 2.0 |
 | Installation Media | 8 GB USB drive | 16 GB USB 3.0 drive |
 
-> **Why 32GB minimum?** Shanios maintains two complete system images (`@blue` and `@green`) for atomic updates. However, Btrfs Copy-on-Write shares unchanged data between them, resulting in only ~18% overhead compared to traditional systems. In practice the installer itself only refuses disks smaller than 30 GB — the lower enforced floor accounts for the real usable capacity of media nominally sold as "32 GB" (partition tables, wear-leveling, etc.), but 32 GB+ is still what we recommend for comfortable headroom. (It was 28 GB until 2026-09-24; a fresh desktop install on 28 GB left less than the 10 GB an update needs.)
+> **Why 32GB minimum?** Shani OS maintains two complete system images (`@blue` and `@green`) for atomic updates. However, Btrfs Copy-on-Write shares unchanged data between them, resulting in only ~18% overhead compared to traditional systems. In practice the installer itself only refuses disks smaller than 30 GB — the lower enforced floor accounts for the real usable capacity of media nominally sold as "32 GB" (partition tables, wear-leveling, etc.), but 32 GB+ is still what we recommend for comfortable headroom. (It was 28 GB until 2026-09-24; a fresh desktop install on 28 GB left less than the 10 GB an update needs.)
 
 ## Disk Partition Layout
 
-Shanios uses a simple two-partition layout — there are no separate `/home`, `/var`, or swap partitions. All subvolumes live within the single Btrfs partition.
+Shani OS uses a simple two-partition layout — there are no separate `/home`, `/var`, or swap partitions. All subvolumes live within the single Btrfs partition.
 
 | Partition | Filesystem | Size | Purpose |
 |-----------|-----------|------|---------|
@@ -32,7 +32,7 @@ When full-disk encryption is chosen, the Btrfs partition is wrapped in a LUKS2 c
 ## Firmware Requirements
 
 - **UEFI required** — legacy BIOS is not supported
-- **Secure Boot** — optional but recommended; Shanios signs its bootloader and kernel with a MOK (Machine Owner Key) that is baked into the system image at build time — every machine installed from the same signed ISO shares the same key
+- **Secure Boot** — optional but recommended; Shani OS signs its bootloader and kernel with a MOK (Machine Owner Key) that is baked into the system image at build time — every machine installed from the same signed ISO shares the same key
 - **TPM 2.0** — optional; required for automatic LUKS2 unlock without passphrase
 
 ## Not Supported
@@ -76,7 +76,7 @@ ls /dev/tpm*
 
 | Symptom | Cause | Fix |
 |---------|-------|-----|
-| `uname -m` shows `i686` | 32-bit system | Shanios does not support 32-bit — install an Arch-based 32-bit distro instead |
+| `uname -m` shows `i686` | 32-bit system | Shani OS does not support 32-bit — install an Arch-based 32-bit distro instead |
 | `grep vmx` returns nothing | Virtualization disabled in BIOS | Enable VT-x (Intel) or AMD-V (AMD) in BIOS under CPU settings |
 | `/sys/firmware/efi` doesn't exist | System booted in Legacy BIOS/CSM mode | Reboot into BIOS and disable CSM / enable UEFI mode |
 | TPM shows as not available | TPM disabled or set to Intel PTT | Enable TPM 2.0 in BIOS under Security settings |

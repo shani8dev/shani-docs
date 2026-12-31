@@ -72,7 +72,7 @@ A `WARNING` for a file that changed after an OS deployment is **expected** — t
 
 ## After an OS Deployment
 
-On Shanios there is no rolling package update path: the host binaries change wholesale each time you deploy a new OS version (`sudo shani-deploy`). Every deployed version bump replaces the entire root filesystem, so all stored hashes legitimately change at once — update the baseline immediately after each deployed OS version bump:
+On Shani OS there is no rolling package update path: the host binaries change wholesale each time you deploy a new OS version (`sudo shani-deploy`). Every deployed version bump replaces the entire root filesystem, so all stored hashes legitimately change at once — update the baseline immediately after each deployed OS version bump:
 
 ```bash
 sudo shani-deploy

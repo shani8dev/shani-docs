@@ -4,9 +4,9 @@ section: Software & Apps
 updated: 2026-08-28
 ---
 
-# Containers on Shanios
+# Containers on Shani OS
 
-Shanios is a first-class container platform. The following runtimes are pre-installed and ready to use:
+Shani OS is a first-class container platform. The following runtimes are pre-installed and ready to use:
 
 | Runtime | Best for | Wiki |
 |---|---|---|

@@ -6,9 +6,9 @@ updated: 2026-08-28
 
 # Apptainer (HPC Containers)
 
-Apptainer (formerly Singularity) is the container runtime built for HPC. It packages your entire software environment into a single `.sif` (Singularity Image Format) file that runs identically on your Shanios workstation and on any SLURM/PBS/LSF cluster that has Apptainer installed. No root daemon required — it runs as an unprivileged user out of the box.
+Apptainer (formerly Singularity) is the container runtime built for HPC. It packages your entire software environment into a single `.sif` (Singularity Image Format) file that runs identically on your Shani OS workstation and on any SLURM/PBS/LSF cluster that has Apptainer installed. No root daemon required — it runs as an unprivileged user out of the box.
 
-Apptainer is pre-installed on Shanios. No configuration required.
+Apptainer is pre-installed on Shani OS. No configuration required.
 
 ## Apptainer vs Podman vs Distrobox
 

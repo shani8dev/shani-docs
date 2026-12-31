@@ -8,7 +8,7 @@ updated: 2026-08-28
 
 LXC and LXD provide full Linux system containers — a complete operating system (init system, services, network stack) inside an isolated environment that shares the host kernel. This sits between application containers (Podman) and full virtual machines (QEMU/KVM) in terms of isolation and overhead.
 
-On Shanios, LXC and LXD are pre-installed with dedicated Btrfs subvolumes (`@lxc` and `@lxd`). `lxd.socket` is socket-activated. `lxcfs.service` is enabled — it virtualises `/proc/cpuinfo`, `/proc/meminfo`, and similar files so containers report per-container values rather than host totals. Containers survive every OS update and rollback untouched.
+On Shani OS, LXC and LXD are pre-installed with dedicated Btrfs subvolumes (`@lxc` and `@lxd`). `lxd.socket` is socket-activated. `lxcfs.service` is enabled — it virtualises `/proc/cpuinfo`, `/proc/meminfo`, and similar files so containers report per-container values rather than host totals. Containers survive every OS update and rollback untouched.
 
 ## When to Use LXD
 
@@ -31,7 +31,7 @@ On Shanios, LXC and LXD are pre-installed with dedicated Btrfs subvolumes (`@lxc
 
 ## Setup
 
-`lxd.socket` is socket-activated on Shanios. Your user is automatically added to the `lxd` group during installation. Initialize LXD on first use:
+`lxd.socket` is socket-activated on Shani OS. Your user is automatically added to the `lxd` group during installation. Initialize LXD on first use:
 
 ```bash
 # Interactive wizard (choose btrfs as storage backend)

@@ -6,7 +6,7 @@ updated: 2026-08-28
 
 # Audio (PipeWire)
 
-Shanios uses **PipeWire** as the entire audio (and video) server on every edition — it replaces PulseAudio and JACK with a single unified daemon that's compatible with both APIs. `shani-multimedia` installs the full stack; **WirePlumber** is the session manager that handles routing and device policy.
+Shani OS uses **PipeWire** as the entire audio (and video) server on every edition — it replaces PulseAudio and JACK with a single unified daemon that's compatible with both APIs. `shani-multimedia` installs the full stack; **WirePlumber** is the session manager that handles routing and device policy.
 
 ## The Stack
 

@@ -6,7 +6,7 @@ updated: 2026-08-28
 
 # Development Environments
 
-Shanios works as a daily development machine, but the workflow differs from a traditional distro: `/usr` is read-only and there is no package manager on the host. Toolchains, IDEs, and services live in runtime layers outside the root — update with `sudo shani-deploy`, roll back with `sudo shani-deploy -r`, check health with `shani-health`, and nothing about your projects, toolchains, or editor config moves.
+Shani OS works as a daily development machine, but the workflow differs from a traditional distro: `/usr` is read-only and there is no package manager on the host. Toolchains, IDEs, and services live in runtime layers outside the root — update with `sudo shani-deploy`, roll back with `sudo shani-deploy -r`, check health with `shani-health`, and nothing about your projects, toolchains, or editor config moves.
 
 ## What Is Pre-Installed
 
@@ -70,7 +70,7 @@ uv pip install -r requirements.txt
 pip install poetry
 poetry install --no-root
 
-> 💡 **Shanios tip:** Always create venvs inside `~/venvs/` or project directories under `@home`. Never install packages system-wide via `pip install` — the immutable root cannot accept writes and it breaks reproducibility.
+> 💡 **Shani OS tip:** Always create venvs inside `~/venvs/` or project directories under `@home`. Never install packages system-wide via `pip install` — the immutable root cannot accept writes and it breaks reproducibility.
 ```
 
 ### Node.js
@@ -94,7 +94,7 @@ fnm use 22
 curl -fsSL https://pnpm.io/install.sh | sh
 pnpm install
 
-> 💡 **Shanios tip:** nvm and fnm both store their data under `~/.nvm` or `~/.fnm` in `@home`, so they survive OS updates and rollbacks. Avoid `sudo npm install -g` — global installs under the read-only `/usr` are unreliable; use Distrobox or Nix for globally available tools.
+> 💡 **Shani OS tip:** nvm and fnm both store their data under `~/.nvm` or `~/.fnm` in `@home`, so they survive OS updates and rollbacks. Avoid `sudo npm install -g` — global installs under the read-only `/usr` are unreliable; use Distrobox or Nix for globally available tools.
 ```
 
 ### Rust
@@ -105,19 +105,19 @@ rustup lives entirely in your home directory and works unmodified — `~/.cargo`
 curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh && rustup toolchain install stable
 ```
 
-> 💡 **Shanios tip:** Rust toolchains are completely self-contained under `@home`. No host-package-manager steps needed. `rustup override set stable` in your shell profile makes it persist across Distrobox/Nix contexts.
+> 💡 **Shani OS tip:** Rust toolchains are completely self-contained under `@home`. No host-package-manager steps needed. `rustup override set stable` in your shell profile makes it persist across Distrobox/Nix contexts.
 
 ### Java
 
-The JDK is not pre-installed on Shanios — install it via one of these layers:
+The JDK is not pre-installed on Shani OS — install it via one of these layers:
 
-| Layer | Command | Shanios Pattern |
+| Layer | Command | Shani OS Pattern |
 |-------|---------|-----------------|
 | **Nix** | `nix-env -iA nixpkgs.openjdk_17` | Installs to Nix profile; `~/.java` in `@home`; survives rollbacks |
 | **Distrobox** | `distrobox create --name java-dev --image ubuntu:24.04` then `apt install openjdk-17-jdk` | Full Ubuntu env with `apt`; `~/.java` in `@home`; good for AUR-prohibited setups |
 | **SDKMAN** | `curl -s "https://get.sdkman.io" | bash && sdk install java 17` | Stores data under `~/.sdkman/candidates` in `@home`; single binary, no profile pollution |
 
-> 💡 **Shanios tip:** Avoid `sudo apt install openjdk` on the host — `/usr` is read-only. Use Nix for reproducible CLI toolchains, Distrobox for full mutable environments, or SDKMAN for self-contained version management. All store user data under `@home` and survive OS updates.
+> 💡 **Shani OS tip:** Avoid `sudo apt install openjdk` on the host — `/usr` is read-only. Use Nix for reproducible CLI toolchains, Distrobox for full mutable environments, or SDKMAN for self-contained version management. All store user data under `@home` and survive OS updates.
 
 ### Go / C / C++
 
@@ -129,7 +129,7 @@ nix-shell -p gcc                        # C compiler
 nix-shell -p cmake                      # C/C++ build system
 ```
 
-> 💡 **Shanios tip:** Nix shells provide ephemeral environments that disappear when you `exit`. Your `~/.cargo` and `~/.rustup` persist, but project-specific toolchains (Go modules, CMake toolchains) live inside the shell and don't pollute your host path.
+> 💡 **Shani OS tip:** Nix shells provide ephemeral environments that disappear when you `exit`. Your `~/.cargo` and `~/.rustup` persist, but project-specific toolchains (Go modules, CMake toolchains) live inside the shell and don't pollute your host path.
 
 ### Per-Project Environments with shell.nix
 
@@ -153,7 +153,7 @@ cd ~/projects/myapp && nix-shell   # drops you into the pinned environment
 
 ## Language Toolchains Quick-Reference (July 2026)
 
-| Language | Recommended Tool | Shanios Pattern |
+| Language | Recommended Tool | Shani OS Pattern |
 |---|---|---|
 | **Python** | `python3 -m venv .venv` | Create inside `~/venvs/` under `@home`; use `uv` or `pip` |
 | **Python** | `poetry install` | Declarative `pyproject.toml`; locks reproduce exact env |
@@ -292,4 +292,4 @@ Config in `@home` and `/etc` survives updates and rollbacks. Container storage p
 - [Containers](containers) — Podman, compose, quadlets
 - [Virtual Machines](vms) — kernel and driver testing
 - [GPU Containers](gpu-containers) — CUDA/ROCm compute workflows
-- [The Shanios Software Ecosystem](https://blog.shani.dev/post/shani-os-software-ecosystem) — when to use which layer
+- [The Shani OS Software Ecosystem](https://blog.shani.dev/post/shani-os-software-ecosystem) — when to use which layer

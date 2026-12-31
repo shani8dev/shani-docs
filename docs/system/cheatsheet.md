@@ -6,7 +6,7 @@ updated: 2026-08-28
 
 # Command Cheatsheet
 
-One-line-per-task reference for daily Shanios operation. Printable. Full detail lives in the pages linked at the bottom.
+One-line-per-task reference for daily Shani OS operation. Printable. Full detail lives in the pages linked at the bottom.
 
 | Task | Go-to command |
 |------|---------------|
@@ -135,7 +135,7 @@ systemctl --failed              # Failed units this boot
 systemctl list-timers 'btrfs-*' 'flatpak-*' 'shani-*'
 ```
 
-Lists scrub, Flatpak auto-update, and Shanios maintenance timers with next-fire times.
+Lists scrub, Flatpak auto-update, and Shani OS maintenance timers with next-fire times.
 
 ## See Also
 

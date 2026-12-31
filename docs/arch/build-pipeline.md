@@ -6,7 +6,7 @@ updated: 2026-08-28
 
 # Build Pipeline
 
-Shanios images are produced by a multi-stage build pipeline that takes a package list, an overlay filesystem, and a profile-specific customization script, and outputs a compressed Btrfs send-stream (`.zst`), an ISO, or both. The entire pipeline runs inside a privileged Docker container so the host system is never modified.
+Shani OS images are produced by a multi-stage build pipeline that takes a package list, an overlay filesystem, and a profile-specific customization script, and outputs a compressed Btrfs send-stream (`.zst`), an ISO, or both. The entire pipeline runs inside a privileged Docker container so the host system is never modified.
 
 ## Overview
 

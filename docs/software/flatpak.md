@@ -6,7 +6,7 @@ updated: 2026-08-28
 
 # Flatpak
 
-Flatpak is the primary method for installing GUI applications on Shanios. Flathub is pre-configured and ready to use from first boot — no setup required. Flatpak app data lives in the `@flatpak` Btrfs subvolume, which is shared between both `@blue` and `@green` OS slots — your installed apps are available regardless of which slot you have booted, and survive every OS update and rollback untouched.
+Flatpak is the primary method for installing GUI applications on Shani OS. Flathub is pre-configured and ready to use from first boot — no setup required. Flatpak app data lives in the `@flatpak` Btrfs subvolume, which is shared between both `@blue` and `@green` OS slots — your installed apps are available regardless of which slot you have booted, and survive every OS update and rollback untouched.
 
 ## Pre-Installed Apps
 

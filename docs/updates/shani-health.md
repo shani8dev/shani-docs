@@ -6,7 +6,7 @@ updated: 2026-08-28
 
 # shani-health Reference
 
-`shani-health` is the system health and diagnostics CLI for Shanios. It provides a comprehensive single-command view of your system's state: boot chain, security posture, storage, hardware, networking, packages, containers, and more. It is the primary tool for diagnosing issues and checking system integrity.
+`shani-health` is the system health and diagnostics CLI for Shani OS. It provides a comprehensive single-command view of your system's state: boot chain, security posture, storage, hardware, networking, packages, containers, and more. It is the primary tool for diagnosing issues and checking system integrity.
 
 ---
 
@@ -236,7 +236,7 @@ Safe to attach to bug reports — no private keys or passwords are included.
 ssh admin@machine-name.tailnet.ts.net 'shani-health --boot'
 ```
 
-To automate that on a schedule, run it from a timer you own — Shanios does
+To automate that on a schedule, run it from a timer you own — Shani OS does
 not ship one. Note the `Unit=` line in the timer: without it systemd looks
 for a *service* named after the timer, and the report never runs.
 

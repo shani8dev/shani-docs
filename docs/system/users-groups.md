@@ -151,12 +151,12 @@ sudo passwd -S alice
 # status: PS=password set, LK=locked, NP=no password
 ```
 
-**By default a Shanios account's password does not expire.** That output is
+**By default a Shani OS account's password does not expire.** That output is
 the default, not an edge case: `max-days 99999` is roughly 274 years, and
 `inactive-days -1` means an account is never auto-locked for going unused.
 
 The flip side is that no strength policy is enforced either. `shani-core`
-declares `libpwquality` as a dependency, but nothing in the Shanios overlay
+declares `libpwquality` as a dependency, but nothing in the Shani OS overlay
 references `pam_pwquality` in a PAM stack, so the library is present and
 inert. If you want complexity or length enforced, wire it up yourself:
 

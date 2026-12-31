@@ -6,7 +6,7 @@ updated: 2026-08-28
 
 # Blue-Green Deployment
 
-Shanios implements blue-green deployment using Btrfs subvolumes — a strategy adapted from DevOps for desktop Linux.
+Shani OS implements blue-green deployment using Btrfs subvolumes — a strategy adapted from DevOps for desktop Linux.
 
 ## How It Works
 

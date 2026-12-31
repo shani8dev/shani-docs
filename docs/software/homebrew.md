@@ -8,7 +8,7 @@ updated: 2026-08-28
 
 Homebrew is an optional, user-space package manager that installs software under `/home/linuxbrew/`. It is useful if you are familiar with macOS tooling, need a package that is not in Nix, or want cross-platform consistency between macOS and Linux environments.
 
-Homebrew is **not pre-installed** on Shanios — use Nix or Distrobox first. Install Homebrew only if you have a specific reason to.
+Homebrew is **not pre-installed** on Shani OS — use Nix or Distrobox first. Install Homebrew only if you have a specific reason to.
 
 ## Installing Homebrew
 
@@ -16,7 +16,7 @@ Homebrew is **not pre-installed** on Shanios — use Nix or Distrobox first. Ins
 # Install Homebrew (user-space, no root required)
 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
 
-# No PATH setup needed: Shanios's shell defaults (Zsh, Bash and Fish) pick
+# No PATH setup needed: Shani OS's shell defaults (Zsh, Bash and Fish) pick
 # Homebrew up automatically once /home/linuxbrew/.linuxbrew/bin/brew exists.
 # Skip the installer's "add brew shellenv to your rc file" step and just
 # open a new terminal.
@@ -70,7 +70,7 @@ Homebrew installs everything under `/home/linuxbrew/`, which lives on the `@home
 | Rollback | Limited | Built-in |
 | Recommended for | macOS familiarity | General CLI use |
 
-For most cases on Shanios, **Nix is preferred** — it is pre-installed, supports multiple package versions simultaneously, and has built-in rollback. Use Homebrew only when a specific tool is not available in Nix or when cross-platform `brew` scripts are a requirement.
+For most cases on Shani OS, **Nix is preferred** — it is pre-installed, supports multiple package versions simultaneously, and has built-in rollback. Use Homebrew only when a specific tool is not available in Nix or when cross-platform `brew` scripts are a requirement.
 
 ## See Also
 

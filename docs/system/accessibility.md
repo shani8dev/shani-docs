@@ -6,7 +6,7 @@ updated: 2026-08-28
 
 # Accessibility
 
-Shanios pre-installs a full accessibility stack on every desktop edition (GNOME, KDE Plasma, and COSMIC) — a screen reader, speech synthesis, braille display support, and a complete set of input methods for non-Latin scripts. None of it needs to be installed separately; it's a matter of turning on what you need.
+Shani OS pre-installs a full accessibility stack on every desktop edition (GNOME, KDE Plasma, and COSMIC) — a screen reader, speech synthesis, braille display support, and a complete set of input methods for non-Latin scripts. None of it needs to be installed separately; it's a matter of turning on what you need.
 
 ## Screen Reader — Orca
 

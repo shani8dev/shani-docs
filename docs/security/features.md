@@ -6,7 +6,7 @@ updated: 2026-08-28
 
 # Security Features
 
-Shanios implements defence-in-depth security across every layer — from firmware to userspace. All features are active from first boot with no manual configuration required.
+Shani OS implements defence-in-depth security across every layer — from firmware to userspace. All features are active from first boot with no manual configuration required.
 
 ## Security Stack Overview
 
@@ -25,7 +25,7 @@ Shanios implements defence-in-depth security across every layer — from firmwar
 
 The root filesystem is mounted read-only at the VFS layer — enforced by the kernel, not by DAC/MAC policy. A process running as root cannot write to `/usr/bin` or `/lib`. `/etc` is the exception: it is a writable OverlayFS (see below), so root *can* write there — `gen-efi` writes `/etc/kernel/install_cmdline_<slot>` and `/etc/crypttab` on every deploy.
 
-Most persistent malware works by writing a backdoor to a system path that survives reboot. On Shanios, there is nowhere to write it. The system that passed build-time GPG verification is the system that runs — byte for byte — until the next deliberate `shani-deploy` update. An attacker who compromises a running session has a session, not persistence.
+Most persistent malware works by writing a backdoor to a system path that survives reboot. On Shani OS, there is nowhere to write it. The system that passed build-time GPG verification is the system that runs — byte for byte — until the next deliberate `shani-deploy` update. An attacker who compromises a running session has a session, not persistence.
 
 The `/etc` OverlayFS and the `@data` subvolume are writable, but they are user-visible and auditable. The OS binaries are not.
 
@@ -45,7 +45,7 @@ boot cleanly on the tested hardware; if you hit a driver or feature that
 needs one of those paths (e.g. some NVIDIA/kexec/hibernation setups), drop
 the token and reboot.
 
-Most Linux distributions enable one or two LSMs. Shanios enables all six simultaneously — each layer providing independent protection that remains in effect even if another is bypassed.
+Most Linux distributions enable one or two LSMs. Shani OS enables all six simultaneously — each layer providing independent protection that remains in effect even if another is bypassed.
 
 | LSM | What it does |
 |-----|-------------|
@@ -63,7 +63,7 @@ Most Linux distributions enable one or two LSMs. Shanios enables all six simulta
 Every OS update is verified before deployment:
 
 1. **SHA256 checksum** — confirms file integrity after download
-2. **GPG signature** — confirms the image was signed by the Shanios project key (`7B927BFFD4A9EAAA8B666B77DE217F3DA8014792`)
+2. **GPG signature** — confirms the image was signed by the Shani OS project key (`7B927BFFD4A9EAAA8B666B77DE217F3DA8014792`)
 3. **Btrfs snapshot** — taken of the inactive slot before overwriting, providing an additional rollback point
 
 `shani-deploy` refuses to deploy any image that fails either check. The key is on public keyservers at `keys.openpgp.org`. The result is a continuous chain: the image verified at download time is the image `btrfs receive` writes to the slot — byte-for-byte identical to what passed build QA.
@@ -95,7 +95,7 @@ See [TPM2 Enrollment](tpm2) for setup and [LUKS Management](luks) for keyslot ma
 
 ## Secure Boot
 
-Shanios uses Shim for Secure Boot — the same mechanism used by mainstream Linux distributions. The MOK (Machine Owner Key) is baked into the system image at build time — every machine installed from the same signed ISO shares the same key. A fresh keypair is only generated on the spot as a fallback, if keys are missing or invalid on a given image. Every UKI that `gen-efi` generates is signed with this key.
+Shani OS uses Shim for Secure Boot — the same mechanism used by mainstream Linux distributions. The MOK (Machine Owner Key) is baked into the system image at build time — every machine installed from the same signed ISO shares the same key. A fresh keypair is only generated on the spot as a fallback, if keys are missing or invalid on a given image. Every UKI that `gen-efi` generates is signed with this key.
 
 The full boot chain:
 

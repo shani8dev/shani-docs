@@ -149,7 +149,7 @@ sudo setfacl -x u:bob file.txt
 sudo setfacl -b file.txt
 ```
 
-Filesystems must be mounted with ACL support for this to work — ext4 and XFS enable it by default; Btrfs (Shanios's own root and `@home`) supports ACLs natively with no mount option needed.
+Filesystems must be mounted with ACL support for this to work — ext4 and XFS enable it by default; Btrfs (Shani OS's own root and `@home`) supports ACLs natively with no mount option needed.
 
 ---
 

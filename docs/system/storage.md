@@ -194,7 +194,7 @@ sudo xfs_growfs /mountpoint
 
 ## LVM — Logical Volume Management
 
-`lvm2` is pre-installed, giving you a resizable-volume layer beneath any non-Btrfs filesystem (the Shanios OS itself uses Btrfs subvolumes instead of LVM — this is for additional drives or manual partitioning where you want LVM's flexibility).
+`lvm2` is pre-installed, giving you a resizable-volume layer beneath any non-Btrfs filesystem (the Shani OS OS itself uses Btrfs subvolumes instead of LVM — this is for additional drives or manual partitioning where you want LVM's flexibility).
 
 ```bash
 # Create a physical volume on a partition
@@ -253,7 +253,7 @@ sudo mdadm /dev/md0 --add /dev/sdd1
 sudo mdadm --stop /dev/md0
 ```
 
-> As with LVM, this is for additional drives you manage yourself — Shanios's own OS storage uses Btrfs subvolumes, not `md` RAID.
+> As with LVM, this is for additional drives you manage yourself — Shani OS's own OS storage uses Btrfs subvolumes, not `md` RAID.
 
 ---
 
@@ -469,7 +469,7 @@ zramctl                          # show ZRAM devices and compression ratio
 cat /proc/swaps                  # all active swap sources
 ```
 
-Shanios sets up swap at install time: ZRAM plus a swapfile created in the dedicated `@swap` Btrfs subvolume, sized to RAM, but never into the 12 GB kept free for updates: on a disk where a RAM-sized swapfile would leave less, it is made smaller (or skipped below 1 GB), and hibernation — which needs swap at least as large as RAM — may then not be available (zram covers swap on its own when there is no swapfile). The root filesystem is read-only, so a `/swapfile` on `/` via `fallocate` is not possible — any extra swapfile must live under `/swap`, which is mounted from `@swap` with `nodatacow` (NOCOW semantics are required for swapfiles on Btrfs).
+Shani OS sets up swap at install time: ZRAM plus a swapfile created in the dedicated `@swap` Btrfs subvolume, sized to RAM, but never into the 12 GB kept free for updates: on a disk where a RAM-sized swapfile would leave less, it is made smaller (or skipped below 1 GB), and hibernation — which needs swap at least as large as RAM — may then not be available (zram covers swap on its own when there is no swapfile). The root filesystem is read-only, so a `/swapfile` on `/` via `fallocate` is not possible — any extra swapfile must live under `/swap`, which is mounted from `@swap` with `nodatacow` (NOCOW semantics are required for swapfiles on Btrfs).
 
 To add another swapfile under `/swap`:
 

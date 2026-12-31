@@ -6,7 +6,7 @@ updated: 2026-08-28
 
 # System Optimizations
 
-Shanios includes extensive performance, gaming, and reliability optimizations out of the box, eliminating the need for manual tweaking. These enterprise-grade optimizations are pre-configured and active from first boot.
+Shani OS includes extensive performance, gaming, and reliability optimizations out of the box, eliminating the need for manual tweaking. These enterprise-grade optimizations are pre-configured and active from first boot.
 
 ## Memory & Storage Management
 
@@ -104,7 +104,7 @@ cat /sys/kernel/mm/transparent_hugepage/enabled
 
 ## See Also
 
-- [What is Shanios?](../intro/what-is-shanios.md) — the design philosophy behind these defaults
+- [What is Shani OS?](../intro/what-is-shanios.md) — the design philosophy behind these defaults
 - [Btrfs Deep Dive](../arch/btrfs.md) — scrub, balance, and deduplication internals
 - [Gaming](../software/gaming.md) — controllers, GameMode, and the full gaming stack
 - [Power Management](https://blog.shani.dev/post/shani-os-power-management) — battery and thermals blog guide

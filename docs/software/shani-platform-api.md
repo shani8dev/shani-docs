@@ -6,7 +6,7 @@ updated: 2026-09-18
 
 # Shani Platform API
 
-`platform.shani.dev` is the unified backend for the Shanios commercial planes: fleet management, billing, licensing, notifications, and the org-scoped fleet web console. Both fleet agents (`shani-fleet`, `shani-insights`) enroll and report through this same backend. This page is the reference for its HTTP surface; the agent-side enrollment flow is covered in the [Fleet Monitoring Runbook](../enterprise/fleet-monitoring.md).
+`platform.shani.dev` is the unified backend for the Shani OS commercial planes: fleet management, billing, licensing, notifications, and the org-scoped fleet web console. Both fleet agents (`shani-fleet`, `shani-insights`) enroll and report through this same backend. This page is the reference for its HTTP surface; the agent-side enrollment flow is covered in the [Fleet Monitoring Runbook](../enterprise/fleet-monitoring.md).
 
 ## Authentication Model
 

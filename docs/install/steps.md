@@ -11,13 +11,13 @@ Installation takes approximately 10–15 minutes.
 ## Step-by-Step
 
 1. **Boot from USB** — Press F12, F2, or Del during startup. Select your USB drive from the boot menu.
-2. **Select "Install Shanios"** — Choose the installation option from the boot menu.
+2. **Select "Install Shani OS"** — Choose the installation option from the boot menu.
 3. **Keyboard Layout** — Always asked, on every edition.
 4. **Language & Region** — This page is skipped on all editions — locale and timezone are configured later by the first-boot Initial Setup wizard instead.
 5. **Disk Selection** — Choose target disk and partitioning scheme (automatic recommended).
 6. **Encryption (Optional)** — Enable LUKS2 full-disk encryption (argon2id key derivation). You'll be asked to enter the passphrase twice to confirm. Recommended for laptops and portable systems.
 7. **Install** — The installer creates Btrfs subvolumes, installs the base system, and configures the bootloader.
-8. **Reboot** — Remove USB drive when prompted and reboot into Shanios.
+8. **Reboot** — Remove USB drive when prompted and reboot into Shani OS.
 
 ## What the Installer Sets Up
 

@@ -6,7 +6,7 @@ updated: 2026-08-28
 
 # Fleet Monitoring Runbook
 
-Shanios ships no fleet dashboard by design — no central console, no MDM server, no agent phoning home. Observability is composed from standard pieces you already run: Prometheus for metrics, Grafana for views, your log store of choice for journals. The only Shanios-specific inputs are a handful of on-host signals (`shani-health`, slot markers) exposed through standard mechanisms, and nothing Shanios-specific runs centrally.
+Shani OS ships no fleet dashboard by design — no central console, no MDM server, no agent phoning home. Observability is composed from standard pieces you already run: Prometheus for metrics, Grafana for views, your log store of choice for journals. The only Shani OS-specific inputs are a handful of on-host signals (`shani-health`, slot markers) exposed through standard mechanisms, and nothing Shani OS-specific runs centrally.
 
 ---
 
@@ -48,7 +48,7 @@ scrape_configs:
 
 ## Deploy-State Signals
 
-Two cron jobs (cronie is enabled by default on the server profile) turn Shanios state into textfile-collector metrics:
+Two cron jobs (cronie is enabled by default on the server profile) turn Shani OS state into textfile-collector metrics:
 
 ```crontab
 */5 * * * * root /usr/local/sbin/shani-textfile-metrics

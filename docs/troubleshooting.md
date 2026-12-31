@@ -6,7 +6,7 @@ updated: 2026-11-22
 
 # Troubleshooting Guide
 
-The most important thing to know about troubleshooting Shanios is that the worst case is almost always **"rollback and reboot."** The architecture is built to make recovery fast, reliable, and non-destructive.
+The most important thing to know about troubleshooting Shani OS is that the worst case is almost always **"rollback and reboot."** The architecture is built to make recovery fast, reliable, and non-destructive.
 
 > **The Golden Rule:** Before debugging anything after a system update, try rolling back first. It is always safe, always reversible, and takes under a minute:
 > ```bash
@@ -134,7 +134,7 @@ sudo nano /etc/crypttab
 
 ### Emergency USB Recovery
 
-Boot from a Shanios USB and select the recovery option. From there:
+Boot from a Shani OS USB and select the recovery option. From there:
 
 ```bash
 # Mount the Btrfs root
@@ -431,12 +431,12 @@ sudo gen-efi enroll-tpm2
 
 ### Forgot LUKS Passphrase
 
-If you have no backup passphrase, no keyfile, and no TPM2 enrollment, the data is **unrecoverable** — this is the intended LUKS2 security guarantee. Boot from the Shanios USB, reinstall, and restore from backups.
+If you have no backup passphrase, no keyfile, and no TPM2 enrollment, the data is **unrecoverable** — this is the intended LUKS2 security guarantee. Boot from the Shani OS USB, reinstall, and restore from backups.
 
 If you have a backup keyfile:
 
 ```bash
-# Boot from Shanios USB
+# Boot from Shani OS USB
 sudo cryptsetup open /dev/nvme0n1p2 shani_root --key-file /path/to/luks-keyfile
 sudo mount -o subvol=@home /dev/mapper/shani_root /mnt/home
 ```

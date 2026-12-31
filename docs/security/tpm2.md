@@ -127,7 +127,7 @@ After this, the disk requires a passphrase at every boot.
 - Verify: `ls /dev/tpm*` and `sudo systemd-cryptenroll --tpm2-device=list`
 
 **Locked out (no passphrase, TPM won't unlock):**
-- Boot from Shanios USB
+- Boot from Shani OS USB
 - `sudo cryptsetup open /dev/nvme0n1p2 shani_root` — enter your recovery passphrase
 - Mount and access data, then re-enroll TPM2 with corrected PCR bindings
 

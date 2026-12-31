@@ -6,7 +6,7 @@ updated: 2026-12-03
 
 # Dracut Initramfs Module
 
-Shanios ships a custom dracut module (`99shanios`) that adds three hooks to the initramfs. These hooks implement the two features that require early-boot access before the root filesystem is available to userspace: **boot failure detection** and **`/etc` OverlayFS mounting**.
+Shani OS ships a custom dracut module (`99shanios`) that adds three hooks to the initramfs. These hooks implement the two features that require early-boot access before the root filesystem is available to userspace: **boot failure detection** and **`/etc` OverlayFS mounting**.
 
 ---
 
@@ -21,7 +21,7 @@ Shanios ships a custom dracut module (`99shanios`) that adds three hooks to the 
 └── shanios-boot-success-clear.sh ← pre-pivot (priority 90)
 ```
 
-The module is always included in Shanios initramfs builds (`check()` returns 0 unconditionally, and `depends()` declares no extra module dependencies beyond dracut's always-present `base`). It is rebuilt automatically by `gen-efi configure <slot>` on every deploy.
+The module is always included in Shani OS initramfs builds (`check()` returns 0 unconditionally, and `depends()` declares no extra module dependencies beyond dracut's always-present `base`). It is rebuilt automatically by `gen-efi configure <slot>` on every deploy.
 
 `module-setup.sh`'s `install()` also pulls in what the three hooks need at early boot, since the initramfs is otherwise minimal:
 

@@ -6,9 +6,9 @@ updated: 2026-08-28
 
 # Switching from Windows & macOS
 
-This guide is for anyone leaving Windows or macOS for Shanios — whether you are migrating one laptop, setting up a family machine, or moving because your current OS no longer respects you. No Linux experience is assumed and none is required.
+This guide is for anyone leaving Windows or macOS for Shani OS — whether you are migrating one laptop, setting up a family machine, or moving because your current OS no longer respects you. No Linux experience is assumed and none is required.
 
-The single biggest difference: Shanios is immutable. The operating system is a verified, read-only image. Nothing you do day to day — installing apps, changing settings, clicking the wrong thing — can break it. Updates apply atomically and roll back with one command (`sudo shani-deploy -r`). If a truly fresh start is ever needed, `shani-reset` returns the system to factory state while leaving your personal files untouched.
+The single biggest difference: Shani OS is immutable. The operating system is a verified, read-only image. Nothing you do day to day — installing apps, changing settings, clicking the wrong thing — can break it. Updates apply atomically and roll back with one command (`sudo shani-deploy -r`). If a truly fresh start is ever needed, `shani-reset` returns the system to factory state while leaving your personal files untouched.
 
 Everything below applies to every edition — **GNOME**, **KDE Plasma** and **COSMIC**. Where an app differs by edition (the file manager, mainly), the difference is noted.
 
@@ -24,7 +24,7 @@ Pick an edition based on desktop taste — all include the same core: Vivaldi, O
 
 Do these on your old machine first. Ten minutes here saves days later.
 
-- **Copy your personal data** — Documents, Pictures, Videos, Desktop, Downloads — to a USB drive formatted as **exFAT or NTFS**. Both are fully readable and writable on Shanios. Cloud storage works equally well.
+- **Copy your personal data** — Documents, Pictures, Videos, Desktop, Downloads — to a USB drive formatted as **exFAT or NTFS**. Both are fully readable and writable on Shani OS. Cloud storage works equally well.
 - **BitLocker (Windows):** turn it off or decrypt the drive before wiping. An encrypted old drive is unreadable afterwards without the recovery key, which most people have never saved.
 - **FileVault (macOS):** disable it beforehand, or make certain you have the password. Time Machine backups cannot be restored directly on Linux either way — bring your *files*, not your backup container.
 - **Export browser data:** sign in to browser sync (Firefox, Chrome, Vivaldi) so bookmarks, history, and passwords follow you automatically.
@@ -43,7 +43,7 @@ Do these on your old machine first. Ten minutes here saves days later.
 | Time Machine backups | Not directly | restic/borg cannot open them — copy the data out first |
 | iPhone photos | Via iCloud or Mac | Download from iCloud.com, or copy to a drive on the Mac first |
 
-The last two rows matter for macOS switchers in particular. Bring your *files*, not your backup formats: restic and borg are excellent backup tools on Shanios, but they cannot open Apple's Time Machine sparse bundles. Copy what you need onto an exFAT drive or cloud storage before you wipe the Mac.
+The last two rows matter for macOS switchers in particular. Bring your *files*, not your backup formats: restic and borg are excellent backup tools on Shani OS, but they cannot open Apple's Time Machine sparse bundles. Copy what you need onto an exFAT drive or cloud storage before you wipe the Mac.
 
 Fonts are the small detail people forget: Windows and macOS ship different default fonts, so documents may look slightly different until you copy your font collection into `~/.local/share/fonts`. Nothing else is needed — fontconfig picks them up immediately.
 
@@ -53,7 +53,7 @@ Every daily habit has an equivalent. The names differ; the workflows do not.
 
 ### Everyday Tools
 
-| Windows / macOS | Shanios |
+| Windows / macOS | Shani OS |
 |---|---|
 | File Explorer / Finder | Files app — Nautilus (GNOME), Dolphin (KDE Plasma), COSMIC Files (COSMIC) |
 | Microsoft Store / Mac App Store | Flathub via **Warehouse** (pre-installed) |
@@ -64,7 +64,7 @@ Every daily habit has an equivalent. The names differ; the workflows do not.
 
 ### Applications
 
-| Windows / macOS | Shanios |
+| Windows / macOS | Shani OS |
 |---|---|
 | `.exe` installers / `.dmg` images | Flatpak first (Warehouse), then AppImage; Bottles runs Windows `.exe` apps |
 | MS Office | OnlyOffice (pre-installed) or LibreOffice (Flathub) |
@@ -87,7 +87,7 @@ Office work needs no setup at all: **OnlyOffice and the Vivaldi browser ship on 
 
 ### Email, Photos, and Media
 
-| Task | On Shanios |
+| Task | On Shani OS |
 |---|---|
 | Email | Thunderbird (Flathub) — IMAP settings from your checklist go here |
 | Importing Outlook PST | Thunderbird: Tools → Import |
@@ -118,7 +118,7 @@ Applications that need a real Windows kernel (hardware drivers, kernel-level ant
    sudo dd if=shanios-x86_64.iso of=/dev/sdX bs=4M status=progress oflag=sync
    ```
 
-   > **Do not use Ventoy.** Its ISO mounting method conflicts with the Shanios bootloader.
+   > **Do not use Ventoy.** Its ISO mounting method conflicts with the Shani OS bootloader.
 4. Boot from the USB and follow the guided installer (`os-installer`). Partitioning is guided by default; full-disk **LUKS2 encryption** is offered as a checkbox — recommended, especially on laptops.
 5. Reboot, remove the USB, done.
 
@@ -139,11 +139,11 @@ Full details including troubleshooting bad USB writes: [Install Steps](../instal
 Both work. Choose based on honesty about how you will actually use it:
 
 - **Dual-boot** keeps Windows around via the installer's manual partition step. Fine as a safety net — but be aware that major Windows updates have a habit of rewriting the boot order and putting themselves first. It is fixable, but annoying at 9am on a workday.
-- **Full replacement** is cleaner and is what most people end up preferring once they realise everything they need exists on Shanios.
+- **Full replacement** is cleaner and is what most people end up preferring once they realise everything they need exists on Shani OS.
 
 Secure Boot stays enabled either way — Shanio's bootloader is signed, so there is no BIOS fiddling before installation.
 
-Whichever you choose, the exFAT/NTFS backup drive stays your safety net for the first month. Delete it only after a full week of real work on Shanios.
+Whichever you choose, the exFAT/NTFS backup drive stays your safety net for the first month. Delete it only after a full week of real work on Shani OS.
 
 ## First Week Adjustments
 
@@ -164,7 +164,7 @@ Switcher-specific questions (dual-boot, data migration, app equivalents) are cov
 ## See Also
 
 - [Getting Started](getting-started) — first steps after installation
-- [What is Shanios?](what-is-shanios) — immutability, atomic updates, rollback
+- [What is Shani OS?](what-is-shanios) — immutability, atomic updates, rollback
 - [What's Included](whats-included) — the full pre-installed software stack
 - [Migrating to Shani OS](https://blog.shani.dev/post/migrating-to-shani-os) — switching from another Linux distro instead
 - [Shani OS Getting Started](https://blog.shani.dev/post/shani-os-getting-started)

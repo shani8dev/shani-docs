@@ -8,7 +8,7 @@ updated: 2026-08-28
 
 `systemd-nspawn` is a lightweight container mechanism built directly into systemd. It runs a full Linux distribution — complete with an init system and its own namespace — without any daemon, image format, or external tooling. You point it at a directory containing a Linux root filesystem and it boots it.
 
-On Shanios, `systemd-nspawn` is pre-installed with no configuration needed. Container root filesystems live in the `@machines` Btrfs subvolume at `/var/lib/machines`, completely independent of the OS slots. They survive every OS update and rollback untouched.
+On Shani OS, `systemd-nspawn` is pre-installed with no configuration needed. Container root filesystems live in the `@machines` Btrfs subvolume at `/var/lib/machines`, completely independent of the OS slots. They survive every OS update and rollback untouched.
 
 `machinectl` is the management tool — it handles pulling images, starting and stopping containers, logging in, and lifecycle management.
 
@@ -73,7 +73,7 @@ You can also bootstrap manually:
 sudo debootstrap stable /var/lib/machines/debian-stable
 sudo systemd-nspawn -D /var/lib/machines/debian-stable
 
-# Arch container via pacstrap (on Shanios, pacman is available)
+# Arch container via pacstrap (on Shani OS, pacman is available)
 sudo mkdir /var/lib/machines/arch-custom
 sudo pacstrap -c /var/lib/machines/arch-custom base
 ```

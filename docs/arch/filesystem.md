@@ -6,7 +6,7 @@ updated: 2026-08-28
 
 # Filesystem Structure
 
-Shanios uses Btrfs with a sophisticated subvolume layout housed in a single Btrfs partition (plus a 1 GB FAT32 ESP). The design separates the immutable OS from all persistent state, so updates and rollbacks are atomic and data survives every slot switch.
+Shani OS uses Btrfs with a sophisticated subvolume layout housed in a single Btrfs partition (plus a 1 GB FAT32 ESP). The design separates the immutable OS from all persistent state, so updates and rollbacks are atomic and data survives every slot switch.
 
 ## Subvolume Layout
 
@@ -34,7 +34,7 @@ Unlike the other subvolumes (created empty with `btrfs subvolume create`), `@blu
 
 ## The @data Subvolume
 
-`@data` is the heart of Shanios persistence. Its internal structure:
+`@data` is the heart of Shani OS persistence. Its internal structure:
 
 ```
 /data/

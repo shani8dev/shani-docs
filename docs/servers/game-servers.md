@@ -739,4 +739,4 @@ WantedBy=timers.target
 
 - [VPN & Tunnels](../overview)
 - [Monitoring](../overview)
-- [Gaming on Shanios](https://blog.shani.dev/post/shani-os-gaming-deep-dive)
+- [Gaming on Shani OS](https://blog.shani.dev/post/shani-os-gaming-deep-dive)

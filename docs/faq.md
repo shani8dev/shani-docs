@@ -6,23 +6,23 @@ updated: 2026-11-22
 
 # Frequently Asked Questions
 
-Answers to the most common questions about Shanios — software installation, updates, hardware, security, and the immutable architecture in plain terms.
+Answers to the most common questions about Shani OS — software installation, updates, hardware, security, and the immutable architecture in plain terms.
 
 ---
 
 ## Installation & Requirements
 
-**Does Shanios require UEFI?**
+**Does Shani OS require UEFI?**
 
 Yes. Legacy/CSM BIOS boot is not supported. Most PCs made after 2012 have UEFI. If you see options like Secure Boot and UEFI boot mode in your firmware settings, you're fine.
 
 **Does it work on my hardware?**
 
-Shanios runs on any 64-bit x86 CPU (Intel or AMD) with UEFI firmware. 4 GB RAM and 32 GB storage minimum; 8 GB RAM and 64 GB recommended. NVIDIA, AMD, and Intel graphics all work at first boot — no post-install driver setup. ARM (Apple Silicon, Raspberry Pi) is not supported.
+Shani OS runs on any 64-bit x86 CPU (Intel or AMD) with UEFI firmware. 4 GB RAM and 32 GB storage minimum; 8 GB RAM and 64 GB recommended. NVIDIA, AMD, and Intel graphics all work at first boot — no post-install driver setup. ARM (Apple Silicon, Raspberry Pi) is not supported.
 
 **Do I need to disable Secure Boot to install?**
 
-No. Shanios boots signed UKIs, so Secure Boot stays enabled — the installer media is pre-signed with the project MOK key and MOK enrollment is handled automatically by the installer/`gen-efi` (MokManager appears on first boot to confirm it). See [Secure Boot](security/secure-boot).
+No. Shani OS boots signed UKIs, so Secure Boot stays enabled — the installer media is pre-signed with the project MOK key and MOK enrollment is handled automatically by the installer/`gen-efi` (MokManager appears on first boot to confirm it). See [Secure Boot](security/secure-boot).
 
 **Which desktop editions are available?**
 
@@ -34,7 +34,7 @@ Technically possible but not recommended — Windows may overwrite the bootloade
 
 **Can I install it on a VM to try it out?**
 
-Yes. Shanios includes guest tools for QEMU/KVM, VirtualBox, and VMware that activate automatically. Give the VM at least 4 GB RAM and 40 GB disk.
+Yes. Shani OS includes guest tools for QEMU/KVM, VirtualBox, and VMware that activate automatically. Give the VM at least 4 GB RAM and 40 GB disk.
 
 ---
 
@@ -293,7 +293,7 @@ OnlyOffice Desktop Editors is pre-installed on every edition and has excellent c
 
 **I use Homebrew on macOS. Do I need to learn something new?**
 
-No. Homebrew can be installed on Shanios and works identically to macOS. That said, Nix is pre-installed and handles the same use cases with more power — worth exploring after settling in.
+No. Homebrew can be installed on Shani OS and works identically to macOS. That said, Nix is pre-installed and handles the same use cases with more power — worth exploring after settling in.
 
 **Will iCloud/OneDrive/Google Drive work?**
 
@@ -303,7 +303,7 @@ Google Drive is accessible in the GNOME file manager (Nautilus) via `gvfs-google
 
 ## Privacy & Telemetry
 
-**Does Shanios collect any data?**
+**Does Shani OS collect any data?**
 
 No. Zero telemetry means zero. No usage data, no hardware reports, no crash reports, no analytics, no identifiers. `shani-deploy` connects to download servers to fetch images (standard HTTP — your IP, nothing else).
 
@@ -335,7 +335,7 @@ Yes. The full boot chain is UEFI firmware → Shim (Microsoft-signed) → system
 
 [Telegram community](https://t.me/shani8dev) — the primary support channel for questions, feature requests, and general discussion.
 
-**Is Shanios free?**
+**Is Shani OS free?**
 
 Yes, fully free and open source. No accounts, no subscriptions, no paid tiers.
 
@@ -370,7 +370,7 @@ The Server profile is a headless deployment with no desktop environment. It is d
 
 **How do release channels work?**
 
-Shanios publishes two channels: `latest` (every build) and `stable` (verified releases). See [Release Channels](../updates/channels.md) for details.
+Shani OS publishes two channels: `latest` (every build) and `stable` (verified releases). See [Release Channels](../updates/channels.md) for details.
 
 ## Troubleshooting
 

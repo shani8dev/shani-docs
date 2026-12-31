@@ -6,7 +6,7 @@ updated: 2026-08-28
 
 # Shani Package Repository
 
-The `[shani]` repository contains custom packages built for Shanios. It is served at `repo.shani.dev` and is configured on every Shanios install.
+The `[shani]` repository contains custom packages built for Shani OS. It is served at `repo.shani.dev` and is configured on every Shani OS install.
 
 ## Repository Structure
 
@@ -22,7 +22,7 @@ repo.shani.dev/x86_64/
 
 ## Adding the Repository
 
-The `[shani]` repository is pre-configured on every Shanios install. The pacman configuration is in `/etc/pacman.conf`:
+The `[shani]` repository is pre-configured on every Shani OS install. The pacman configuration is in `/etc/pacman.conf`:
 
 ```ini
 [shani]
@@ -30,7 +30,7 @@ SigLevel = Required DatabaseOptional
 Server = https://repo.shani.dev/$arch
 ```
 
-**No action needed on Shani OS:** the `[shani]` repository is already configured on every install, and the OS root is immutable — host-level `pacman -S` or edits to `/etc/pacman.conf` cannot persist and are not supported. (The manual `pacman` instructions above apply only to **non-ShaniOS** Arch-based systems that want to pull individual Shanios tools — see [Fleet Deployment](../enterprise/fleet.md) for that setup.)
+**No action needed on Shani OS:** the `[shani]` repository is already configured on every install, and the OS root is immutable — host-level `pacman -S` or edits to `/etc/pacman.conf` cannot persist and are not supported. (The manual `pacman` instructions above apply only to **non-Shani OS** Arch-based systems that want to pull individual Shani OS tools — see [Fleet Deployment](../enterprise/fleet.md) for that setup.)
 
 ## Building Packages
 

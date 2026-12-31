@@ -1,6 +1,6 @@
 # shani-docs
 
-Authored Markdown documentation for Shanios — the immutable Linux OS with atomic updates.
+Authored Markdown documentation for Shani OS — the immutable Linux OS with atomic updates.
 
 ## Architecture
 

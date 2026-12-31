@@ -1,12 +1,12 @@
 ---
-title: What is Shanios?
+title: What is Shani OS?
 section: Introduction
 updated: 2026-08-28
 ---
 
-# What is Shanios?
+# What is Shani OS?
 
-Shanios is an immutable Linux distribution that brings enterprise DevOps practices to desktop computing. Built on Arch Linux with Btrfs filesystem, it provides atomic updates, instant rollback, and system integrity by design. It ships in three desktop editions today — **GNOME**, **KDE Plasma**, and **COSMIC** — plus a **Kiosk** profile for single-purpose deployments, plus a headless **Server** profile. It works out of the box with no post-install tweaking required.
+Shani OS is an immutable Linux distribution that brings enterprise DevOps practices to desktop computing. Built on Arch Linux with Btrfs filesystem, it provides atomic updates, instant rollback, and system integrity by design. It ships in three desktop editions today — **GNOME**, **KDE Plasma**, and **COSMIC** — plus a **Kiosk** profile for single-purpose deployments, plus a headless **Server** profile. It works out of the box with no post-install tweaking required.
 
 ## Core Pillars
 
@@ -19,7 +19,7 @@ Shanios is an immutable Linux distribution that brings enterprise DevOps practic
 
 ## Traditional vs Immutable OS
 
-| Layer | Traditional Linux | Shanios (Immutable) |
+| Layer | Traditional Linux | Shani OS (Immutable) |
 |-------|------------------|---------------------|
 | `/boot/efi` (ESP — FAT32) | ✏️ Writable — accidental overwrites possible | 🔒 Mounted only during updates — UKIs Secure Boot signed per slot |
 | `/usr /bin /lib /sbin` | ✏️ Writable — any process can corrupt system binaries | 🔒 Read-only root — kernel-enforced, no writes possible |
@@ -31,12 +31,12 @@ Shanios is an immutable Linux distribution that brings enterprise DevOps practic
 
 - ❌ A bad update can leave the system unbootable
 - ❌ Dependency conflicts corrupt shared libraries
-- ❌ Rollback requires manual snapshot discipline (Shanios automates `/home` snapshots via `shani-backup` — daily + pre-deploy)
+- ❌ Rollback requires manual snapshot discipline (Shani OS automates `/home` snapshots via `shani-backup` — daily + pre-deploy)
 - ❌ System state drifts from original install
 - ❌ Any exploited process can modify `/usr /bin`
 - ❌ No cryptographic verification of the boot chain
 
-### Shanios Guarantees
+### Shani OS Guarantees
 
 - ✅ Atomic updates — all or nothing, never half-applied
 - ✅ Instant rollback — previous slot always on disk
@@ -46,7 +46,7 @@ Shanios is an immutable Linux distribution that brings enterprise DevOps practic
 
 ## Project Structure
 
-Shanios is built across 15 repositories, each with a specific responsibility:
+Shani OS is built across 15 repositories, each with a specific responsibility:
 
 - **OS Build:** `shani-install-media` (images/ISOs), `shani-builder` (build env), `shani-pkgbuilds` (packages)
 - **Deployment:** `shani-deploy` (transactional updates), `shani-settings` (filesystem overlay), `shani-keyring` (trust root)
@@ -56,7 +56,7 @@ Shanios is built across 15 repositories, each with a specific responsibility:
 
 ## License
 
-The Shanios OS and all build/tooling repos are GPL v3. Server products (`shani-platform`, `shani-insights`) have their own licensing.
+The Shani OS OS and all build/tooling repos are GPL v3. Server products (`shani-platform`, `shani-insights`) have their own licensing.
 
 ## How This Feels in Practice
 
@@ -66,7 +66,7 @@ The OS that passed build-time verification is the OS that runs, byte for byte, u
 
 ## Built in India
 
-Shanios is built in India 🇮🇳 by [Shrinivas Vishnu Kumbhar](https://github.com/Shrinivasvkumbhar). Indian-language support — Devanagari, Bengali, Gujarati, Gurmukhi (Punjabi), Kannada, Malayalam, Oriya, Tamil, and Telugu scripts — is a first-class feature, pre-configured from first boot with IBus multi-language input.
+Shani OS is built in India 🇮🇳 by [Shrinivas Vishnu Kumbhar](https://github.com/Shrinivasvkumbhar). Indian-language support — Devanagari, Bengali, Gujarati, Gurmukhi (Punjabi), Kannada, Malayalam, Oriya, Tamil, and Telugu scripts — is a first-class feature, pre-configured from first boot with IBus multi-language input.
 
 The entire codebase is public at [github.com/shani8dev](https://github.com/shani8dev). Every claim in this documentation is independently verifiable.
 

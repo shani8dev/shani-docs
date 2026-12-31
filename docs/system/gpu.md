@@ -6,9 +6,9 @@ updated: 2026-08-28
 
 # GPU & Graphics Drivers
 
-Every graphics driver on Shanios ships inside the signed OS image. There is no DKMS, no post-install driver script, and nothing to download after setup — the kernel modules, Mesa userspace, NVIDIA userland, and GPU firmware all move together as one atomic unit when you deploy a new image.
+Every graphics driver on Shani OS ships inside the signed OS image. There is no DKMS, no post-install driver script, and nothing to download after setup — the kernel modules, Mesa userspace, NVIDIA userland, and GPU firmware all move together as one atomic unit when you deploy a new image.
 
-This eliminates the most common failure mode on traditional Linux desktops: a driver that no longer matches the running kernel. On Shanios that mismatch cannot happen, because the module tree in `/usr/lib/modules` and the kernel it belongs to are built, signed, and deployed as a pair.
+This eliminates the most common failure mode on traditional Linux desktops: a driver that no longer matches the running kernel. On Shani OS that mismatch cannot happen, because the module tree in `/usr/lib/modules` and the kernel it belongs to are built, signed, and deployed as a pair.
 
 ```bash
 # Drivers update with the OS — never separately
@@ -135,7 +135,7 @@ the driver, so `power active` or `power suspended` appears on each GPU row.
 ## External GPUs (eGPU)
 
 A Thunderbolt/USB4 eGPU works as a normal second device — no special setup on
-Shanios, and it shows up in the same `lspci` and Cassini output as a built-in
+Shani OS, and it shows up in the same `lspci` and Cassini output as a built-in
 card. Two things are worth knowing before buying one:
 
 - **Hot-unplug is not supported.** Pulling the cable while it is in use hangs or
@@ -153,7 +153,7 @@ underneath, and it is deliberately not hidden.
 
 ## Wayland Notes
 
-Wayland is the default session on every Shanios edition.
+Wayland is the default session on every Shani OS edition.
 
 - The NVIDIA open kernel module series handles Wayland well on modern setups, including explicit sync, which removes the long-standing flicker and corruption class of bugs.
 - AMD and Intel have first-class Wayland support through Mesa.

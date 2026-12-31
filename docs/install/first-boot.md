@@ -8,7 +8,7 @@ updated: 2026-08-28
 
 ## Plymouth BGRT Boot Theme
 
-Shanios uses the **Plymouth BGRT** boot theme. Plymouth provides a smooth graphical boot experience, suppressing kernel and systemd messages from the screen. The BGRT (Boot Graphics Resource Table) theme reads the manufacturer's logo directly from the UEFI firmware and displays it during boot — providing a seamless transition from firmware to OS.
+Shani OS uses the **Plymouth BGRT** boot theme. Plymouth provides a smooth graphical boot experience, suppressing kernel and systemd messages from the screen. The BGRT (Boot Graphics Resource Table) theme reads the manufacturer's logo directly from the UEFI firmware and displays it during boot — providing a seamless transition from firmware to OS.
 
 If LUKS2 full-disk encryption is enabled, Plymouth presents the passphrase prompt over the boot animation. With TPM2 auto-unlock enrolled, even this prompt is skipped and the disk unlocks silently.
 
@@ -40,7 +40,7 @@ The wizard runs automatically. If you skip it, re-run with `gnome-initial-setup`
 
 ## OEM & Fleet Deployment
 
-Shanios is designed for OEM and fleet use. Every machine imaging from the same signed ISO will boot into an identical, verified state. The Initial Setup wizard runs on first user login per machine, so user-specific personalisation is captured without requiring per-device pre-configuration.
+Shani OS is designed for OEM and fleet use. Every machine imaging from the same signed ISO will boot into an identical, verified state. The Initial Setup wizard runs on first user login per machine, so user-specific personalisation is captured without requiring per-device pre-configuration.
 
 - Rollback never requires reimaging — the previous OS slot is always in the boot menu
 - The boot-counting pipeline detects boot failures and automatically reverts the slot before the user sees an error

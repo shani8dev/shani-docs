@@ -6,7 +6,7 @@ updated: 2026-08-28
 
 # What's Included
 
-Shanios comes fully equipped with a comprehensive software stack, carefully curated for desktop computing, development, gaming, and professional workloads. Everything works out of the box—no configuration required.
+Shani OS comes fully equipped with a comprehensive software stack, carefully curated for desktop computing, development, gaming, and professional workloads. Everything works out of the box—no configuration required.
 
 ## System Foundation
 
@@ -42,7 +42,7 @@ Shanios comes fully equipped with a comprehensive software stack, carefully cura
 
 ### Image Profiles
 
-Shanios ships in five build profiles, each a distinct set of packages and system configuration:
+Shani OS ships in five build profiles, each a distinct set of packages and system configuration:
 
 | Profile | Desktop | Best for |
 |---|---|---|
@@ -113,7 +113,7 @@ Full guide: [Gaming](../software/gaming.md).
 
 ## See Also
 
-- [What is Shanios?](what-is-shanios)
+- [What is Shani OS?](what-is-shanios)
 - [COSMIC edition announcement](https://blog.shani.dev/post/shani-os-cosmic-edition)
 - [Release notes (full package tables)](https://blog.shani.dev/post/2026-04-15-release-notes)
 - [Fleet Deployment (image profiles)](../enterprise/fleet.md)

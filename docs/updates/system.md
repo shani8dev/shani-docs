@@ -6,7 +6,7 @@ updated: 2026-08-28
 
 # System Updates
 
-Shanios updates are atomic — the running system is never modified. Updates are written to the inactive slot, verified, and activated on the next reboot. The previous slot is preserved as an instant rollback target.
+Shani OS updates are atomic — the running system is never modified. Updates are written to the inactive slot, verified, and activated on the next reboot. The previous slot is preserved as an instant rollback target.
 
 ## Updates and Notifications
 
@@ -170,7 +170,7 @@ Recommendation: for personal machines, `latest` is fine — rollback exists eith
 
 After an update, the new slot is registered in systemd-boot with `+3-0` boot count tries. If the new slot fails to boot three times, systemd-boot automatically falls back to the previous slot — no user action required.
 
-Shanios uses two tiers of boot failure detection:
+Shani OS uses two tiers of boot failure detection:
 
 | Tier | Marker | Trigger | Action |
 |------|--------|---------|--------|

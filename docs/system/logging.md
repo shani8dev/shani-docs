@@ -221,7 +221,7 @@ If you need traditional text-file logging (e.g. for log shippers like Filebeat, 
 rsyslog is **not pre-installed and cannot be installed on the immutable host** — the read-only root does not accept `pacman` installs. Your options:
 
 1. **Stick with journald** — persistent journald logs (shown above) cover most text-file needs; `journalctl -o short` exports plain text on demand.
-2. **Run rsyslog centrally** — point Shanios at a rsyslog server elsewhere on your network that receives remote syslog.
+2. **Run rsyslog centrally** — point Shani OS at a rsyslog server elsewhere on your network that receives remote syslog.
 3. **Run rsyslog in a container** — e.g. inside a Distrobox container, receiving forwarded syslog from the host.
 
 For option 3, enable forwarding from journald to the syslog socket first:

@@ -4,13 +4,13 @@ section: Overview
 updated: 2026-11-22
 ---
 
-# Shanios Technical Documentation
+# Shani OS Technical Documentation
 
 Comprehensive guide to the immutable Linux OS with atomic updates.
 
-Welcome to the Shanios technical documentation. This wiki provides comprehensive information about Shanios's architecture, installation, configuration, and daily use.
+Welcome to the Shani OS technical documentation. This wiki provides comprehensive information about Shani OS's architecture, installation, configuration, and daily use.
 
-Shanios is an **immutable Linux desktop** built on Arch Linux. The OS core is permanently read-only — nothing running on your machine can modify it, not even root. It always keeps two complete, bootable copies of the OS on disk. You run on one; updates are prepared on the other. When you're ready, reboot into the new one. If anything goes wrong, reboot back. It ships in three desktop editions today — **GNOME**, **KDE Plasma**, and **COSMIC** — plus a **Kiosk** profile for single-purpose deployments and a headless **Server** profile. It works out of the box with no post-install tweaking required.
+Shani OS is an **immutable Linux desktop** built on Arch Linux. The OS core is permanently read-only — nothing running on your machine can modify it, not even root. It always keeps two complete, bootable copies of the OS on disk. You run on one; updates are prepared on the other. When you're ready, reboot into the new one. If anything goes wrong, reboot back. It ships in three desktop editions today — **GNOME**, **KDE Plasma**, and **COSMIC** — plus a **Kiosk** profile for single-purpose deployments and a headless **Server** profile. It works out of the box with no post-install tweaking required.
 
 At the time of writing, the current stable release is **2026.05.18**: GNOME edition ~5.4 GB · KDE Plasma edition ~7.6 GB · COSMIC edition ~5.2 GB · Kiosk edition ~4.8 GB · Server edition ~3.5 GB · all SHA256 + GPG signed
 
@@ -24,7 +24,7 @@ At the time of writing, the current stable release is **2026.05.18**: GNOME edit
 
 Built in India 🇮🇳 by [Shrinivas Vishnu Kumbhar](https://github.com/Shrinivasvkumbhar). Indian-language support (Devanagari, Tamil, Telugu, and more) is a first-class feature.
 
-**New to Shanios?** Visit [shani.dev](https://shani.dev) for a general introduction, download links, and feature overview. This wiki focuses on technical implementation and usage details.
+**New to Shani OS?** Visit [shani.dev](https://shani.dev) for a general introduction, download links, and feature overview. This wiki focuses on technical implementation and usage details.
 
 ## Editions
 
@@ -38,7 +38,7 @@ Built in India 🇮🇳 by [Shrinivas Vishnu Kumbhar](https://github.com/Shriniv
 
 ## Quick Links
 
-- [What is Shanios?](intro/what-is-shanios) — core concepts explained
+- [What is Shani OS?](intro/what-is-shanios) — core concepts explained
 - [Getting Started](intro/getting-started) — download, verify, install, first boot
 - [Migrating from Traditional Linux](intro/migrating) — workflow mapping
 - [What's Included](intro/whats-included) — full software stack
@@ -49,7 +49,7 @@ Built in India 🇮🇳 by [Shrinivas Vishnu Kumbhar](https://github.com/Shriniv
 
 ## The Shani Desktop
 
-**Shani Shell** is the ShaniOS desktop, built on [niri](https://github.com/YaLTeR/niri) and [Quickshell](https://quickshell.org). It ships its own apps — open any of them from the launcher or with `shani app <name>`. They tile and float like any other window, appear in Alt+Tab, and can be pinned to the dock.
+**Shani Shell** is the Shani OS desktop, built on [niri](https://github.com/YaLTeR/niri) and [Quickshell](https://quickshell.org). It ships its own apps — open any of them from the launcher or with `shani app <name>`. They tile and float like any other window, appear in Alt+Tab, and can be pinned to the dock.
 
 ### Built-in apps
 
@@ -132,7 +132,7 @@ New here? Start with these:
 
 | Section | What you'll find |
 |---------|------------------|
-| **[Introduction](intro/what-is-shanios)** | What Shanios is, how it works, and getting started |
+| **[Introduction](intro/what-is-shanios)** | What Shani OS is, how it works, and getting started |
 | **[Concepts](concepts/immutability)** | Architecture deep-dives: immutability, blue-green, persistence, atomic updates |
 | **[Installation](install/steps)** | Requirements, pre-install checklist, installation steps, first boot |
 | **[Software & Apps](software/flatpak)** | App stores (Flatpak, Nix, Snap, Homebrew), containers, gaming, VMs |

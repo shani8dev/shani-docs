@@ -6,11 +6,11 @@ updated: 2026-08-28
 
 # Permissions & Authorization
 
-Shanios controls what a logged-in user can do — install software, format a disk, change the hostname — through a deliberate two-tier Polkit policy, defined in [`shani-settings`](https://github.com/shani8dev/shani-settings)'s `usr/share/polkit-1/rules.d/99-shani.rules` and shipped on every image.
+Shani OS controls what a logged-in user can do — install software, format a disk, change the hostname — through a deliberate two-tier Polkit policy, defined in [`shani-settings`](https://github.com/shani8dev/shani-settings)'s `usr/share/polkit-1/rules.d/99-shani.rules` and shipped on every image.
 
 ## Why two tiers
 
-Most desktop distros gate privileged actions on membership in a `wheel` (or `sudo`) group. Shanios doesn't assume that group is provisioned or that every account should need it just to use the desktop normally — so the policy splits into two tiers instead of one:
+Most desktop distros gate privileged actions on membership in a `wheel` (or `sudo`) group. Shani OS doesn't assume that group is provisioned or that every account should need it just to use the desktop normally — so the policy splits into two tiers instead of one:
 
 - **Tier 1 — any active local session.** Covers full day-to-day desktop use: package management, firmware updates, Flatpak, Snap, and OS updates. This works whether or not a `wheel` group exists on the system, so a single-user install with no group management still gets a complete desktop. Most Tier 1 actions require the user's own password (`AUTH_SELF`); routine, low-risk actions (power management, mounting removable media, network configuration) are passwordless.
 - **Tier 2 — `wheel` group membership, on top of an active local session.** Reserved for destructive or system-structural operations: disk formatting, hostname changes (`AUTH_SELF`), and anything irreversible (`AUTH_ADMIN`, requiring an administrator credential rather than just the acting user's own password).

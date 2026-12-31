@@ -6,15 +6,15 @@ updated: 2026-08-28
 
 # Building & Adding Packages
 
-Shanios uses a reproducible Docker-based build pipeline to compile Arch Linux packages for the `[shani]` repository. This page explains how to build existing packages and add new ones.
+Shani OS uses a reproducible Docker-based build pipeline to compile Arch Linux packages for the `[shani]` repository. This page explains how to build existing packages and add new ones.
 
 ## Build Infrastructure
 
-All package builds run inside the `shrinivasvkumbhar/shani-builder` Docker container. The container is based on `archlinux:base-devel` and pre-installs every tool needed to build Shanios packages:
+All package builds run inside the `shrinivasvkumbhar/shani-builder` Docker container. The container is based on `archlinux:base-devel` and pre-installs every tool needed to build Shani OS packages:
 
 - `pacman`, `btrfs-progs`, `zstd`, `squashfs-tools`
 - `archiso`, `dracut`, `systemd-ukify`, `sbsigntools`
-- The Shanios signing keyring (`shani-keyring`)
+- The Shani OS signing keyring (`shani-keyring`)
 - The `[shani]` pacman repository
 
 The container runs as privileged because image assembly requires `btrfs receive`, loop mounts, and chroot operations.
@@ -40,7 +40,7 @@ shani-pkgbuilds/
 
 ## PKGBUILD Conventions
 
-All Shanios PKGBUILDs follow Arch Linux packaging standards with these project-specific conventions:
+All Shani OS PKGBUILDs follow Arch Linux packaging standards with these project-specific conventions:
 
 - **Flags:** `make_pkg.sh` accepts `--debug` (verbose build), `--no-sign` (skip GPG signing), and `--no-upload` (build only, don't publish).
 - **Signing:** Every package is GPG-signed at build time using the key `7B927BFFD4A9EAAA8B666B77DE217F3DA8014792`.
@@ -93,7 +93,7 @@ cd shani-pkgbuilds/my-new-package
 
 ## Adding a Package to an Image Profile
 
-To include your new package in a Shanios image:
+To include your new package in a Shani OS image:
 
 1. Edit `shani-install-media/image_profiles/<profile>/package-list.txt`
 2. Add your package name (must match `pkgname` in PKGBUILD)

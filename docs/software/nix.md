@@ -6,7 +6,7 @@ updated: 2026-08-28
 
 # Nix Package Manager
 
-Nix is pre-installed on Shanios and is the recommended way to install CLI tools, language runtimes, and developer libraries. All Nix data lives in the dedicated `@nix` Btrfs subvolume mounted at `/nix`, which is shared across both `@blue` and `@green` slots — installed Nix packages survive all system updates and rollbacks.
+Nix is pre-installed on Shani OS and is the recommended way to install CLI tools, language runtimes, and developer libraries. All Nix data lives in the dedicated `@nix` Btrfs subvolume mounted at `/nix`, which is shared across both `@blue` and `@green` slots — installed Nix packages survive all system updates and rollbacks.
 
 `nix-daemon.socket` is enabled at boot. A channel must be added before installing packages for the first time.
 

@@ -6,7 +6,7 @@ updated: 2026-08-28
 
 # Backup & Recovery
 
-Shanios protects the OS layer via atomic updates and Btrfs slot snapshots. **User data and container state must be backed up independently** to protect against drive failure, accidental deletion, or corruption.
+Shani OS protects the OS layer via atomic updates and Btrfs slot snapshots. **User data and container state must be backed up independently** to protect against drive failure, accidental deletion, or corruption.
 
 The recommended backup stack is **restic** (encrypted, incremental, deduplicated) combined with **rclone** (cloud storage transport). Both are pre-installed. restic's state persists in `/data/varlib/restic` and rclone's in `/data/varlib/rclone` — but those hold **program state, not configuration**: your restic config lives in `~/.config/restic` and rclone's in `~/.config/rclone` — both survive OS updates.
 
@@ -44,7 +44,7 @@ Before every update, `shani-deploy` also takes its own Btrfs backup snapshot of 
 
 ## Automated Home Snapshots (shani-backup)
 
-ShaniOS ships `shani-backup` (enabled by default on GNOME, Plasma, Niri, and Cosmic
+Shani OS ships `shani-backup` (enabled by default on GNOME, Plasma, Niri, and Cosmic
 profiles), which takes a **daily read-only snapshot of every home** under
 `/home/.snapshots/` with 14-day retention, per-user ACLs, and automatic
 space-aware pruning (retention drops to 2 when free space falls below 15 %).

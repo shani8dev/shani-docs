@@ -6,7 +6,7 @@ updated: 2026-08-28
 
 # Network Tools
 
-Shanios includes a comprehensive suite of networking utilities for diagnostics, monitoring, security, and file transfer. All tools listed here are pre-installed unless noted otherwise.
+Shani OS includes a comprehensive suite of networking utilities for diagnostics, monitoring, security, and file transfer. All tools listed here are pre-installed unless noted otherwise.
 
 ## 📦 Package Reference
 | Package | Tools Included | Purpose |

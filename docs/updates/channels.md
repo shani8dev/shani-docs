@@ -6,7 +6,7 @@ updated: 2026-08-28
 
 # Release Channels
 
-Shanios publishes releases through two channels: `latest` and `stable`. This page explains the difference and how promotion works.
+Shani OS publishes releases through two channels: `latest` and `stable`. This page explains the difference and how promotion works.
 
 ## Channel Overview
 

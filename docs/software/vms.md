@@ -6,7 +6,7 @@ updated: 2026-08-28
 
 # Virtual Machines
 
-Shanios ships a full virtualisation stack pre-installed and ready to use. VM disk images live in dedicated Btrfs subvolumes (`@libvirt` and `@qemu`) with `nodatacow` enabled for optimal disk I/O performance. These subvolumes persist across all system updates and rollbacks.
+Shani OS ships a full virtualisation stack pre-installed and ready to use. VM disk images live in dedicated Btrfs subvolumes (`@libvirt` and `@qemu`) with `nodatacow` enabled for optimal disk I/O performance. These subvolumes persist across all system updates and rollbacks.
 
 ## Pre-installed Stack
 
@@ -39,7 +39,7 @@ virsh net-list --all      # 'default' NAT network should be listed/active
 
 ## GNOME Boxes
 
-The simplest way to run VMs on Shanios. Pre-installed on the GNOME edition as a Flatpak. For advanced configuration (CPU pinning, GPU passthrough, custom XML), use virt-manager instead.
+The simplest way to run VMs on Shani OS. Pre-installed on the GNOME edition as a Flatpak. For advanced configuration (CPU pinning, GPU passthrough, custom XML), use virt-manager instead.
 
 ```bash
 # Open from the app launcher, or:
@@ -151,9 +151,9 @@ lxc launch ubuntu:24.04 myvm --vm
 
 `nodatacow` is set on `@libvirt` and `@qemu` because Copy-on-Write causes fragmentation and performance degradation for large, frequently-written VM disk files.
 
-## VM Guest Tools (Running Shanios as a Guest)
+## VM Guest Tools (Running Shani OS as a Guest)
 
-If Shanios is running inside a VM (VMware, VirtualBox, QEMU/SPICE), guest tools are pre-installed:
+If Shani OS is running inside a VM (VMware, VirtualBox, QEMU/SPICE), guest tools are pre-installed:
 
 - `spice-vdagent` — clipboard sharing, dynamic resolution for SPICE/QEMU
 - `qemu-guest-agent` — host–guest coordination for QEMU
@@ -174,7 +174,7 @@ These are grouped under `shani-video-guest.target` and activate automatically wh
 | Symptom | Cause & Fix |
 |---|---|
 | `/dev/kvm` does not exist | Virtualisation disabled in firmware — enable Intel VT-x / AMD-V (SVM) in BIOS/UEFI, then reboot |
-| `virsh` fails with *Permission denied* or asks for root | User not in `kvm`/`libvirt` groups yet — log out and back in after install, or run `sudo usermod -aG kvm,libvirt $USER` first (groups ship provisioned on Shanios accounts) |
+| `virsh` fails with *Permission denied* or asks for root | User not in `kvm`/`libvirt` groups yet — log out and back in after install, or run `sudo usermod -aG kvm,libvirt $USER` first (groups ship provisioned on Shani OS accounts) |
 | `error: failed to connect to the hypervisor` | Socket not yet started — `systemctl start libvirtd.socket`, or check `systemctl status libvirtd.socket` for errors |
 | VM has no network after creation | Default NAT network not active — `sudo virsh net-start default && sudo virsh net-autostart default` |
 | Flatpak virt-manager shows no system VMs | The sandboxed GUI may connect to a session instance instead of the system daemon; manage system-defined VMs with `virsh` from the terminal, or create new VMs inside the Flatpak GUI |

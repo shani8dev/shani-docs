@@ -6,7 +6,7 @@ updated: 2026-08-28
 
 # Gaming
 
-Shanios pre-installs GameMode and broad controller/RGB hardware support on **every edition**. The full gaming app stack (Steam, Lutris, Heroic, RetroArch, and related tools) is a **KDE Plasma-only** Flatpak preseed — GNOME users install the same apps themselves via Flatpak in a few commands.
+Shani OS pre-installs GameMode and broad controller/RGB hardware support on **every edition**. The full gaming app stack (Steam, Lutris, Heroic, RetroArch, and related tools) is a **KDE Plasma-only** Flatpak preseed — GNOME users install the same apps themselves via Flatpak in a few commands.
 
 ## What's Pre-Installed on Every Edition
 

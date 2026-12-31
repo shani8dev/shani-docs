@@ -6,7 +6,7 @@ updated: 2026-08-28
 
 # Secure Boot
 
-Shanios ships with its own MOK (Machine Owner Key) and signs all UKI images at install time. Secure Boot can be enabled after installation to ensure only verified OS images can boot.
+Shani OS ships with its own MOK (Machine Owner Key) and signs all UKI images at install time. Secure Boot can be enabled after installation to ensure only verified OS images can boot.
 
 ## How It Works
 
@@ -23,7 +23,7 @@ UEFI Firmware (verifies Shim via Microsoft CA)
 2. Both UKIs (`shanios-blue.efi`, `shanios-green.efi`) are signed with this key
 3. You enroll the public MOK in your firmware's MOK database
 4. Enable Secure Boot in UEFI settings
-5. Your firmware now verifies every Shanios UKI before booting it — unsigned or tampered images are rejected
+5. Your firmware now verifies every Shani OS UKI before booting it — unsigned or tampered images are rejected
 
 The bootloader editor is disabled and the kernel command line is embedded in the UKI at build time, so it cannot be modified from the boot menu.
 

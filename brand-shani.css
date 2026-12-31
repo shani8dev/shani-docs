@@ -1,12 +1,12 @@
 /*
 brand-shani.css
 ──────────────────────────────────────────────────────────────
-Shanios brand tokens — Warm Charcoal base + Coral/Violet accent
+Shani OS brand tokens — Warm Charcoal base + Coral/Violet accent
 Load this BEFORE style.css:
 style.css reads all tokens from here and provides fallbacks for any missing ones.
 ──────────────────────────────────────────────────────────────
 */
-/* ── Typefaces — Shanios editorial stack ────────────────────── */
+/* ── Typefaces — Shani OS editorial stack ────────────────────── */
 @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,800;0,900;1,700;1,800&family=DM+Sans:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap');
 
 /* ── Dark mode (default) ────────────────────────────────────── */

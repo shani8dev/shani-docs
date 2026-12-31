@@ -12,23 +12,23 @@ const CONFIG = {
   // ── URLs ─────────────────────────────────────────────────────
   WIKI_URL: 'https://docs.shani.dev',
   // ── Site identity ────────────────────────────────────────────
-  SITE_TITLE:       'Shanios Docs',
+  SITE_TITLE:       'Shani OS Docs',
   SITE_TAGLINE:     'Technical Documentation',
-  SITE_DESCRIPTION: 'Comprehensive technical documentation for Shanios — the immutable Linux OS.',
-  SITE_KEYWORDS:    'Shanios, immutable Linux, documentation, Arch Linux, Btrfs, Secure Boot',
+  SITE_DESCRIPTION: 'Comprehensive technical documentation for Shani OS — the immutable Linux OS.',
+  SITE_KEYWORDS:    'Shani OS, immutable Linux, documentation, Arch Linux, Btrfs, Secure Boot',
   // ── Branding ─────────────────────────────────────────────────
   FAVICON_URL:   'https://shani.dev/assets/images/logo.svg',
   LOGO_IMG_URL:  'https://shani.dev/assets/images/about.svg',
-  LOGO_ALT:      'Shanios',
+  LOGO_ALT:      'Shani OS',
   LOGO_WORDMARK: 'docs',
   // ── Top bar ──────────────────────────────────────────────────
   AUSPICIOUS_TEXT:  '॥ श्री ॥',
   AUSPICIOUS_URL:   'https://shani.dev',
-  AUSPICIOUS_LABEL: 'Visit Shanios',
+  AUSPICIOUS_LABEL: 'Visit Shani OS',
   // ── Author ───────────────────────────────────────────────────
   AUTHOR_NAME:     'Shrinivas Kumbhar',
   AUTHOR_INITIALS: 'SK',
-  AUTHOR_ROLE:     'Shanios · shani.dev',
+  AUTHOR_ROLE:     'Shani OS · shani.dev',
   // ── Locale ───────────────────────────────────────────────────
   LANG:        'en-IN',
   DATE_LOCALE: 'en-IN',
@@ -38,15 +38,15 @@ const CONFIG = {
   SOCIAL_LINKS: [
     { label: 'GitHub',   icon: 'fa-brands fa-github',   url: 'https://github.com/shani8dev' },
     { label: 'LinkedIn', icon: 'fa-brands fa-linkedin',  url: 'https://www.linkedin.com/in/Shrinivasvkumbhar/' },
-    { label: 'Shanios',  icon: 'fa-brands fa-linux',     url: 'https://shani.dev' },
+    { label: 'Shani OS',  icon: 'fa-brands fa-linux',     url: 'https://shani.dev' },
     { label: 'Blog',     icon: 'fa-solid fa-rss',        url: 'https://blog.shani.dev' },
   ],
   // ── Storage ──────────────────────────────────────────────────
   STORAGE_PREFIX: 'shanidocs',
   // ── PWA ──────────────────────────────────────────────────────
-  PWA_NAME:        'Shanios Docs',
+  PWA_NAME:        'Shani OS Docs',
   PWA_SHORT_NAME:  'ShaniDocs',
-  PWA_DESCRIPTION: 'Technical documentation for Shanios.',
+  PWA_DESCRIPTION: 'Technical documentation for Shani OS.',
   PWA_THEME_COLOR: '#161514',
   PWA_BG_COLOR:    '#161514',
   // ── NAV_TREE is defined in nav-docs.js (loaded separately) ──

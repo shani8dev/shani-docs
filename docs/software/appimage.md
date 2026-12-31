@@ -45,7 +45,7 @@ Gear Lever monitors this directory automatically.
 
 ## FUSE Requirement
 
-AppImages use FUSE to mount their squashfs payload at runtime. FUSE is pre-installed on Shanios.
+AppImages use FUSE to mount their squashfs payload at runtime. FUSE is pre-installed on Shani OS.
 
 If an AppImage refuses to run with a "FUSE" error:
 ```bash

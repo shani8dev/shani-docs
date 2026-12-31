@@ -6,7 +6,7 @@ updated: 2026-08-28
 
 # Bottles (Windows Compatibility)
 
-**Bottles** is the recommended tool for running non-gaming Windows software on Shanios. It manages Wine environments ("bottles"), handles runtime dependencies, and keeps each application's Windows registry and files isolated in its own prefix.
+**Bottles** is the recommended tool for running non-gaming Windows software on Shani OS. It manages Wine environments ("bottles"), handles runtime dependencies, and keeps each application's Windows registry and files isolated in its own prefix.
 
 > **Installation**: Pre-installed on the KDE Plasma edition. On the GNOME and COSMIC editions:
 > ```bash

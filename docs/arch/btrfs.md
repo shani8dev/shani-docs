@@ -6,7 +6,7 @@ updated: 2026-08-28
 
 # Btrfs Deep Dive
 
-Shanios leverages advanced Btrfs features for immutability, efficiency, and data integrity.
+Shani OS leverages advanced Btrfs features for immutability, efficiency, and data integrity.
 
 ## Copy-on-Write (CoW)
 
@@ -127,7 +127,7 @@ sudo btrfs inspect-internal map-swapfile -r /swap/swapfile
 
 ## Checking Deduplication Status
 
-Shanios uses `bees` (Block-level Extent Enumeration and Sharing) for continuous background deduplication. `bees` is a block-level deduplicator — it finds identical 128 KB blocks across all subvolumes and shares them via Btrfs extent references.
+Shani OS uses `bees` (Block-level Extent Enumeration and Sharing) for continuous background deduplication. `bees` is a block-level deduplicator — it finds identical 128 KB blocks across all subvolumes and shares them via Btrfs extent references.
 
 ```bash
 # Check bees daemon status (UUID is your Btrfs filesystem UUID)
@@ -167,7 +167,7 @@ Use `--optimize` after a deploy or two if you want to reclaim the CoW delta betw
 
 ## Automated Maintenance
 
-Shanios runs Btrfs maintenance automatically via systemd timers — no manual intervention required:
+Shani OS runs Btrfs maintenance automatically via systemd timers — no manual intervention required:
 
 | Timer | Action |
 |-------|--------|

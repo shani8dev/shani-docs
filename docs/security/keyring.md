@@ -6,7 +6,7 @@ updated: 2026-08-28
 
 # Pacman Keyring & Trust Root
 
-Shanios uses a custom pacman keyring to verify every package installed from the `[shani]` repository. This page explains how the trust root works and how to verify it.
+Shani OS uses a custom pacman keyring to verify every package installed from the `[shani]` repository. This page explains how the trust root works and how to verify it.
 
 ## How Package Verification Works
 

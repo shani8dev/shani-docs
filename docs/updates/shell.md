@@ -6,7 +6,7 @@ updated: 2026-09-24
 
 # Shell & Environment
 
-Shanios ships a fully configured terminal environment: Zsh as the default shell, with Bash and Fish configured the same way, a Starship prompt, fuzzy history and file search, modern replacements for `ls`/`cat`/`find`/`grep`, and matching Saturn colours across the prompt, tmux and editors. Your shell configuration lives in your home directory and persists across every OS update and rollback.
+Shani OS ships a fully configured terminal environment: Zsh as the default shell, with Bash and Fish configured the same way, a Starship prompt, fuzzy history and file search, modern replacements for `ls`/`cat`/`find`/`grep`, and matching Saturn colours across the prompt, tmux and editors. Your shell configuration lives in your home directory and persists across every OS update and rollback.
 
 ## Default Shell Stack
 
@@ -19,7 +19,7 @@ Shanios ships a fully configured terminal environment: Zsh as the default shell,
 | **zoxide** | `z <part-of-dir>` jumps to directories you visit often; `zi` picks interactively |
 | **eza** | `ls`, `ll`, `la`, `lt` with icons, git status and colours |
 | **bat** | `cat` with syntax highlighting; also colours `man` pages |
-| **fastfetch** | System summary with the Shanios logo when a terminal opens |
+| **fastfetch** | System summary with the Shani OS logo when a terminal opens |
 | **zsh-syntax-highlighting** | Fish-style inline syntax colouring (Zsh only) |
 | **zsh-autosuggestions** | Ghost-text suggestions from history; press → or End to accept (Zsh only) |
 | **zsh-history-substring-search** | Up/Down search history for any part of what you've typed (Zsh only) |
@@ -34,11 +34,11 @@ The default terminal app differs by edition — all of them run the same shell s
 - **GNOME:** **GNOME Console**, pre-installed.
 - **COSMIC:** **COSMIC Terminal**, pre-installed.
 
-The prompt and `ls` icons are Nerd Font glyphs. Shanios ships **FiraMono Nerd Font** plus the Nerd Font symbols as a fallback for any monospace font. If you pick a different fixed-width font, choose a *Nerd Font* variant. Konsole (Qt) can't borrow the prompt's rounded separators from the fallback font.
+The prompt and `ls` icons are Nerd Font glyphs. Shani OS ships **FiraMono Nerd Font** plus the Nerd Font symbols as a fallback for any monospace font. If you pick a different fixed-width font, choose a *Nerd Font* variant. Konsole (Qt) can't borrow the prompt's rounded separators from the fallback font.
 
 ## Welcome Screen (fastfetch)
 
-Every new terminal starts with a `fastfetch` summary: the Shanios logo, OS, kernel, package counts (pacman, Flatpak, Snap, Nix, Homebrew, AppImage), desktop and theme, plus hardware, memory and disk usage. It is skipped in terminals smaller than 105×20 (split panes, a short Yakuake), in pipes and in scripts.
+Every new terminal starts with a `fastfetch` summary: the Shani OS logo, OS, kernel, package counts (pacman, Flatpak, Snap, Nix, Homebrew, AppImage), desktop and theme, plus hardware, memory and disk usage. It is skipped in terminals smaller than 105×20 (split panes, a short Yakuake), in pipes and in scripts.
 
 ```bash
 touch ~/.config/shani/no-fastfetch   # turn it off (all shells)
@@ -222,7 +222,7 @@ Ctrl+B d                      detach; `tmux attach -t work` to return
 
 ## Other Package Managers in the Shell
 
-Shanios's root is read-only, so extra software comes from [Nix](../software/nix.md), [Flatpak](../software/flatpak.md), [Snap](../software/snaps.md), [Distrobox](../software/distrobox.md) or, optionally, [Homebrew](../software/homebrew.md). The shared shell files make sure their commands are on your `PATH` in every terminal, not only in login shells. This matters most for Fish, which never reads `/etc/profile.d`:
+Shani OS's root is read-only, so extra software comes from [Nix](../software/nix.md), [Flatpak](../software/flatpak.md), [Snap](../software/snaps.md), [Distrobox](../software/distrobox.md) or, optionally, [Homebrew](../software/homebrew.md). The shared shell files make sure their commands are on your `PATH` in every terminal, not only in login shells. This matters most for Fish, which never reads `/etc/profile.d`:
 
 - **Nix** — `~/.nix-profile/bin` (after your first `nix-env -i`) and the default profile.
 - **Snap** — `/var/lib/snapd/snap/bin`.
@@ -253,7 +253,7 @@ Everything under `~` is in `@home` — never touched by OS updates or rollbacks.
 
 ## Environment Variables
 
-Shanios sets these system-wide defaults in `/etc/environment.d/90-shani.conf`, read by systemd user sessions (not just login shells). They therefore apply to `sudoedit`, `visudo`, `crontab -e`, `systemctl edit` and anything else that uses `$EDITOR`:
+Shani OS sets these system-wide defaults in `/etc/environment.d/90-shani.conf`, read by systemd user sessions (not just login shells). They therefore apply to `sudoedit`, `visudo`, `crontab -e`, `systemctl edit` and anything else that uses `$EDITOR`:
 
 ```bash
 EDITOR=micro
