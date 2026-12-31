@@ -31,7 +31,7 @@ updated: 2026-08-28
 
 ### Gitea / Forgejo
 
-For compose files, CLI operations, SSH setup, and Gitea Classroom patterns, see the [Developer Tools wiki → Gitea & Forgejo](https://docs.shani.dev/doc/servers/devtools#gitea--forgejo).
+For compose files, CLI operations, SSH setup, and Gitea Classroom patterns, see the [Developer Tools wiki → Gitea & Forgejo](https://docs.shani.dev/doc/servers/devtools#gitea-forgejo).
 
 Configure SSH clients to use `Port 2222` for `git.home.local`.
 
@@ -629,7 +629,7 @@ systemctl --user enable --now renovate.timer
 
 ### SonarQube (Code Quality & Security)
 
-For compose file and setup, see the [Developer Tools wiki → SonarQube](https://docs.shani.dev/doc/servers/devtools#sonarqube-code-quality--security).
+For compose file and setup, see the [Developer Tools wiki → SonarQube](https://docs.shani.dev/doc/servers/devtools#sonarqube-code-quality-security).
 
 > Requires `vm.max_map_count=524288` and `fs.file-max=131072` on the host. Set persistently:
 > ```bash

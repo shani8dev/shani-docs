@@ -477,7 +477,7 @@ text = &quot;Self-hosting gives you full data ownership&quot;
 vector = embed(text)
 cur.execute(&quot;INSERT INTO documents (content, embedding) VALUES (%s, %s)&quot;, (text, vector))
 conn.commit()</code></pre>
-<blockquote>See the <a href="https://docs.shani.dev/doc/servers/ai-llms">AI &amp; LLMs wiki</a> for the full Ollama setup. The <code>nomic-embed-text</code> model produces 768-dimensional vectors — adjust <code>vector(768)</code> to match your chosen model's output dimensions.</blockquote>
+<blockquote>See the <a href="/doc/servers/ai-llms/">AI &amp; LLMs wiki</a> for the full Ollama setup. The <code>nomic-embed-text</code> model produces 768-dimensional vectors — adjust <code>vector(768)</code> to match your chosen model's output dimensions.</blockquote>
 <hr>
 <h2 id="pgbouncer-postgresql-connection-pooler">PgBouncer (PostgreSQL Connection Pooler)</h2>
 <p><strong>Purpose:</strong> PostgreSQL is process-based — every client connection spawns a separate backend process. Under high load (hundreds of concurrent connections from an application server), this becomes the bottleneck. PgBouncer sits between your app and PostgreSQL, maintaining a small pool of real database connections and multiplexing many application connections onto them.</p>

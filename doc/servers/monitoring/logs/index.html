@@ -231,7 +231,7 @@
         </div>
       </div>
       <div class="prose"><h2 id="elasticsearch-elk-stack-single-node">Elasticsearch + ELK Stack (Single-Node)</h2>
-<p><strong>Purpose:</strong> Distributed search and analytics engine — the <code>E</code> in the ELK stack (Elasticsearch + Logstash + Kibana). Stores, indexes, and searches structured and unstructured log data at scale. For multi-node production clusters see the <a href="https://docs.shani.dev/doc/servers/clusters">Clusters wiki</a>.</p>
+<p><strong>Purpose:</strong> Distributed search and analytics engine — the <code>E</code> in the ELK stack (Elasticsearch + Logstash + Kibana). Stores, indexes, and searches structured and unstructured log data at scale. For multi-node production clusters see the <a href="/doc/servers/clusters/">Clusters wiki</a>.</p>
 <pre><code class="language-yaml"># ~/elk/compose.yaml
 services:
   elasticsearch:
@@ -441,7 +441,7 @@ services:
     restart: unless-stopped</code></pre>
 <hr>
 <h2 id="opensearch-single-node">OpenSearch (Single-Node)</h2>
-<p><strong>Purpose:</strong> Fully open-source fork of Elasticsearch 7.10 under the Apache 2.0 licence. Drop-in API compatible — any Logstash output, Filebeat, or Metricbeat that targets Elasticsearch works against OpenSearch without changes. For multi-node production clusters see the <a href="https://docs.shani.dev/doc/servers/clusters">Clusters wiki</a>.</p>
+<p><strong>Purpose:</strong> Fully open-source fork of Elasticsearch 7.10 under the Apache 2.0 licence. Drop-in API compatible — any Logstash output, Filebeat, or Metricbeat that targets Elasticsearch works against OpenSearch without changes. For multi-node production clusters see the <a href="/doc/servers/clusters/">Clusters wiki</a>.</p>
 <pre><code class="language-yaml"># ~/opensearch/compose.yaml
 services:
   opensearch:

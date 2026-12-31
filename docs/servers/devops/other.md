@@ -874,7 +874,7 @@ podman push localhost:8092/myapp:latest
 
 ### Consul (Service Discovery & Service Mesh)
 
-For compose file and setup, see the [Developer Tools wiki → Consul](https://docs.shani.dev/doc/servers/devtools#consul-service-discovery--service-mesh).
+For compose file and setup, see the [Developer Tools wiki → Consul](https://docs.shani.dev/doc/servers/devtools#consul-service-discovery-service-mesh).
 
 ```bash
 # Install Consul CLI — Nix
@@ -945,13 +945,13 @@ For compose file and setup, see the [Developer Tools wiki → code-server](https
 
 ### Coder (Cloud Development Environments)
 
-For compose file and setup, see the [Developer Tools wiki → Coder](https://docs.shani.dev/doc/servers/devtools#gitpod--coder-cloud-development-environments).
+For compose file and setup, see the [Developer Tools wiki → Coder](https://docs.shani.dev/doc/servers/devtools#gitpod-coder-cloud-development-environments).
 
 ---
 
 ### Windmill (Workflow & Script Automation)
 
-For compose file and setup, see the [Developer Tools wiki → Windmill](https://docs.shani.dev/doc/servers/devtools#windmill-workflow--script-automation).
+For compose file and setup, see the [Developer Tools wiki → Windmill](https://docs.shani.dev/doc/servers/devtools#windmill-workflow-script-automation).
 
 ---
 

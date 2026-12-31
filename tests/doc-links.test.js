@@ -247,3 +247,25 @@ test('the UMD wrapper exposes DocLinks as a browser global (no module/exports)',
   // No CommonJS leakage into the browser global.
   assert.equal(sandbox.module, undefined);
 });
+
+test('our own doc pages linked in full or without the slash become canonical', () => {
+  // Google Search Console, 2026-12-31: 35 pages "Page with redirect" - every
+  // one linked as https://docs.shani.dev/doc/<slug> or /doc/<slug> (no slash),
+  // which GitHub Pages answers with a 301 to /doc/<slug>/.
+  const r = (h) => DocLinks.resolveDocHref(h, CASSINI);
+  assert.equal(r('https://docs.shani.dev/doc/servers/devtools'), '/doc/servers/devtools/');
+  assert.equal(r('https://docs.shani.dev/doc/servers/devtools#gitea'), '/doc/servers/devtools/#gitea');
+  assert.equal(r('https://docs.shani.dev/doc/servers/devtools/#gitea'), '/doc/servers/devtools/#gitea');
+  assert.equal(r('http://docs.shani.dev/doc/system/backup?x=1#y'), '/doc/system/backup/?x=1#y');
+  assert.equal(r('/doc/system/backup'), '/doc/system/backup/');
+  assert.equal(r('/doc/system/backup.md'), '/doc/system/backup/');
+  assert.equal(r('/doc/updates/index'), '/doc/updates/');
+  assert.equal(r('/doc/system/backup/'), '/doc/system/backup/');
+  // the result is internal now: no new tab
+  assert.equal(DocLinks.isExternalHref(r('https://docs.shani.dev/doc/system/backup')), false);
+  // assets under /doc/, other hosts and other paths are left as authored
+  assert.equal(r('https://docs.shani.dev/doc/arch/boot/diagram.png'), 'https://docs.shani.dev/doc/arch/boot/diagram.png');
+  assert.equal(r('https://shani.dev/doc/system/backup'), 'https://shani.dev/doc/system/backup');
+  assert.equal(r('https://docs.shani.dev/feed.xml'), 'https://docs.shani.dev/feed.xml');
+  assert.equal(r('/assets/x.svg'), '/assets/x.svg');
+});

@@ -322,7 +322,7 @@ services:
       MM_SQLSETTINGS_DATASOURCE: postgres://mattermost:changeme@host.containers.internal/mattermost?sslmode=disable
     restart: unless-stopped</code></pre>
 <pre><code class="language-bash">cd ~/mattermost &amp;&amp; podman-compose up -d</code></pre>
-<blockquote>Mattermost requires PostgreSQL. Run it from the <a href="https://docs.shani.dev/doc/servers/databases/postgresql">Databases wiki</a> first.</blockquote>
+<blockquote>Mattermost requires PostgreSQL. Run it from the <a href="/doc/servers/databases/postgresql/">Databases wiki</a> first.</blockquote>
 <hr>
 <h2 id="rocketchat">Rocket.Chat</h2>
 <p><strong>Purpose:</strong> Omnichannel communication platform with live chat, email, social media, and WhatsApp integration. Better than Mattermost for customer-facing teams; heavier resource footprint.</p>
@@ -409,7 +409,7 @@ services:
   -F &quot;priority=5&quot;</code></pre>
 <hr>
 <h2 id="jitsi-meet-video-conferencing">Jitsi Meet (Video Conferencing)</h2>
-<p><strong>Purpose:</strong> Self-hosted, open-source video conferencing. No accounts required, no time limits, end-to-end encryption. Drop-in replacement for Zoom or Google Meet for personal or small-team use. For education-specific virtual classrooms with whiteboards, breakout rooms, polling, and LMS integration, see <a href="https://docs.shani.dev/doc/servers/education#bigbluebutton-virtual-classroom">BigBlueButton in the Education wiki</a>.</p>
+<p><strong>Purpose:</strong> Self-hosted, open-source video conferencing. No accounts required, no time limits, end-to-end encryption. Drop-in replacement for Zoom or Google Meet for personal or small-team use. For education-specific virtual classrooms with whiteboards, breakout rooms, polling, and LMS integration, see <a href="/doc/servers/education/#bigbluebutton-virtual-classroom">BigBlueButton in the Education wiki</a>.</p>
 <h5 id="quickstart-docker-jitsi-meet">Quickstart (docker-jitsi-meet)</h5>
 <pre><code class="language-bash">git clone https://github.com/jitsi/docker-jitsi-meet ~/jitsi
 cd ~/jitsi
@@ -471,7 +471,7 @@ services:
       DISCOURSE_SMTP_PORT: 25
     restart: unless-stopped</code></pre>
 <pre><code class="language-bash">cd ~/discourse &amp;&amp; podman-compose up -d</code></pre>
-<blockquote>Discourse requires PostgreSQL and Redis. Run both from the <a href="https://docs.shani.dev/doc/servers/databases/postgresql">Databases wiki</a> first. It also requires outbound email (SMTP) for account activation — use Mailpit in development.</blockquote>
+<blockquote>Discourse requires PostgreSQL and Redis. Run both from the <a href="/doc/servers/databases/postgresql/">Databases wiki</a> first. It also requires outbound email (SMTP) for account activation — use Mailpit in development.</blockquote>
 <h4 id="first-time-setup">First-time setup</h4>
 <p>Visit <code>http://localhost:3100/finish-installation</code> to create the admin account.</p>
 <p><strong>Caddy:</strong></p>

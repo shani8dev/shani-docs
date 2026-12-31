@@ -552,6 +552,29 @@ function walkDocs(dir, base) {
   return entries;
 }
 
+// ── Redirect stub (an old doc address) ───────────────────────────
+// GitHub Pages cannot send a 301, so the old address answers 200 with a
+// 0-second meta refresh (Google treats it as a permanent redirect) and a
+// canonical link to the new page; the script keeps a #fragment.
+function buildRedirectStub(toSlug) {
+  const url = `/doc/${toSlug}/`;
+  const abs = escHtml(`${WIKI_URL}${url}`);
+  return `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Moved — Shanios Docs</title>
+  <link rel="canonical" href="${abs}">
+  <meta http-equiv="refresh" content="0; url=${escHtml(url)}">
+  <script>location.replace(${JSON.stringify(url)} + location.hash);</script>
+</head>
+<body>
+  <p>This page has moved to <a href="${escHtml(url)}">${abs}</a>.</p>
+</body>
+</html>
+`;
+}
+
 // ── Static stub builder ───────────────────────────────────────────
 // Generates doc/<slug>/index.html so GitHub Pages returns HTTP 200
 // for every doc URL. Googlebot indexes the meta tags + JSON-LD immediately.
@@ -1104,6 +1127,19 @@ function prerenderHome() {
   console.log('✓ index.html homepage prerendered (static docs tree)');
 }
 
+// The corpus is plain text read away from the site: a relative link there
+// (`[Backup](backup)`) means nothing, and our own pages written in full
+// without the slash (docs.shani.dev/doc/servers/devtools) are what Google
+// followed into 35 redirects. Each markdown link outside code goes through
+// the shared resolver and comes out as the page's full canonical address.
+function absoluteDocLinks(md, slug) {
+  return md.split(/(^```[\s\S]*?^```)/m).map((part, i) => i % 2 ? part :
+    part.replace(/\]\(([^)\s]+)((?:\s+"[^"]*")?)\)/g, (m, href, title) => {
+      const r = DocLinks.resolveDocHref(href, slug);
+      return r.startsWith('/doc/') ? `](${WIKI_URL}${r}${title})` : m;
+    })).join('');
+}
+
 // ── llms.txt / llms-full.txt (AI discoverability) ────────────────
 // llmstxt.org convention: curated markdown index + full corpus so AI
 // crawlers (GPTBot, ClaudeBot, PerplexityBot, …) can ingest the docs
@@ -1139,7 +1175,7 @@ function generateLlmsFiles() {
     full += `\n\n# Section: ${section}\n`;
     for (const d of sections[section]) {
       const url = `${WIKI_URL}/doc/${d.slug}/`;
-      full += `\n---\n\n# ${d.title}\n\nURL: ${url}\n${d.updated ? `Updated: ${d.updated}\n` : ''}${d.description ? `\n${d.description}\n` : ''}\n${(d.body || '').trim()}\n`;
+      full += `\n---\n\n# ${d.title}\n\nURL: ${url}\n${d.updated ? `Updated: ${d.updated}\n` : ''}${d.description ? `\n${d.description}\n` : ''}\n${absoluteDocLinks((d.body || '').trim(), d.slug)}\n`;
     }
   }
   fs.writeFileSync(path.join(__dirname, 'llms-full.txt'), full);
@@ -1176,6 +1212,29 @@ function generateLlmsFiles() {
     stubsWritten++;
   }
 
+  // Old addresses of docs that moved or were split (redirects.json): a small
+  // page at each that sends readers and search engines on to the new one.
+  // Without them a move turned every old link and search result into a 404
+  // (Search Console, 2026-12-31: 13 "Not found", one "Google chose a
+  // different canonical" for a page still known at its old address).
+  const redirectSlugs = new Set();
+  const redirectsFile = path.join(__dirname, 'redirects.json');
+  if (fs.existsSync(redirectsFile)) {
+    const redirects = JSON.parse(fs.readFileSync(redirectsFile, 'utf8')).redirects || {};
+    const bad = [];
+    for (const [from, to] of Object.entries(redirects)) {
+      if (liveSlugs.has(from)) { bad.push(`${from} is a live doc again - drop its redirect`); continue; }
+      if (!liveSlugs.has(to))  { bad.push(`${from} -> ${to}: no such doc`); continue; }
+      const dir = path.join(DOC_DIR, ...from.split('/'));
+      fs.mkdirSync(dir, { recursive: true });
+      fs.writeFileSync(path.join(dir, 'index.html'), buildRedirectStub(to));
+      redirectSlugs.add(from);
+    }
+    for (const b of bad) console.error(`  ✗ redirects.json: ${b}`);
+    if (bad.length && STRICT_MODE) process.exit(1);
+    console.log(`✓ doc/ redirects: ${redirectSlugs.size} old addresses`);
+  }
+
   // Remove stubs for docs that no longer exist.
   //
   // BUGFIX: the previous version only recursed into a directory when
@@ -1195,8 +1254,8 @@ function generateLlmsFiles() {
       // when this directory itself corresponds to a live doc.
       cleanStaleStubs(full, slugPart);
 
-      const isLive = liveSlugs.has(slugPart);
-      if (isLive) continue; // this directory's own index.html is current — keep it
+      const isLive = liveSlugs.has(slugPart) || redirectSlugs.has(slugPart);
+      if (isLive) continue; // this directory's own index.html is current (a doc, or a redirect) — keep it
 
       const stillHasChildDirs = fs.readdirSync(full)
         .some(c => fs.statSync(path.join(full, c)).isDirectory());

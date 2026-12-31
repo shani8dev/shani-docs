@@ -303,7 +303,7 @@ tailscale ssh youruser@myhostname
 ssh youruser@myhostname
 ssh youruser@100.x.y.z</code></pre>
 <p>Access control for Tailscale SSH is managed in the <a href="https://login.tailscale.com/admin/acls">Tailscale ACL editor</a>. You can restrict which users can SSH to which machines, require specific source devices, and log all access attempts.</p>
-<blockquote><strong>Recommendation:</strong> Use <code>tailscale up --ssh</code> for your home server instead of running a public-facing <code>sshd</code>. Enable <code>sshd</code> only for machines that need access from non-Tailscale clients. See the <a href="https://docs.shani.dev/doc/networking/openssh">OpenSSH wiki page</a> for <code>sshd</code> configuration when you do need it.</blockquote>
+<blockquote><strong>Recommendation:</strong> Use <code>tailscale up --ssh</code> for your home server instead of running a public-facing <code>sshd</code>. Enable <code>sshd</code> only for machines that need access from non-Tailscale clients. See the <a href="/doc/networking/openssh/">OpenSSH wiki page</a> for <code>sshd</code> configuration when you do need it.</blockquote>
 <hr>
 <h2 id="magicdns">MagicDNS</h2>
 <p>When MagicDNS is enabled in the Tailscale admin console (DNS tab), every device on your tailnet gets a DNS hostname in the form <code>hostname.tailnet-name.ts.net</code>. Use hostnames instead of IP addresses for everything on your tailnet — connections keep working even if Tailscale assigns a different IP after a re-auth.</p>
@@ -314,7 +314,7 @@ sudo tailscale up --accept-dns=true
 ssh youruser@shani-server
 curl http://shani-server:8096          # Jellyfin
 curl http://shani-server:8384          # Syncthing</code></pre>
-<p>For <code>.home.local</code> internal domains, pair MagicDNS with Caddy's internal CA so browsers trust the TLS certificate. See the <a href="https://docs.shani.dev/doc/networking/caddy">Caddy wiki page</a> for the <code>tls internal</code> setup.</p>
+<p>For <code>.home.local</code> internal domains, pair MagicDNS with Caddy's internal CA so browsers trust the TLS certificate. See the <a href="/doc/networking/caddy/">Caddy wiki page</a> for the <code>tls internal</code> setup.</p>
 <hr>
 <h2 id="subnet-router">Subnet Router</h2>
 <p>Expose devices on your home LAN that don't have Tailscale installed — NAS boxes, printers, IP cameras, smart home hubs — to all your tailnet devices:</p>

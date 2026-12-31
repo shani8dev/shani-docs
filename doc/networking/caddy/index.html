@@ -399,11 +399,11 @@ vaultwarden.home.local {
     tls internal
     reverse_proxy localhost:8180
 }</code></pre>
-<p>Services exposed via Tailscale do not need firewall rules — Tailscale handles access control. See the <a href="https://docs.shani.dev/doc/networking/tailscale">Tailscale wiki page</a> for setup.</p>
+<p>Services exposed via Tailscale do not need firewall rules — Tailscale handles access control. See the <a href="/doc/networking/tailscale/">Tailscale wiki page</a> for setup.</p>
 <hr>
 <h2 id="caddy-cloudflared">Caddy + Cloudflared</h2>
 <p>When exposing services via Cloudflare Tunnel, you do <strong>not</strong> need a Caddyfile entry — Cloudflare handles TLS termination at the edge. Caddy is still the right choice for internal <code>.home.local</code> access on Tailscale, and for any services accessed directly on the LAN.</p>
-<p>Use both together: Caddy serves internal traffic; Cloudflared exposes selected services publicly. See the <a href="https://docs.shani.dev/doc/networking/cloudflared">Cloudflared wiki page</a>.</p>
+<p>Use both together: Caddy serves internal traffic; Cloudflared exposes selected services publicly. See the <a href="/doc/networking/cloudflared/">Cloudflared wiki page</a>.</p>
 <hr>
 <h2 id="permissions-file-serving">Permissions &amp; File Serving</h2>
 <p>Caddy runs as the <code>caddy</code> system user with restricted privileges. If it needs to read files from your home directory, grant access with ACLs rather than changing ownership:</p>

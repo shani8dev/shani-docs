@@ -451,7 +451,7 @@ journalctl --user -u backup.service -f</code></pre>
 <hr>
 <h2 id="5-monitoring-backup-health">5. Monitoring Backup Health</h2>
 <p>A backup that runs silently and fails is worse than no backup at all. Wire your timer to a dead man's switch: a monitoring service that alerts you when the expected ping does not arrive on schedule.</p>
-<p>The self-hosted option is <strong>Healthchecks</strong> — see the <a href="https://docs.shani.dev/doc/servers/monitoring/uptime">Monitoring wiki</a>. For a no-setup option, <a href="https://healthchecks.io">healthchecks.io</a> offers a free tier. The <code>trap ... ERR</code> and final <code>curl</code> lines in the backup script above handle both failure and success pings automatically.</p>
+<p>The self-hosted option is <strong>Healthchecks</strong> — see the <a href="/doc/servers/monitoring/uptime/">Monitoring wiki</a>. For a no-setup option, <a href="https://healthchecks.io">healthchecks.io</a> offers a free tier. The <code>trap ... ERR</code> and final <code>curl</code> lines in the backup script above handle both failure and success pings automatically.</p>
 <hr>
 <h2 id="best-practices">Best Practices</h2>
 <ol>

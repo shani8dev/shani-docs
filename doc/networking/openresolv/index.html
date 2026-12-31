@@ -300,7 +300,7 @@ domain corp.example.com</code></pre>
 <p>Your system will then resolve <code>server.corp.example.com</code> through <code>10.8.0.1</code>, while <code>google.com</code> continues through your normal DNS — all transparently.</p>
 <hr>
 <h2 id="dnsmasq-integration-local-caching-custom-domains">dnsmasq Integration (Local Caching + Custom Domains)</h2>
-<p>Setting <code>name_servers=127.0.0.1</code> in <code>/etc/resolvconf.conf</code> routes all DNS queries through a local dnsmasq instance, adding caching and support for custom <code>.home</code> domain names. See the <a href="https://docs.shani.dev/doc/networking/dnsmasq">dnsmasq wiki page</a> for full configuration details.</p>
+<p>Setting <code>name_servers=127.0.0.1</code> in <code>/etc/resolvconf.conf</code> routes all DNS queries through a local dnsmasq instance, adding caching and support for custom <code>.home</code> domain names. See the <a href="/doc/networking/dnsmasq/">dnsmasq wiki page</a> for full configuration details.</p>
 <p>The key steps are:</p>
 <pre><code class="language-bash"># 1. Enable dnsmasq
 sudo systemctl enable --now dnsmasq

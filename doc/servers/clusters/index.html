@@ -271,7 +271,7 @@
 <p>Using a relational database as a job queue (polling a <code>jobs</code> table) works at low scale but creates lock contention and high database load as throughput grows. Kafka is not a job queue — it's a log, and all consumers see all messages. RabbitMQ is a job queue — messages are consumed once, then deleted. Use a dedicated queue (RabbitMQ, NATS JetStream) when you have competing consumers (multiple workers processing jobs), require dead-letter handling, or need per-message TTL. Use a database queue only for low-volume (&lt;100 jobs/second) workloads where simplicity matters more than throughput.</p>
 <hr>
 <h2 id="elasticsearch-cluster-3-node">Elasticsearch Cluster (3-Node)</h2>
-<p><strong>Purpose:</strong> Production ELK cluster with 3 master-eligible/data nodes for quorum-based split-brain prevention. Survives loss of 1 node. Pair with the Logstash and Beats configs in the <a href="https://docs.shani.dev/doc/servers/monitoring/logs">Monitoring wiki</a>.</p>
+<p><strong>Purpose:</strong> Production ELK cluster with 3 master-eligible/data nodes for quorum-based split-brain prevention. Survives loss of 1 node. Pair with the Logstash and Beats configs in the <a href="/doc/servers/monitoring/logs/">Monitoring wiki</a>.</p>
 <pre><code class="language-yaml"># ~/elk-cluster/compose.yaml
 services:
   es01:

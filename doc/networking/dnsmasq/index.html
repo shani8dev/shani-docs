@@ -235,7 +235,7 @@
 <hr>
 <h2 id="enable-dnsmasq">Enable dnsmasq</h2>
 <pre><code class="language-bash">sudo systemctl enable --now dnsmasq</code></pre>
-<p>To integrate with openresolv so all programs use dnsmasq as their resolver, set <code>name_servers=127.0.0.1</code> in <code>/etc/resolvconf.conf</code>, then run <code>sudo resolvconf -u</code>. See the <a href="https://docs.shani.dev/doc/networking/openresolv">openresolv wiki page</a> for details.</p>
+<p>To integrate with openresolv so all programs use dnsmasq as their resolver, set <code>name_servers=127.0.0.1</code> in <code>/etc/resolvconf.conf</code>, then run <code>sudo resolvconf -u</code>. See the <a href="/doc/networking/openresolv/">openresolv wiki page</a> for details.</p>
 <hr>
 <h2 id="configuration">Configuration</h2>
 <p>Edit <code>/etc/dnsmasq.conf</code>. The file uses <code>key=value</code> syntax — lines starting with <code>#</code> are comments.</p>

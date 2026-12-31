@@ -119,6 +119,20 @@
 
     // Same-page fragment.
     if (href.startsWith('#')) return href;
+    // A link to one of our own doc pages written in full
+    // (https://docs.shani.dev/doc/servers/devtools#x) or root-relative without
+    // its trailing slash (/doc/system/backup): GitHub Pages answers both with
+    // a 301 to /doc/<slug>/, and Google Search Console listed every such page
+    // as "Page with redirect" instead of indexing it (35 pages, 2026-12-31).
+    // The canonical form is root-relative with the slash.
+    const own = /^(?:https?:\/\/docs\.shani\.dev)?(\/doc\/[^?#]*)(.*)$/i.exec(href);
+    if (own) {
+      const docPath = own[1].replace(/\/+$/, '');
+      // assets under /doc/ (a .png, a .zip) are left exactly as authored
+      if (isDocumentPath(docPath)) {
+        return docPath.replace(/\.md$/i, '').replace(/\/index$/i, '') + '/' + own[2];
+      }
+    }
     // Protocol-relative URL (//host/path) — not ours to rewrite.
     if (href.startsWith('//')) return href;
     // Any absolute scheme: https:, mailto:, tel:, data:, …

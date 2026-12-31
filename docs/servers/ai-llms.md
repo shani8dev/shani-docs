@@ -8,7 +8,7 @@ updated: 2026-08-29
 
 Run large language models, vision pipelines, image generation, speech-to-text, and AI coding assistants entirely on your own hardware. No API keys. No usage limits. Nothing leaves your machine.
 
-> **GPU note:** Shani OS pre-configures `/dev/dri` device passthrough for Podman. AMD and Intel GPUs work out of the box. NVIDIA requires the NVIDIA Container Toolkit — see [docs.shani.dev/doc/servers/ai-llms#gpu](https://docs.shani.dev/doc/servers/ai-llms#gpu).
+> **GPU note:** Shani OS pre-configures `/dev/dri` device passthrough for Podman. AMD and Intel GPUs work out of the box. NVIDIA requires the NVIDIA Container Toolkit — see [GPU containers](../software/gpu-containers).
 
 > **RAM guidance:** A 7B model needs ~8 GB RAM/VRAM, a 13B model needs ~16 GB, a 70B model needs ~40 GB. Models run on CPU if no GPU is available — slower, but functional. Quantised (GGUF) models trade a small accuracy reduction for significantly lower memory requirements.
 
