@@ -85,7 +85,7 @@ switcherooctl launch -g 1 blender            # run this on GPU 1 (the discrete o
 switcherooctl launch glxgears                # no -g: the first non-default GPU
 ```
 
-It is also what **Shani Cassini's Graphics page** reads, over D-Bus rather than
+It is also what **Shani Cassini's Graphics page** (GNOME, Plasma, COSMIC) reads, over D-Bus rather than
 by parsing this output: `net.hadess.SwitcherooControl` on the system bus exposes
 `HasDualGpu`, `NumGPUs` and a per-GPU `Name` / `DRI_PRIME` / `Default` set. That
 page reports it and does not offer a switch, because the service implements **no
@@ -128,14 +128,16 @@ done
 ```
 
 Shani Cassini's Graphics page reads exactly this per card and shows it next to
-the driver, so `power active` or `power suspended` appears on each GPU row.
+the driver, so `power active` or `power suspended` appears on each GPU row. On
+the Niri edition, **Settings › System › Graphics & drivers** lists each GPU with
+its bound driver; read the power state from the command above.
 
 ---
 
 ## External GPUs (eGPU)
 
 A Thunderbolt/USB4 eGPU works as a normal second device — no special setup on
-Shani OS, and it shows up in the same `lspci` and Cassini output as a built-in
+Shani OS, and it shows up in the same `lspci`, Settings and Cassini output as a built-in
 card. Two things are worth knowing before buying one:
 
 - **Hot-unplug is not supported.** Pulling the cable while it is in use hangs or
@@ -145,8 +147,9 @@ card. Two things are worth knowing before buying one:
   the dGPU. On a laptop whose HDMI/DP ports go through the iGPU, an eGPU's own
   ports are the ones that get the dGPU's adapters.
 
-A GPU with no driver bound still appears in Cassini's Graphics list with an
-empty driver — that is what a present-but-unusable card looks like from
+A GPU with no driver bound still appears — as **no driver bound** in
+**Settings › System › Graphics & drivers** on Niri, and with an empty driver in
+Cassini's Graphics list — that is what a present-but-unusable card looks like from
 underneath, and it is deliberately not hidden.
 
 ---

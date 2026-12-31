@@ -28,7 +28,7 @@
   <meta name="twitter:description" id="tw-desc"  content="Shani OS updates are atomic — the running system is never modified. Updates are written to the inactive slot, verified, and activated on the next reboot. T…">
   <meta name="twitter:image"       id="tw-image" content="https://shani.dev/assets/images/gnome-screenshot.jpg">
 
-  <script type="application/ld+json" id="ld-doc">{"@context":"https://schema.org","@type":"TechArticle","headline":"System Updates","description":"Shani OS updates are atomic — the running system is never modified. Updates are written to the inactive slot, verified, and activated on the next reboot. T…","url":"https://docs.shani.dev/doc/updates/system/","datePublished":"2026-08-28T00:00:00.000Z","dateModified":"2026-08-28T00:00:00.000Z","author":{"@type":"Person","name":"Shrinivas Kumbhar"},"publisher":{"@type":"Organization","name":"Shani OS Docs","logo":{"@type":"ImageObject","url":"https://shani.dev/assets/images/logo.svg"}},"image":"https://shani.dev/assets/images/gnome-screenshot.jpg","isPartOf":{"@type":"WebSite","name":"Shani OS Docs","url":"https://docs.shani.dev"}}</script>
+  <script type="application/ld+json" id="ld-doc">{"@context":"https://schema.org","@type":"TechArticle","headline":"System Updates","description":"Shani OS updates are atomic — the running system is never modified. Updates are written to the inactive slot, verified, and activated on the next reboot. T…","url":"https://docs.shani.dev/doc/updates/system/","datePublished":"2026-12-31T00:00:00.000Z","dateModified":"2026-12-31T00:00:00.000Z","author":{"@type":"Person","name":"Shrinivas Kumbhar"},"publisher":{"@type":"Organization","name":"Shani OS Docs","logo":{"@type":"ImageObject","url":"https://shani.dev/assets/images/logo.svg"}},"image":"https://shani.dev/assets/images/gnome-screenshot.jpg","isPartOf":{"@type":"WebSite","name":"Shani OS Docs","url":"https://docs.shani.dev"}}</script>
   <script type="application/ld+json" id="ld-breadcrumb">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Shani OS Docs","item":"https://docs.shani.dev/"},{"@type":"ListItem","position":2,"name":"System Updates","item":"https://docs.shani.dev/doc/updates/system/"}]}</script>
 
   <link rel="alternate" type="application/rss+xml" title="Shani OS Docs Feed" href="/feed.xml">
@@ -227,11 +227,16 @@
         <h1 class="doc-title">System Updates</h1>
         <div class="doc-meta">
           <span class="doc-meta__badge">Updates &amp; Config</span>
-          <span><i class="fa-regular fa-clock"></i> 2026-08-28</span>
+          <span><i class="fa-regular fa-clock"></i> 2026-12-31</span>
         </div>
       </div>
       <div class="prose"><p>Shani OS updates are atomic — the running system is never modified. Updates are written to the inactive slot, verified, and activated on the next reboot. The previous slot is preserved as an instant rollback target.</p>
 <h2 id="updates-and-notifications">Updates and Notifications</h2>
+<p>How you are told about an update depends on the edition: the <strong>Niri</strong> edition's desktop, Shani Shell, does it itself; <strong>GNOME, KDE Plasma and COSMIC</strong> use Shani Cassini. Both only read <code>shani-deploy</code>'s status, and both hand the install or rollback to <code>shani-deploy</code>, which asks for your password.</p>
+<h3 id="niri-edition-shani-shell">Niri edition (Shani Shell)</h3>
+<p>The shell reads <code>shani-deploy --status --check --json</code> when your session starts and every hour after. When a new version is ready on your channel, an <strong>Update</strong> button appears in the top bar and a dot on the clock; once an update is staged, the button says <strong>Restart</strong>. Either opens <strong>Settings › System › Updates</strong>, which installs the update, switches channel and shows progress. Firmware updates are checked every six hours and arrive as a notification.</p>
+<p>Rolling back is on the same page, under <strong>Roll back to the previous slot</strong>: the first tap on the previous system arms it and the second asks <code>shani-deploy</code> to switch, with your password. <strong>Settings › System › Boot &amp; Recovery</strong> reports what the last boot left behind — which slot started, and a recorded boot failure marked <strong>Needs attention</strong>.</p>
+<h3 id="gnome-kde-plasma-and-cosmic-editions-shani-cassini">GNOME, KDE Plasma and COSMIC editions (Shani Cassini)</h3>
 <p>Shani Cassini is the user-facing update manager. Its <strong>Updates &amp; Rollback</strong> page calls <code>shani-deploy</code> to install updates, change channels, and roll back to the previous system.</p>
 <p>The per-user <code>shani-cassini-agent.timer</code> starts with your desktop session. It runs the agent two minutes later, then every two hours with a small random delay. Each run executes <code>shani-cassini --agent</code> and reads <code>shani-deploy --status --check --json</code>. The agent sends a notification when:</p>
 <ul>
@@ -250,6 +255,7 @@ journalctl --user -u shani-cassini-agent.service -n 50
 
 # Open the page directly
 shani-cassini --section=updates</code></pre>
+<p>On the Niri edition there is no agent to inspect: <code>shani-deploy --status --check --json</code> is exactly what the shell reads.</p>
 <h2 id="manual-update">Manual Update</h2>
 <pre><code class="language-bash"># Download, verify, and stage the update
 sudo shani-deploy
@@ -337,8 +343,8 @@ sudo shani-deploy --channel-status latest</code></pre>
 <h2 id="boot-counting-and-automatic-fallback">Boot Counting and Automatic Fallback</h2>
 <p>After an update, the new slot is registered in systemd-boot with <code>+3-0</code> boot count tries. If the new slot fails to boot three times, systemd-boot automatically falls back to the previous slot — no user action required.</p>
 <p>Shani OS uses two tiers of boot failure detection:</p>
-<table><thead><tr><th>Tier</th><th>Marker</th><th>Trigger</th><th>Action</th></tr></thead><tbody><tr><td>Hard failure</td><td><code>/data/boot_hard_failure</code></td><td>Root filesystem mount failed (dracut pre-mount hook)</td><td>Manual: <code>shani-deploy --rollback</code></td></tr><tr><td>Soft failure</td><td><code>/data/boot_failure</code></td><td>System booted but never reached <code>multi-user.target</code> within 15 minutes</td><td>Automatic system recovery, with a Shani Cassini agent notification linking to <strong>Updates &amp; Rollback</strong></td></tr></tbody></table>
-<p>After login, the Shani Cassini agent reads the boot state through <code>shani-deploy --status --check --json</code>. If a fallback or recovery failure is recorded, it sends a notification that opens <strong>Updates &amp; Rollback</strong>, where you can manage the rollback.</p>
+<table><thead><tr><th>Tier</th><th>Marker</th><th>Trigger</th><th>Action</th></tr></thead><tbody><tr><td>Hard failure</td><td><code>/data/boot_hard_failure</code></td><td>Root filesystem mount failed (dracut pre-mount hook)</td><td>Manual: <code>shani-deploy --rollback</code></td></tr><tr><td>Soft failure</td><td><code>/data/boot_failure</code></td><td>System booted but never reached <code>multi-user.target</code> within 15 minutes</td><td>Automatic system recovery; reported in <strong>Settings › System › Boot &amp; Recovery</strong> (Niri) or by a Shani Cassini notification linking to <strong>Updates &amp; Rollback</strong> (GNOME, Plasma, COSMIC)</td></tr></tbody></table>
+<p>After login, the boot state is read through <code>shani-deploy --status --check --json</code>. On the Niri edition, <strong>Settings › System › Boot &amp; Recovery</strong> marks a recorded failure <strong>Needs attention</strong>, and <strong>Settings › System › Updates</strong> has the <strong>Roll back to the previous slot</strong> section. On GNOME, Plasma and COSMIC, the Shani Cassini agent sends a notification that opens <strong>Updates &amp; Rollback</strong>, where you can manage the rollback.</p>
 <h2 id="storage-management">Storage Management</h2>
 <pre><code class="language-bash"># Remove old backup snapshots and cached downloads
 sudo shani-deploy -c

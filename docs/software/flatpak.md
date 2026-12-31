@@ -10,7 +10,7 @@ Flatpak is the primary method for installing GUI applications on Shani OS. Flath
 
 ## Pre-Installed Apps
 
-Both editions ship with these apps pre-installed: **Vivaldi Browser**, **OnlyOffice Desktop Editors**, **Warehouse** (graphical Flatpak manager), **Flatseal** (sandbox permissions), **Pods** (Podman GUI), **BoxBuddy** (Distrobox GUI), and **Gear Lever** (AppImage manager).
+Every edition ships **Vivaldi Browser** and **OnlyOffice Desktop Editors**. GNOME, KDE Plasma and COSMIC add **Warehouse** (graphical Flatpak manager), **Flatseal** (sandbox permissions), **Pods** (Podman GUI), **BoxBuddy** (Distrobox GUI), and **Gear Lever** (AppImage manager). On Niri, Shani Shell's **Software** app installs, updates and removes Flatpaks, shows an app's permissions and handles AppImages, and its **Containers** app covers Podman and Distrobox; Niri also ships KeePassXC, GNOME Boxes, Connections and Network Displays.
 
 The GNOME edition additionally includes GNOME's core productivity and utility apps. The KDE Plasma edition additionally includes the full gaming stack (Steam, Heroic, Lutris, RetroArch, Bottles, and more), KDE productivity apps, and virt-manager with QEMU extension.
 
@@ -26,7 +26,7 @@ flatpak install flathub org.gimp.GIMP
 flatpak search gimp
 
 # Install from GUI
-# Open GNOME Software or KDE Discover — Flathub apps appear automatically
+# Open Software (Niri), GNOME Software or KDE Discover — Flathub apps appear automatically
 ```
 
 ## Managing Installed Apps

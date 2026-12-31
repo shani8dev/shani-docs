@@ -1,7 +1,7 @@
 ---
 title: Shani Cassini (System Manager)
 section: System
-updated: 2026-09-25
+updated: 2026-12-31
 ---
 
 # Shani Cassini
@@ -12,6 +12,30 @@ editions from the images built after 25 September 2026; open it from the app gri
 `shani-cassini`. It shows what the system tools report and nothing else:
 every page is backed by `shani-deploy`, `shani-health`, `gen-efi` or systemd
 itself, so what you see is what the command line would tell you.
+
+The **Niri** edition does not ship Cassini: its desktop, Shani Shell, has the
+same jobs in **Settings**, backed by the same tools.
+
+| Cassini page | On Niri |
+|--------------|---------|
+| Overview, System | Settings › System › About |
+| Updates, Boot | Settings › System › Updates (install, channel, rollback) and Boot & Recovery |
+| Health | Settings › System › System health |
+| Firmware | Settings › System › Firmware updates |
+| Storage, SMART, Btrfs | Settings › System › Storage and Disks & filesystems; SMART in the **Disks** app |
+| Drivers, Graphics | Settings › System › Graphics & drivers |
+| Persistence | Settings › System › Persistence |
+| Backup | Settings › System › Backup |
+| Maintenance | Settings › System › Maintenance |
+| Virtualization | Settings › System › Virtualization |
+| Modules, Journal | Settings › System › Kernel modules, Journal |
+| Encryption, Secure Boot, biometrics, security keys | Settings › Privacy & security › Security |
+| Firewall | Settings › Privacy & security › Firewall |
+| SSH keys, access | Settings › Privacy & security › Sign-in & access |
+| Sharing | Settings › Connections › Sharing |
+| Audio | Settings › Personal › Sound |
+| Services, Timers | the **Services** app |
+| Containers | the **Containers** app |
 
 Open a page directly with `shani-cassini --section=<name>` (for example
 `--section=updates`), where the name is one of the 42 page ids in

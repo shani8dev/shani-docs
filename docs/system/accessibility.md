@@ -6,12 +6,13 @@ updated: 2026-08-28
 
 # Accessibility
 
-Shani OS pre-installs a full accessibility stack on every desktop edition (GNOME, KDE Plasma, and COSMIC) — a screen reader, speech synthesis, braille display support, and a complete set of input methods for non-Latin scripts. None of it needs to be installed separately; it's a matter of turning on what you need.
+Shani OS pre-installs a full accessibility stack on every desktop edition (Niri, GNOME, KDE Plasma, and COSMIC) — a screen reader, speech synthesis, braille display support, and a complete set of input methods for non-Latin scripts. None of it needs to be installed separately; it's a matter of turning on what you need.
 
 ## Screen Reader — Orca
 
 **Orca** reads screen content aloud and supports full keyboard navigation without a mouse.
 
+- **Niri:** Settings › Personal › Accessibility › **Screen reader**; the shell's own controls are labelled for Orca. It can also be switched on from the first page of first-boot setup, before any account exists
 - **GNOME:** Settings → Accessibility → Screen Reader, or toggle instantly with `Super+Alt+S`
 - **KDE Plasma / COSMIC:** launch `orca` directly, or add it as a startup application; Orca is a GTK/AT-SPI application and works under any desktop that implements the AT-SPI accessibility bus (GNOME, KDE, and COSMIC all do)
 
@@ -54,6 +55,8 @@ IBus provides input method support for scripts that need composition (can't be t
 | `ibus-hangul` | Korean |
 | `ibus-unikey` | Vietnamese |
 
+**Niri uses fcitx5 instead of IBus** — the input method that works with niri — with the same languages: `fcitx5-m17n` (Indic and many other scripts), `fcitx5-rime` (Chinese), `fcitx5-mozc` and `fcitx5-anthy` (Japanese), `fcitx5-hangul` (Korean) and `fcitx5-unikey` (Vietnamese). English and Hindi phonetic are set up from the start. Add keyboard layouts in **Settings › Personal › Keyboard & input**; the on-screen keyboard switches language and layout too.
+
 **Enabling an input method:**
 - GNOME: Settings → Keyboard → Input Sources → Add an Input Source, then select the language
 - KDE Plasma: System Settings → Input Devices → Virtual Keyboard, or Regional Settings → Input Method
@@ -70,7 +73,7 @@ For Indic scripts (Devanagari, Bengali, Gujarati, Gurmukhi, Kannada, Malayalam, 
 
 ## Other Desktop Accessibility Settings
 
-Beyond the tools above, both desktops expose standard accessibility options that don't require any extra packages:
+Beyond the tools above, every desktop exposes standard accessibility options that don't require any extra packages. On **Niri**, **Settings › Personal › Accessibility** has high contrast, large text (125 %), invert colours, reduce motion, reduce transparency, mono audio, a screen-edge flash and spoken notifications for alerts, and the screen keyboard; the **Magnifier** app zooms, **Live Captions** (`Super+Alt+C`) captions any sound, and `Super+Alt+S` reads the selected text aloud. On GNOME and KDE:
 
 - **High contrast / large text:** GNOME Settings → Accessibility → Seeing; KDE System Settings → Appearance → Accessibility
 - **Sticky keys / slow keys / bounce keys:** GNOME Settings → Accessibility → Typing; KDE System Settings → Input Devices → Keyboard → Accessibility

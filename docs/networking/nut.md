@@ -90,9 +90,11 @@ upsmon responds to the UPS *hardware's own* low-battery signal, so you cannot se
 
 ### Setting the policy from the window
 
-Shani OS' **Cassini** settings manager has a UPS page that edits exactly these
-keys, checks each one before it is written, and tells you a restart is needed —
-apcupsd and NUT both read their configuration once at startup.
+On the **Niri** edition, **Settings › System › Power** has the UPS section:
+set the policy and choose **Save shutdown policy** (it asks for administrator
+rights). On **GNOME, Plasma and COSMIC**, Shani Cassini's UPS page edits exactly
+these keys, checks each one before it is written, and tells you a restart is
+needed — apcupsd and NUT both read their configuration once at startup.
 
 ---
 

@@ -6,7 +6,7 @@ updated: 2026-08-28
 
 # Gaming
 
-Shani OS pre-installs GameMode and broad controller/RGB hardware support on **every edition**. The full gaming app stack (Steam, Lutris, Heroic, RetroArch, and related tools) is a **KDE Plasma-only** Flatpak preseed — GNOME users install the same apps themselves via Flatpak in a few commands.
+Shani OS pre-installs GameMode and broad controller/RGB hardware support on **every edition**. The full gaming app stack (Steam, Lutris, Heroic, RetroArch, and related tools) is a **KDE Plasma-only** Flatpak preseed — Niri and GNOME users install the same apps themselves via Flatpak in a few commands (on Niri, from the **Software** app or `shani install`). Niri adds the shell's game overlay (`Super`+`G`) and a **Games** app; the `gamescope` profile is a separate console image that boots straight into Steam.
 
 ## What's Pre-Installed on Every Edition
 
@@ -45,9 +45,9 @@ The Plasma edition preseeds a complete gaming stack as Flatpaks:
 flatpak run com.valvesoftware.Steam
 ```
 
-## GNOME: Installing the Same Stack
+## Niri and GNOME: Installing the Same Stack
 
-None of the apps above are pre-installed on GNOME. Install what you need via Flatpak:
+None of the apps above are pre-installed on Niri or GNOME. Install what you need via Flatpak:
 
 ```bash
 flatpak install flathub com.valvesoftware.Steam
@@ -71,7 +71,7 @@ Check [ProtonDB](https://www.protondb.com) for per-game compatibility reports be
 
 ## Performance Tools
 
-**MangoHud** (FPS/frame-time/CPU/GPU overlay) is not pre-installed as a bare system package — on Plasma, **GOverlay** (pre-installed) is a GUI that installs and configures it for you; on GNOME, install MangoHud via Flatpak or Nix if you want it.
+**MangoHud** (FPS/frame-time/CPU/GPU overlay) is not pre-installed as a bare system package — on Plasma, **GOverlay** (pre-installed) is a GUI that installs and configures it for you; on Niri and GNOME, install MangoHud via Flatpak or Nix if you want it.
 
 ```bash
 # Check current GPU driver and Vulkan support (both pre-installed via shani-tools-extra)

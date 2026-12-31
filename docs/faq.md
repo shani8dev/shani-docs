@@ -382,8 +382,10 @@ cat /data/current-slot   # prints: blue  or  green
 
 **How do I check for updates manually?**
 
+On the Niri edition open **Settings › System › Updates**; on GNOME, Plasma and COSMIC run `shani-cassini --section=updates`. From any terminal:
+
 ```bash
-shani-cassini --section=updates
+shani-deploy --status --check
 ```
 
 **How do I view deployment logs?**

@@ -10,9 +10,9 @@ Comprehensive guide to the immutable Linux OS with atomic updates.
 
 Welcome to the Shani OS technical documentation. This wiki provides comprehensive information about Shani OS's architecture, installation, configuration, and daily use.
 
-Shani OS is an **immutable Linux desktop** built on Arch Linux. The OS core is permanently read-only — nothing running on your machine can modify it, not even root. It always keeps two complete, bootable copies of the OS on disk. You run on one; updates are prepared on the other. When you're ready, reboot into the new one. If anything goes wrong, reboot back. It ships in three desktop editions today — **GNOME**, **KDE Plasma**, and **COSMIC** — plus a **Kiosk** profile for single-purpose deployments and a headless **Server** profile. It works out of the box with no post-install tweaking required.
+Shani OS is an **immutable Linux desktop** built on Arch Linux. The OS core is permanently read-only — nothing running on your machine can modify it, not even root. It always keeps two complete, bootable copies of the OS on disk. You run on one; updates are prepared on the other. When you're ready, reboot into the new one. If anything goes wrong, reboot back. It ships in three desktop editions with install ISOs — **Niri** (the default: Shani Shell and the Chronoa assistant), **GNOME**, and **KDE Plasma** — plus **COSMIC**, **Kiosk** and headless **Server** profiles built as base images. It works out of the box with no post-install tweaking required.
 
-At the time of writing, the current stable release is **2026.05.18**: GNOME edition ~5.4 GB · KDE Plasma edition ~7.6 GB · COSMIC edition ~5.2 GB · Kiosk edition ~4.8 GB · Server edition ~3.5 GB · all SHA256 + GPG signed
+The current stable release is **2026.12.05**, with signed ISOs for Niri, GNOME and KDE Plasma — see the [release notes](https://blog.shani.dev/post/2026-12-05-release-notes/). Every image is SHA256 checksummed and GPG signed; [downloads.shani.dev](https://downloads.shani.dev/) lists the current files and sizes.
 
 ## Five Core Ideas
 
@@ -28,13 +28,16 @@ Built in India 🇮🇳 by [Shrinivas Vishnu Kumbhar](https://github.com/Shriniv
 
 ## Editions
 
-| Edition | Size | Best For |
-|---------|------|----------|
-| **GNOME** | ~5.4 GB | Most users — Windows/macOS switchers, office work, students, OEM deployments |
-| **KDE Plasma** | ~7.6 GB | Gamers and power users — full gaming stack pre-installed, virt-manager, full KDE suite |
-| **COSMIC** | ~5.2 GB | Modern desktop — tiling, keyboard-driven, System76's Cosmic DE |
-| **Kiosk** | ~4.8 GB | Single-purpose deployments — digital signage, kiosks, locked-down environments |
-| **Server** | ~3.5 GB | Headless servers — minimal footprint, no desktop environment |
+| Edition | Install media | Best For |
+|---------|---------------|----------|
+| **Niri** (default) | Signed ISO | The AI desktop — Shani Shell's launcher, apps and layouts for desktop, tablet and handheld, with Chronoa built in |
+| **GNOME** | Signed ISO | A focused desktop — Windows/macOS switchers, office work, students, OEM deployments |
+| **KDE Plasma** | Signed ISO | Gamers and power users — full gaming stack pre-installed, full KDE suite |
+| **COSMIC** | Base image | System76's COSMIC desktop — tiling, keyboard-driven |
+| **Kiosk** | Base image | Single-purpose deployments — digital signage, kiosks, locked-down environments |
+| **Server** | Cloud image | Headless servers — minimal footprint, no desktop environment |
+
+ISO sizes vary by edition and release; [downloads.shani.dev](https://downloads.shani.dev/) shows the current ones.
 
 ## Quick Links
 
@@ -93,7 +96,7 @@ See the [Shani Shell repository](https://github.com/shani8dev/shani-shell) for t
 
 ## Current Release
 
-**Stable:** 2026.05.18 · **Channels:** latest, stable
+**Stable:** 2026.12.05 (Niri, GNOME, KDE Plasma) · **Channels:** latest, stable
 
 All images are SHA256 checksummed and GPG-signed. Verify downloads using the signatures at [downloads.shani.dev](https://downloads.shani.dev).
 

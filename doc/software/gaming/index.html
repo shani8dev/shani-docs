@@ -230,7 +230,7 @@
           <span><i class="fa-regular fa-clock"></i> 2026-08-28</span>
         </div>
       </div>
-      <div class="prose"><p>Shani OS pre-installs GameMode and broad controller/RGB hardware support on <strong>every edition</strong>. The full gaming app stack (Steam, Lutris, Heroic, RetroArch, and related tools) is a <strong>KDE Plasma-only</strong> Flatpak preseed — GNOME users install the same apps themselves via Flatpak in a few commands.</p>
+      <div class="prose"><p>Shani OS pre-installs GameMode and broad controller/RGB hardware support on <strong>every edition</strong>. The full gaming app stack (Steam, Lutris, Heroic, RetroArch, and related tools) is a <strong>KDE Plasma-only</strong> Flatpak preseed — Niri and GNOME users install the same apps themselves via Flatpak in a few commands (on Niri, from the <strong>Software</strong> app or <code>shani install</code>). Niri adds the shell's game overlay (<code>Super</code>+<code>G</code>) and a <strong>Games</strong> app; the <code>gamescope</code> profile is a separate console image that boots straight into Steam.</p>
 <h2 id="whats-pre-installed-on-every-edition">What's Pre-Installed on Every Edition</h2>
 <ul>
 <li><strong>GameMode</strong> (<code>gamemoded</code>) — enabled globally at install time. Automatically applies a performance CPU governor, I/O priority boost, and GPU performance mode while a game is running, then reverts when it exits. No configuration needed — games that support GameMode integration (most Proton/Steam titles do automatically) just work.</li>
@@ -249,8 +249,8 @@ cat /proc/bus/input/devices | grep -A4 -i &quot;joystick\|gamepad\|controller&qu
 <table><thead><tr><th>App</th><th>Purpose</th></tr></thead><tbody><tr><td><strong>Steam</strong></td><td>The primary game store/launcher; Proton (bundled) runs Windows games via Wine + DXVK/VKD3D</td></tr><tr><td><strong>Heroic Games Launcher</strong></td><td>Epic Games Store and GOG library management with Proton support</td></tr><tr><td><strong>Lutris</strong></td><td>Universal game launcher for Windows/Linux/emulated games from any source</td></tr><tr><td><strong>RetroArch</strong></td><td>Multi-system emulator frontend</td></tr><tr><td><strong>Bottles</strong></td><td>General-purpose Wine prefix manager for non-Steam Windows apps and games</td></tr><tr><td><strong>GOverlay</strong></td><td>GUI for MangoHud/vkBasalt performance overlay configuration</td></tr><tr><td><strong>Oversteer</strong></td><td>Racing wheel configuration GUI</td></tr><tr><td><strong>Piper</strong></td><td>Gaming mouse configuration GUI (libratbag front-end)</td></tr><tr><td><strong>AntiMicroX</strong></td><td>Map keyboard/mouse input to a virtual gamepad, or vice versa</td></tr></tbody></table>
 <pre><code class="language-bash"># Launch Steam (or from the app launcher)
 flatpak run com.valvesoftware.Steam</code></pre>
-<h2 id="gnome-installing-the-same-stack">GNOME: Installing the Same Stack</h2>
-<p>None of the apps above are pre-installed on GNOME. Install what you need via Flatpak:</p>
+<h2 id="niri-and-gnome-installing-the-same-stack">Niri and GNOME: Installing the Same Stack</h2>
+<p>None of the apps above are pre-installed on Niri or GNOME. Install what you need via Flatpak:</p>
 <pre><code class="language-bash">flatpak install flathub com.valvesoftware.Steam
 flatpak install flathub com.heroicgameslauncher.hgl
 flatpak install flathub net.lutris.Lutris
@@ -262,7 +262,7 @@ flatpak install flathub com.usebottles.bottles</code></pre>
 <pre><code>Steam → Settings → Compatibility → Enable Steam Play for all other titles</code></pre>
 <p>Check <a href="https://www.protondb.com">ProtonDB</a> for per-game compatibility reports before buying a Windows-only title. For non-Steam Windows games and apps, use <strong>Bottles</strong> or <strong>Lutris</strong> instead — see <a href="/doc/software/bottles/">Bottles (Windows Compatibility)</a> for a dedicated walkthrough of Wine prefix management outside Steam.</p>
 <h2 id="performance-tools">Performance Tools</h2>
-<p><strong>MangoHud</strong> (FPS/frame-time/CPU/GPU overlay) is not pre-installed as a bare system package — on Plasma, <strong>GOverlay</strong> (pre-installed) is a GUI that installs and configures it for you; on GNOME, install MangoHud via Flatpak or Nix if you want it.</p>
+<p><strong>MangoHud</strong> (FPS/frame-time/CPU/GPU overlay) is not pre-installed as a bare system package — on Plasma, <strong>GOverlay</strong> (pre-installed) is a GUI that installs and configures it for you; on Niri and GNOME, install MangoHud via Flatpak or Nix if you want it.</p>
 <pre><code class="language-bash"># Check current GPU driver and Vulkan support (both pre-installed via shani-tools-extra)
 vulkaninfo --summary
 glxinfo | grep &quot;OpenGL renderer&quot;</code></pre>

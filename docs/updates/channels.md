@@ -28,12 +28,12 @@ https://downloads.shani.dev/<edition>/iso-latest.txt
 https://downloads.shani.dev/<edition>/iso-stable.txt
 ```
 
-Where `<edition>` is `gnome` or `plasma` (the only two editions with signed ISOs on R2).
+Where `<edition>` is `niri`, `gnome` or `plasma` (the editions with signed ISOs on R2).
 
 Each file contains the date of the current release:
 
 ```
-20260518
+20261205
 ```
 
 When `shani-deploy` checks for updates, it fetches these pointer files and compares them to the currently installed version.
@@ -87,6 +87,6 @@ sudo shani-deploy --set-channel latest
 
 ## See Also
 
-- [System Updates](system) — How Shani Cassini and shani-deploy manage updates
+- [System Updates](system) — How Shani Shell (Niri), Shani Cassini (GNOME, Plasma, COSMIC) and shani-deploy manage updates
 - [shani-deploy Reference](https://blog.shani.dev/post/shani-deploy-reference) — Command reference
 - [Build Pipeline](../arch/build-pipeline.md) — How images are produced

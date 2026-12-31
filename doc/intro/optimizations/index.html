@@ -275,7 +275,7 @@
 <li><strong>Socket Activation:</strong> Many services start on-demand — pcscd, lircd, gpsd, cups, avahi-daemon, saned</li>
 </ul>
 <h2 id="automated-maintenance-systemd-timers">Automated Maintenance (Systemd Timers)</h2>
-<table><thead><tr><th>Timer</th><th>Action</th></tr></thead><tbody><tr><td><code>btrfs-scrub.timer</code></td><td>Monthly scrubbing to detect and repair data corruption</td></tr><tr><td><code>btrfs-balance.timer</code></td><td>Periodic filesystem balancing for optimal performance</td></tr><tr><td><code>btrfs-defrag.timer</code></td><td>Disabled by default — periodic defragmentation breaks reflinks/dedup and adds SSD wear; run <code>btrfs filesystem defragment</code> manually if needed</td></tr><tr><td><code>btrfs-trim.timer</code></td><td>Regular TRIM operations for SSD optimisation</td></tr><tr><td><code>beesd</code> daemon</td><td>Continuous background block-level deduplication across all Btrfs subvolumes</td></tr><tr><td><code>flatpak-update-system.timer</code></td><td>System Flatpak auto-updates every 12 hours</td></tr><tr><td><code>flatpak-update-user.timer</code></td><td>Per-user Flatpak auto-updates every 12 hours</td></tr><tr><td><code>shani-cassini-agent.timer</code> (per-user)</td><td>Checks update and boot state every 2 hours and opens Shani Cassini for update actions</td></tr></tbody></table>
+<table><thead><tr><th>Timer</th><th>Action</th></tr></thead><tbody><tr><td><code>btrfs-scrub.timer</code></td><td>Monthly scrubbing to detect and repair data corruption</td></tr><tr><td><code>btrfs-balance.timer</code></td><td>Periodic filesystem balancing for optimal performance</td></tr><tr><td><code>btrfs-defrag.timer</code></td><td>Disabled by default — periodic defragmentation breaks reflinks/dedup and adds SSD wear; run <code>btrfs filesystem defragment</code> manually if needed</td></tr><tr><td><code>btrfs-trim.timer</code></td><td>Regular TRIM operations for SSD optimisation</td></tr><tr><td><code>beesd</code> daemon</td><td>Continuous background block-level deduplication across all Btrfs subvolumes</td></tr><tr><td><code>flatpak-update-system.timer</code></td><td>System Flatpak auto-updates every 12 hours</td></tr><tr><td><code>flatpak-update-user.timer</code></td><td>Per-user Flatpak auto-updates every 12 hours</td></tr><tr><td><code>shani-cassini-agent.timer</code> (per-user; GNOME, Plasma, COSMIC)</td><td>Checks update and boot state every 2 hours and opens Shani Cassini for update actions. On Niri, Shani Shell does this check itself, hourly, with no timer</td></tr></tbody></table>
 <p>All maintenance operations are scheduled during low-usage periods and use minimal system resources.</p>
 <h3 id="verifying-the-optimizations">Verifying the Optimizations</h3>
 <p>Everything above is observable on a running system:</p>
@@ -288,7 +288,7 @@ sysctl vm.swappiness vm.page_lock_unfairness
 # System maintenance timers: when they last ran and what's pending
 systemctl list-timers --all | grep -E 'btrfs|flatpak|shani'
 
-# Per-user Shani Cassini update and boot-state checks
+# Per-user Shani Cassini update and boot-state checks (GNOME, Plasma, COSMIC)
 systemctl --user list-timers --all | grep shani
 
 # bees deduplication status (unit is keyed by filesystem UUID)

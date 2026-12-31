@@ -282,7 +282,7 @@ sudo parted /dev/sda resizepart 1 200GiB
 
 # Non-interactive (scripted)
 sudo parted -s /dev/sdb mklabel gpt mkpart primary 1MiB 100%</code></pre>
-<p><strong>GUI:</strong> <code>partitionmanager</code> (pre-installed on KDE Plasma) wraps the same partitioning operations above in a graphical interface, including resizing filesystems in place.</p>
+<p><strong>GUI:</strong> <code>partitionmanager</code> (pre-installed on KDE Plasma) wraps the same partitioning operations above in a graphical interface, including resizing filesystems in place. On Niri, the <strong>Disks</strong> app shows each disk's partitions and formats or relabels them.</p>
 <hr>
 <h2 id="filesystems">Filesystems</h2>
 <h3 id="creating-filesystems">Creating Filesystems</h3>
@@ -446,7 +446,7 @@ du -h /var | sort -rh | head -20
 
 # Interactive disk usage explorer (pre-installed)
 ncdu /</code></pre>
-<p><strong>GUI:</strong> <code>filelight</code> (pre-installed on KDE Plasma) shows disk usage as an interactive radial map — a graphical alternative to <code>ncdu</code>/<code>du</code>.</p>
+<p><strong>GUI:</strong> <code>filelight</code> (pre-installed on KDE Plasma) shows disk usage as an interactive radial map — a graphical alternative to <code>ncdu</code>/<code>du</code>. On Niri, the <strong>Disk Usage</strong> app does the same.</p>
 <pre><code class="language-bash"># Btrfs-specific: actual space used after compression and deduplication
 compsize /home
 sudo btrfs filesystem usage /</code></pre>
@@ -495,7 +495,7 @@ systemctl status smartd
 # View smartd alerts
 journalctl -u smartd -n 50</code></pre>
 <p>The default <code>/etc/smartd.conf</code> monitors all drives and writes to the journal. For email alerts, add <code>-m your@email.com</code> to the <code>DEVICESCAN</code> line.</p>
-<p><strong>GUI:</strong> <code>gsmartcontrol</code> (pre-installed on GNOME) provides a graphical front-end to the same SMART data and self-tests above, if you'd rather not use the terminal.</p>
+<p><strong>GUI:</strong> the <strong>Disks</strong> app on Niri, or <code>gsmartcontrol</code> (pre-installed on GNOME), provides a graphical front-end to the same SMART data and self-tests above, if you'd rather not use the terminal.</p>
 <hr>
 <h2 id="nvme-tools">NVMe Tools</h2>
 <pre><code class="language-bash"># List NVMe drives

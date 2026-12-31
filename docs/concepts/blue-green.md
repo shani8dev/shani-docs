@@ -67,7 +67,7 @@ reboot → @blue active…
 
 After each deployment, `shani-deploy` rewrites both boot entries. The newly updated slot is labelled **(Active)** with `+3-0` boot-count tries and set as the `loader.conf` default; the currently running slot is relabelled **(Candidate)** as the stable fallback.
 
-Note the two rollback mechanisms operate at different levels: systemd-boot's boot counting only decides *which slot boots next* and never touches subvolume contents. Restoring a failed candidate slot's data from its pre-deploy safety snapshot is a separate `shani-deploy --rollback` operation. After a fallback boot, the Shani Cassini agent notifies you and links to **Updates & Rollback**, where you can run that operation. See [Atomic Updates](./atomic-updates.md#automatic-rollback) for the full sequence.
+Note the two rollback mechanisms operate at different levels: systemd-boot's boot counting only decides *which slot boots next* and never touches subvolume contents. Restoring a failed candidate slot's data from its pre-deploy safety snapshot is a separate `shani-deploy --rollback` operation. After a fallback boot, run it from **Settings › System › Updates › Roll back to the previous slot** on the Niri edition, or from **Updates & Rollback**, which the Shani Cassini agent's notification opens, on GNOME, Plasma and COSMIC. See [Atomic Updates](./atomic-updates.md#automatic-rollback) for the full sequence.
 
 ## See Also
 

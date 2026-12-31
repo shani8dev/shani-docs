@@ -1,7 +1,7 @@
 ---
 title: Getting Started
 section: Introduction
-updated: 2026-08-28
+updated: 2026-12-31
 ---
 
 # Getting Started
@@ -10,13 +10,17 @@ A complete walkthrough: choose your edition, download and verify the ISO, instal
 
 ## Choosing Your Edition
 
-**GNOME Edition** (~5.4 GB) is the right choice for most people — Windows and macOS switchers, office work, students, and OEM deployments. Clean, focused interface. All essential apps pre-installed including Vivaldi Browser and OnlyOffice.
+Three editions have signed install ISOs. They share the same immutable core, update model and tools; only the desktop and its apps differ.
 
-**KDE Plasma Edition** (~7.6 GB) is the right choice for gamers and power users. The complete gaming stack (Steam, Proton, Heroic Games Launcher, Lutris, MangoHud) is pre-installed and configured. Fully customisable desktop. Full KDE productivity suite including Okular, Kate, and Gwenview. virt-manager for virtual machines.
+**Niri Edition** is the default and the AI desktop. Shani Shell draws the whole desktop — a scrolling window layout, one launcher for apps, files and settings, its own everyday apps (Files, Mail, Calendar, Maps, Software, Containers and more), an on-screen keyboard and layouts for desktop, tablet and handheld screens — with Chronoa, the local-first assistant, built in. Vivaldi and OnlyOffice come as Flatpaks.
 
-**COSMIC Edition** brings System76's Rust-based COSMIC desktop — a tiling-first workflow with the COSMIC app suite — on the same immutable core.
+**GNOME Edition** is the focused choice: fewer moving parts, the GNOME apps, and Shani Cassini as the system manager.
 
-If you are unsure, start with GNOME. You can always install KDE apps on GNOME or switch editions later.
+**KDE Plasma Edition** is the choice for gamers and power users: Steam, Proton, Heroic Games Launcher, Lutris and MangoHud pre-installed and configured, the KDE apps (Okular, Kate, Gwenview), and Shani Cassini.
+
+**COSMIC** ships as a base image only, without an install ISO — see [Pre-Installation](../install/pre-install.md).
+
+If you are unsure, start with Niri. Flatpak apps from any desktop run on every edition.
 
 ## System Requirements
 
@@ -39,23 +43,21 @@ Access your BIOS/UEFI via F2, F10, Del, or Esc at startup, then:
 
 ## Download and Verify
 
-Download from [shani.dev](https://shani.dev):
+Download your edition from [downloads.shani.dev](https://downloads.shani.dev/) — [Niri](https://downloads.shani.dev/#niri), [GNOME](https://downloads.shani.dev/#gnome) or [KDE Plasma](https://downloads.shani.dev/#plasma). Each ISO is named `signed_shanios-EDITION-YYYY.MM.DD-x86_64.iso`, with a `.sha256` and an `.asc` beside it; sizes vary by edition and release.
 
-- **GNOME Edition**: `signed_shanios-gnome-2026.05.18-x86_64.iso`
-- **KDE Plasma Edition**: `signed_shanios-plasma-2026.05.18-x86_64.iso`
-
-Always verify before writing. Place the `.iso`, `.sha256`, and `.asc` files in the same directory, then:
+Always verify before writing. Place the three files in the same directory, then:
 
 ```bash
+iso='signed_shanios-EDITION-YYYY.MM.DD-x86_64.iso'   # the file you downloaded
+
 # Verify checksum
-sha256sum -c signed_shanios-gnome-2026.05.18-x86_64.iso.sha256
+sha256sum -c "$iso.sha256"
 
 # Import signing key (once)
 gpg --keyserver keys.openpgp.org --recv-keys 7B927BFFD4A9EAAA8B666B77DE217F3DA8014792
 
 # Verify GPG signature
-gpg --verify signed_shanios-gnome-2026.05.18-x86_64.iso.asc \
-    signed_shanios-gnome-2026.05.18-x86_64.iso
+gpg --verify "$iso.asc" "$iso"
 ```
 
 Both should report OK / Good signature.
@@ -69,8 +71,7 @@ Both should report OK / Good signature.
 **Linux with dd:**
 ```bash
 lsblk   # find your USB device
-sudo dd bs=4M if=signed_shanios-gnome-2026.05.18-x86_64.iso \
-    of=/dev/sdX status=progress oflag=sync
+sudo dd bs=4M if="$iso" of=/dev/sdX status=progress oflag=sync
 ```
 
 > **Do not use Ventoy.** Ventoy's ISO mounting method conflicts with the Shani OS bootloader.
@@ -90,7 +91,7 @@ Language/region, timezone, and user account creation are deferred to the first-b
 
 ## First Boot
 
-The Plymouth boot screen appears. If you enabled encryption, you will be prompted for your passphrase (or, after enrolling TPM2, it unlocks silently). The Initial Setup wizard runs on first login.
+The boot splash appears. If you enabled encryption, you will be prompted for your passphrase (or, after enrolling TPM2, it unlocks silently). Then the first-boot setup runs: on Niri, Shani Shell's welcome screen asks for language, keyboard, network, location and time zone, creates your account and offers Chronoa, with large text, high contrast and the screen reader available from the start; on GNOME and Plasma, the Initial Setup wizard runs on first login.
 
 Confirm your active slot:
 
@@ -196,10 +197,10 @@ No — the immutable root means changes would be overwritten on the next update.
 Nothing. Your home directory is in `@home`, Flatpak apps are in `@flatpak`, Nix packages in `@nix`, Snap packages in `@snapd` — all completely independent of the OS slots. An OS rollback never touches any of them.
 
 **Can I dual boot?**
-Possible but not recommended — other OSes may overwrite the Shani OS bootloader. A virtual machine via virt-manager or GNOME Boxes is the more reliable approach for running Windows alongside Shani OS.
+Possible but not recommended — other OSes may overwrite the Shani OS bootloader. A virtual machine via GNOME Boxes (pre-installed on Niri and GNOME) or virt-manager is the more reliable approach for running Windows alongside Shani OS.
 
 **How do I find apps?**
-[Flathub.org](https://flathub.org) has the full Flatpak catalogue. GNOME Software and KDE Discover let you browse from the desktop. For CLI tools, [search.nixos.org](https://search.nixos.org/packages) covers the Nix package set.
+[Flathub.org](https://flathub.org) has the full Flatpak catalogue. Browse it from the desktop in the **Software** app on Niri (which also searches the Snap Store and Nix command-line tools), GNOME Software, or KDE Discover. For CLI tools, [search.nixos.org](https://search.nixos.org/packages) covers the Nix package set.
 
 ## See Also
 

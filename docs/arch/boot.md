@@ -148,7 +148,7 @@ Shani OS uses systemd-boot's boot-counting mechanism plus its own two-tier failu
 | `bless-boot.service` | `multi-user.target`, `ConditionPathExists=/data/boot-ok` | Runs `systemd-bless-boot good` — stops the boot counter countdown |
 | `check-boot-failure.timer` / `.service` | `OnBootSec=15m`, fires once | If `boot_in_progress` still exists and `boot-ok` is absent, writes the *previously active* slot name into `/data/boot_failure` (skipped if `/data/boot_hard_failure` is already present) |
 
-After login, the Shani Cassini agent reads this boot state through `shani-deploy --status --check --json`. If a fallback or recovery failure is recorded, it sends a notification that opens **Updates & Rollback**, where you can manage the rollback.
+After login, the desktop reads this boot state through `shani-deploy --status --check --json`. On the Niri edition, **Settings › System › Boot & Recovery** marks a recorded failure **Needs attention** and **Settings › System › Updates** offers the rollback. On GNOME, Plasma and COSMIC, the Shani Cassini agent sends a notification that opens **Updates & Rollback**.
 
 ### Boot Marker Files
 

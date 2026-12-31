@@ -18,14 +18,13 @@ Configure your firmware before installation (typically accessed via F2, F10, Del
 
 ## Downloading & Verifying the ISO
 
-Download the Shani OS ISO from [shani.dev](https://shani.dev) (primary, served from Cloudflare R2). SourceForge mirrors the base images and past releases.
+Download the Shani OS ISO from [downloads.shani.dev](https://downloads.shani.dev/) (primary, served from Cloudflare R2). SourceForge mirrors the base images and past releases. Three editions have signed install ISOs:
 
-- **GNOME Edition** (2026.05.18, ~5.4 GB):
-  [ISO](https://downloads.shani.dev/gnome/20260518/signed_shanios-gnome-2026.05.18-x86_64.iso) ·
-  [SHA256](https://downloads.shani.dev/gnome/20260518/signed_shanios-gnome-2026.05.18-x86_64.iso.sha256) · [GPG signature](https://downloads.shani.dev/gnome/20260518/signed_shanios-gnome-2026.05.18-x86_64.iso.asc)
-- **KDE Plasma Edition** (2026.05.18, ~7.6 GB):
-  [ISO](https://downloads.shani.dev/plasma/20260518/signed_shanios-plasma-2026.05.18-x86_64.iso) ·
-  [SHA256](https://downloads.shani.dev/plasma/20260518/signed_shanios-plasma-2026.05.18-x86_64.iso.sha256) · [GPG signature](https://downloads.shani.dev/plasma/20260518/signed_shanios-plasma-2026.05.18-x86_64.iso.asc)
+- **Niri Edition** — the default: Shani Shell and Chronoa. [Download](https://downloads.shani.dev/#niri)
+- **GNOME Edition** — [Download](https://downloads.shani.dev/#gnome)
+- **KDE Plasma Edition** — gaming and power users. [Download](https://downloads.shani.dev/#plasma)
+
+Each release's ISO is `signed_shanios-EDITION-YYYY.MM.DD-x86_64.iso`, next to its `.sha256` checksum and `.asc` signature. Sizes vary by edition and release; the downloads page shows the current one.
 
 > **COSMIC, Kiosk, and Server** profiles are available as base images (`.zst` send-streams) only — they do not have signed install ISOs. See [Cloud Images Beyond AWS](../enterprise/cloud-images.md) for how to deploy these profiles.
 
@@ -36,24 +35,24 @@ Download the Shani OS ISO from [shani.dev](https://shani.dev) (primary, served f
 ### Linux / macOS — Verify SHA256 + GPG
 
 ```bash
-# GNOME edition — substitute the Plasma filename for that edition
+iso='signed_shanios-EDITION-YYYY.MM.DD-x86_64.iso'   # the file you downloaded
 
 # 1. Verify checksum
-sha256sum -c signed_shanios-gnome-2026.05.18-x86_64.iso.sha256
+sha256sum -c "$iso.sha256"
 
 # 2. Import the Shani OS signing key (once)
 gpg --keyserver keys.openpgp.org --recv-keys 7B927BFFD4A9EAAA8B666B77DE217F3DA8014792
 
 # 3. Verify GPG signature
-gpg --verify signed_shanios-gnome-2026.05.18-x86_64.iso.asc signed_shanios-gnome-2026.05.18-x86_64.iso
+gpg --verify "$iso.asc" "$iso"
 ```
 
-SHA256 expected output: `signed_shanios-gnome-2026.05.18-x86_64.iso: OK`. GPG should report `Good signature from "Shani OS"`. Any other result means the download is corrupt or tampered — delete it and re-download.
+SHA256 expected output: `signed_shanios-EDITION-YYYY.MM.DD-x86_64.iso: OK`. GPG should report `Good signature`, and the primary key fingerprint it prints must be `7B92 7BFF D4A9 EAAA 8B66  6B77 DE21 7F3D A801 4792`. Any other result means the download is corrupt or tampered — delete it and re-download.
 
 ### Windows (PowerShell) — Verify SHA256
 
 ```powershell
-Get-FileHash signed_shanios-gnome-2026.05.18-x86_64.iso -Algorithm SHA256
+Get-FileHash signed_shanios-EDITION-YYYY.MM.DD-x86_64.iso -Algorithm SHA256
 ```
 
 Compare the output hash against the contents of the downloaded `.sha256` file — they must match exactly.
@@ -69,7 +68,7 @@ Compare the output hash against the contents of the downloaded `.sha256` file �
 lsblk
 
 # Write (replace /dev/sdX with your actual USB device, e.g. /dev/sdb)
-sudo dd bs=4M if=signed_shanios-gnome-2026.05.18-x86_64.iso of=/dev/sdX status=progress oflag=sync
+sudo dd bs=4M if="$iso" of=/dev/sdX status=progress oflag=sync
 ```
 
 > **Do not use Ventoy.** Ventoy's ISO mounting method conflicts with Shani OS's bootloader and will cause installation failures. Use Balena Etcher or Rufus instead.

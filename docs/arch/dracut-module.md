@@ -34,7 +34,7 @@ The module is always included in Shani OS initramfs builds (`check()` returns 0 
 
 **Runs:** After LUKS unlock and device discovery, **before** the root Btrfs subvolume is mounted.
 
-**Purpose:** Write a `boot_hard_failure` marker so that if root mount fails, the failure is recorded persistently and reported through `shani-deploy --status --check --json` after the next boot. The Shani Cassini agent uses that status to notify you and open **Updates & Rollback**.
+**Purpose:** Write a `boot_hard_failure` marker so that if root mount fails, the failure is recorded persistently and reported through `shani-deploy --status --check --json` after the next boot. The desktop reports it from that status: **Settings › System › Boot & Recovery** on Niri, a Shani Cassini notification that opens **Updates & Rollback** on GNOME, Plasma and COSMIC.
 
 **Why dracut and not a systemd service:** dracut has no "on mount failure" hook. The only reliable pattern is write-before-mount, clear-on-success. If root never mounts, the marker persists. If root mounts successfully, the `shanios-boot-success-clear.sh` hook at pre-pivot removes it.
 

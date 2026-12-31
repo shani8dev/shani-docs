@@ -90,7 +90,7 @@ sudo parted /dev/sda resizepart 1 200GiB
 sudo parted -s /dev/sdb mklabel gpt mkpart primary 1MiB 100%
 ```
 
-**GUI:** `partitionmanager` (pre-installed on KDE Plasma) wraps the same partitioning operations above in a graphical interface, including resizing filesystems in place.
+**GUI:** `partitionmanager` (pre-installed on KDE Plasma) wraps the same partitioning operations above in a graphical interface, including resizing filesystems in place. On Niri, the **Disks** app shows each disk's partitions and formats or relabels them.
 
 ---
 
@@ -310,7 +310,7 @@ du -h /var | sort -rh | head -20
 ncdu /
 ```
 
-**GUI:** `filelight` (pre-installed on KDE Plasma) shows disk usage as an interactive radial map — a graphical alternative to `ncdu`/`du`.
+**GUI:** `filelight` (pre-installed on KDE Plasma) shows disk usage as an interactive radial map — a graphical alternative to `ncdu`/`du`. On Niri, the **Disk Usage** app does the same.
 
 ```bash
 # Btrfs-specific: actual space used after compression and deduplication
@@ -381,7 +381,7 @@ journalctl -u smartd -n 50
 
 The default `/etc/smartd.conf` monitors all drives and writes to the journal. For email alerts, add `-m your@email.com` to the `DEVICESCAN` line.
 
-**GUI:** `gsmartcontrol` (pre-installed on GNOME) provides a graphical front-end to the same SMART data and self-tests above, if you'd rather not use the terminal.
+**GUI:** the **Disks** app on Niri, or `gsmartcontrol` (pre-installed on GNOME), provides a graphical front-end to the same SMART data and self-tests above, if you'd rather not use the terminal.
 
 ---
 

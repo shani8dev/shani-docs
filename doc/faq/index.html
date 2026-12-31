@@ -431,7 +431,8 @@ sudo gen-efi enroll-tpm2</code></pre>
 <p><strong>How do I check which slot I'm running?</strong></p>
 <pre><code class="language-bash">cat /data/current-slot   # prints: blue  or  green</code></pre>
 <p><strong>How do I check for updates manually?</strong></p>
-<pre><code class="language-bash">shani-cassini --section=updates</code></pre>
+<p>On the Niri edition open <strong>Settings › System › Updates</strong>; on GNOME, Plasma and COSMIC run <code>shani-cassini --section=updates</code>. From any terminal:</p>
+<pre><code class="language-bash">shani-deploy --status --check</code></pre>
 <p><strong>How do I view deployment logs?</strong></p>
 <pre><code class="language-bash">journalctl -u shani-deploy --no-pager</code></pre></div>
     </div>

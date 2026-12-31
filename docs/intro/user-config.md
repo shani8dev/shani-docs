@@ -58,9 +58,11 @@ ls /data/user-setup-needed
 # File absent = provisioning already ran successfully
 ```
 
-## Parental Controls (GNOME)
+## Parental Controls and Screen Time
 
-**Malcontent** is pre-installed on the GNOME edition, providing per-user app restrictions, content filtering, and screen-time limits. Configure it from Settings → Parental Controls, or the standalone **Parental Controls** app — it must be set up from an administrator account for a standard (non-admin) user account.
+On the **Niri** edition, **Settings › Apps & AI › Screen time** shows where the day went, by app and by day.
+
+On **GNOME**, **Malcontent** is pre-installed, providing per-user app restrictions, content filtering, and screen-time limits. Configure it from Settings → Parental Controls, or the standalone **Parental Controls** app — it must be set up from an administrator account for a standard (non-admin) user account.
 
 ## Troubleshooting
 
@@ -69,7 +71,7 @@ ls /data/user-setup-needed
 | `id newuser` shows no extra groups | Provisioning service hasn't run yet | Run `sudo systemctl start shani-user-setup.service` |
 | User's shell is `/bin/bash` instead of Zsh | Provisioning ran without Zsh available (should not happen — Zsh is pre-installed) | Re-run `sudo systemctl start shani-user-setup.service`; if a fresh account somehow lacks provisioning, re-run `shani-user-setup` or install via Nix: `nix-env -iA nixpkgs.zsh` |
 | `groups` shows `wheel` is missing | User wasn't added to wheel during creation | Run `sudo usermod -aG wheel username` |
-| First-run wizard didn't appear | User already exists or was created outside the wizard | Re-run with `gnome-initial-setup` (GNOME) or System Settings → Welcome (KDE) |
+| First-run wizard didn't appear (GNOME, Plasma) | User already exists or was created outside the wizard | Re-run with `gnome-initial-setup` (GNOME) or System Settings → Welcome (KDE) |
 | Can't sudo despite being in wheel | Polkit tier may require password; check `99-shani.rules` | See [Permissions & Authorization](../security/permissions.md) |
 
 ## See Also

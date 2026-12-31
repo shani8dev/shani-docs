@@ -249,7 +249,8 @@
 <p><code>gen-efi enroll-tpm2</code> also checks the LUKS KDF and warns if it is <code>pbkdf2</code> instead of <code>argon2id</code>. You can convert with:</p>
 <pre><code class="language-bash">sudo cryptsetup luksConvertKey --pbkdf argon2id /dev/nvme0n1p2</code></pre>
 <h3 id="from-the-desktop">From the desktop</h3>
-<p><strong>Shani Cassini → Encryption → Set up automatic unlock</strong> does the same: enter your disk passphrase (and optionally a boot PIN) and it runs <code>gen-efi enroll-tpm2</code> for you. <strong>Check</strong> shows whether automatic unlock is on; <strong>Turn Off…</strong> removes it.</p>
+<p>On the <strong>Niri</strong> edition, <strong>Settings › Privacy &amp; security › Security › Automatic unlock</strong> does the same: choose <strong>No PIN</strong> or <strong>Ask for a PIN</strong>, enter your disk passphrase, and it runs <code>gen-efi enroll-tpm2</code> through the administrator prompt. The same section turns it off again.</p>
+<p>On <strong>GNOME, Plasma and COSMIC</strong>, <strong>Shani Cassini → Encryption → Set up automatic unlock</strong> does the same: enter your disk passphrase (and optionally a boot PIN) and it runs <code>gen-efi enroll-tpm2</code> for you. <strong>Check</strong> shows whether automatic unlock is on; <strong>Turn Off…</strong> removes it.</p>
 <p>Scripts and other tools can enroll without prompts — the passphrase (and PIN) go on standard input, never on the command line:</p>
 <pre><code class="language-bash">printf '%s\n' &quot;$PASSPHRASE&quot; | sudo gen-efi enroll-tpm2 --stdin
 printf '%s\n%s\n' &quot;$PASSPHRASE&quot; &quot;$PIN&quot; | sudo gen-efi enroll-tpm2 --stdin --with-pin

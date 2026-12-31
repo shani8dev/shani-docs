@@ -171,7 +171,7 @@ journalctl --since "2026-04-01" --until "2026-04-02"
 journalctl --since -1h           # last hour
 
 # Filter by service unit
-journalctl --user -u shani-cassini-agent.service
+journalctl --user -u shani-cassini-agent.service   # GNOME, Plasma, COSMIC
 journalctl -t kernel
 
 # Filter by UID or GID

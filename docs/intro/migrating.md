@@ -81,10 +81,10 @@ Windows `.exe` software runs through Wine — no Windows licence required, no VM
 | Run a Windows `.exe` installer | Open with Bottles — creates an isolated Wine environment |
 | Install a Windows productivity tool | Bottles → Create bottle → Run Executable |
 | Run legacy Windows software | Bottles with the Caffe or GE-Proton runner |
-| `apt install wine` / `pacman -S wine` | Bottles (pre-installed on KDE Plasma; Flatpak on GNOME and COSMIC) |
+| `apt install wine` / `pacman -S wine` | Bottles (pre-installed on KDE Plasma; Flatpak on Niri, GNOME and COSMIC) |
 | Windows game (non-Steam) | Bottles with GE-Proton, or Heroic Games Launcher |
 
-**Bottles** (`com.usebottles.bottles`) is pre-installed on KDE Plasma and available on Flathub for the GNOME and COSMIC editions. For applications requiring a real Windows kernel (hardware drivers, anti-cheat, enterprise software with kernel-level components), use a Windows VM via virt-manager (pre-installed on KDE Plasma) or GNOME Boxes.
+**Bottles** (`com.usebottles.bottles`) is pre-installed on KDE Plasma and available on Flathub for the Niri, GNOME and COSMIC editions. For applications requiring a real Windows kernel (hardware drivers, anti-cheat, enterprise software with kernel-level components), use a Windows VM via virt-manager (pre-installed on KDE Plasma) or GNOME Boxes.
 
 For portable AppImage tools: download the `.AppImage`, make it executable, and run — or open with **Gear Lever** (pre-installed) to add it permanently to your launcher with automatic update checking.
 
@@ -106,7 +106,7 @@ For portable AppImage tools: download the `.AppImage`, make it executable, and r
 |---|---|
 | `docker run` | `podman run` (rootless, drop-in compatible) |
 | System-level service with `apt install` | `podman run` for containerised services; Distrobox for binaries |
-| VM with VirtualBox / VMware | virt-manager + KVM (pre-installed on KDE); GNOME Boxes on GNOME |
+| VM with VirtualBox / VMware | virt-manager + KVM (pre-installed on KDE); GNOME Boxes on Niri and GNOME |
 | AUR helpers (`yay`, `paru`) | Distrobox with an Arch container — full AUR access inside |
 
 ### System-Level Software (Not Available on Host)

@@ -14,8 +14,8 @@ Shani OS ships a full virtualisation stack pre-installed and ready to use. VM di
 - **QEMU/KVM** — hardware-accelerated virtualisation; `qemu-base` and `libvirt` are installed as system packages on every edition (`shani-core`), with `libvirtd`/`virtlogd` sockets enabled from first boot. Includes `qemu-img` for disk image creation/conversion
 - **systemd-nspawn** — lightweight OS containers managed as systemd units (stored in `@machines`)
 - **LXC/LXD** — full system containers with near-VM isolation (stored in `@lxc` / `@lxd`, `lxd.socket` enabled at boot)
-- **GNOME Boxes** — simple VM manager, pre-installed on the GNOME edition as a Flatpak (`org.gnome.Boxes`)
-- **Virt-manager** — pre-installed on the KDE Plasma edition as a Flatpak (`org.virt_manager.virt-manager` + `org.virt_manager.virt_manager.Extension.Qemu`); install via Flatpak on GNOME or COSMIC editions (COSMIC ships neither manager by default)
+- **GNOME Boxes** — simple VM manager, pre-installed on the Niri and GNOME editions as a Flatpak (`org.gnome.Boxes`)
+- **Virt-manager** — pre-installed on the KDE Plasma edition as a Flatpak (`org.virt_manager.virt-manager` + `org.virt_manager.virt_manager.Extension.Qemu`); install via Flatpak on Niri, GNOME or COSMIC editions (COSMIC ships neither manager by default)
 
 ## Verify the Stack
 
@@ -39,7 +39,7 @@ virsh net-list --all      # 'default' NAT network should be listed/active
 
 ## GNOME Boxes
 
-The simplest way to run VMs on Shani OS. Pre-installed on the GNOME edition as a Flatpak. For advanced configuration (CPU pinning, GPU passthrough, custom XML), use virt-manager instead.
+The simplest way to run VMs on Shani OS. Pre-installed on the Niri and GNOME editions as a Flatpak. On Niri, **Settings › System › Virtualization** shows whether KVM is ready and lists the machines libvirt, LXC/LXD and nspawn know about. For advanced configuration (CPU pinning, GPU passthrough, custom XML), use virt-manager instead.
 
 ```bash
 # Open from the app launcher, or:
@@ -51,7 +51,7 @@ Boxes handles downloading ISOs, creating VMs, and managing snapshots — no manu
 ## Virt-Manager (Full libvirt GUI)
 
 ```bash
-# Pre-installed on KDE Plasma edition. Install on GNOME/COSMIC editions:
+# Pre-installed on KDE Plasma edition. Install on Niri/GNOME/COSMIC editions:
 flatpak install flathub org.virt_manager.virt-manager
 flatpak install flathub org.virt_manager.virt_manager.Extension.Qemu
 

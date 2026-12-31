@@ -1,7 +1,7 @@
 ---
 title: System Updates
 section: Updates & Config
-updated: 2026-08-28
+updated: 2026-12-31
 ---
 
 # System Updates
@@ -9,6 +9,16 @@ updated: 2026-08-28
 Shani OS updates are atomic — the running system is never modified. Updates are written to the inactive slot, verified, and activated on the next reboot. The previous slot is preserved as an instant rollback target.
 
 ## Updates and Notifications
+
+How you are told about an update depends on the edition: the **Niri** edition's desktop, Shani Shell, does it itself; **GNOME, KDE Plasma and COSMIC** use Shani Cassini. Both only read `shani-deploy`'s status, and both hand the install or rollback to `shani-deploy`, which asks for your password.
+
+### Niri edition (Shani Shell)
+
+The shell reads `shani-deploy --status --check --json` when your session starts and every hour after. When a new version is ready on your channel, an **Update** button appears in the top bar and a dot on the clock; once an update is staged, the button says **Restart**. Either opens **Settings › System › Updates**, which installs the update, switches channel and shows progress. Firmware updates are checked every six hours and arrive as a notification.
+
+Rolling back is on the same page, under **Roll back to the previous slot**: the first tap on the previous system arms it and the second asks `shani-deploy` to switch, with your password. **Settings › System › Boot & Recovery** reports what the last boot left behind — which slot started, and a recorded boot failure marked **Needs attention**.
+
+### GNOME, KDE Plasma and COSMIC editions (Shani Cassini)
 
 Shani Cassini is the user-facing update manager. Its **Updates & Rollback** page calls `shani-deploy` to install updates, change channels, and roll back to the previous system.
 
@@ -33,6 +43,8 @@ journalctl --user -u shani-cassini-agent.service -n 50
 # Open the page directly
 shani-cassini --section=updates
 ```
+
+On the Niri edition there is no agent to inspect: `shani-deploy --status --check --json` is exactly what the shell reads.
 
 ## Manual Update
 
@@ -175,9 +187,9 @@ Shani OS uses two tiers of boot failure detection:
 | Tier | Marker | Trigger | Action |
 |------|--------|---------|--------|
 | Hard failure | `/data/boot_hard_failure` | Root filesystem mount failed (dracut pre-mount hook) | Manual: `shani-deploy --rollback` |
-| Soft failure | `/data/boot_failure` | System booted but never reached `multi-user.target` within 15 minutes | Automatic system recovery, with a Shani Cassini agent notification linking to **Updates & Rollback** |
+| Soft failure | `/data/boot_failure` | System booted but never reached `multi-user.target` within 15 minutes | Automatic system recovery; reported in **Settings › System › Boot & Recovery** (Niri) or by a Shani Cassini notification linking to **Updates & Rollback** (GNOME, Plasma, COSMIC) |
 
-After login, the Shani Cassini agent reads the boot state through `shani-deploy --status --check --json`. If a fallback or recovery failure is recorded, it sends a notification that opens **Updates & Rollback**, where you can manage the rollback.
+After login, the boot state is read through `shani-deploy --status --check --json`. On the Niri edition, **Settings › System › Boot & Recovery** marks a recorded failure **Needs attention**, and **Settings › System › Updates** has the **Roll back to the previous slot** section. On GNOME, Plasma and COSMIC, the Shani Cassini agent sends a notification that opens **Updates & Rollback**, where you can manage the rollback.
 
 ## Storage Management
 

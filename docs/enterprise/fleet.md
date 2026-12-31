@@ -103,13 +103,16 @@ An OEM that needs its own signing key does so at the **image-build layer**, not 
 
 ## Custom & Cloud Image Building
 
-[shani-install-media](https://github.com/shani8dev/shani-install-media) builds the actual OS images and ISOs from four profiles, each with its own `Packages-Base` / `Packages-Desktop` / `Packages-Extras` under `image_profiles/<profile>/`:
+[shani-install-media](https://github.com/shani8dev/shani-install-media) builds the actual OS images and ISOs from seven profiles, each with its own `Packages-Base` / `Packages-Desktop` / `Packages-Extras` under `image_profiles/<profile>/`:
 
 | Profile | Desktop | Notes |
 |---|---|---|
-| `gnome` | GNOME | Default desktop image |
+| `niri` | Niri + Shani Shell | The shipped default; what CI builds when no profile is named |
+| `gnome` | GNOME | Desktop image; the default for a local `build.sh` run |
 | `plasma` | KDE Plasma | Adds Kvantum Flatpak filesystem override |
 | `cosmic` | COSMIC | Desktop image |
+| `gamescope` | gamescope + Steam | Gaming console image |
+| `kiosk` | Cage + labwc | Single-purpose kiosk image |
 | `server` | None (headless) | Cloud/AMI-oriented, no GUI stack |
 
 ### The Server Profile
@@ -138,7 +141,7 @@ $EDITOR local.pkrvars.hcl        # set r2_base_url and aws_region at minimum
 make init
 make validate
 make build                       # default profile: server
-make build PROFILE=gnome         # or gnome / plasma / cosmic
+make build PROFILE=gnome         # or plasma / cosmic (the AMI build takes these and server)
 ```
 
 The build runs a three-stage provisioner (`00-bootstrap-shanios.sh` partitions the target volume and receives the Btrfs send-stream; `01-configure-aws.sh` writes fstab, cloud-init, and the bootloader; `02-verify.sh` fails the build if anything critical is missing) and takes roughly 15–25 minutes. Key variables an OEM/cloud team would set:
@@ -284,7 +287,7 @@ sudo systemctl enable --now shani-download-only.timer
 
 It runs 30 minutes after boot and once a day thereafter (randomized by up to 2 hours, to avoid every machine hitting the CDN at once), and is idempotent — if the current image is already cached and verified, it's a no-op. If `zsync2` is installed and a previous image is still cached, the fetch it triggers is differential (see [System Updates → Differential Downloads](../updates/system.md#differential-downloads-zsync2)).
 
-For managed fleets, disable the Shani Cassini user agent if update and boot-state notifications should not surface to users:
+For managed fleets on GNOME, Plasma or COSMIC, disable the Shani Cassini user agent if update and boot-state notifications should not surface to users (the Niri edition has no agent; Shani Shell shows an **Update** button when `shani-deploy` reports one, and installing still needs administrator rights):
 
 ```bash
 sudo systemctl --global disable shani-cassini-agent.timer

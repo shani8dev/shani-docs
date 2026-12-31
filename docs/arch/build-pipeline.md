@@ -46,9 +46,11 @@ build.sh <command> -p <profile>
 
 The core stage. Creates a Btrfs subvolume, pacstraps the package list from `image_profiles/<profile>/Packages-{Base,Desktop,Extras}`, applies the shared overlay (base configs, systemd units), then runs the profile-specific customization script:
 
+- `niri-customization.sh` — sets up the niri session with Shani Shell and its greeter
 - `gnome-customization.sh` — enables GNOME services, installs GNOME-specific Flatpaks
 - `plasma-customization.sh` — enables KDE services, Kvantum theme override
 - `cosmic-customization.sh` — enables COSMIC services
+- `gamescope-customization.sh` — the gaming console session
 - `kiosk-customization.sh` — enables Cage + labwc, configures unattended GDM autologin, mounts tmpfs home
 - `server-customization.sh` — enables cloud-init, sshd, firewalld, disables GUI services
 
@@ -80,9 +82,11 @@ Each profile has its own directory under `image_profiles/`:
 
 | Profile | Directory | Desktop | Package count |
 |---|---|---|---|
+| `niri` | `image_profiles/niri/` | Niri + Shani Shell (default) | meta-packages + Flatpaks |
 | `gnome` | `image_profiles/gnome/` | GNOME | 25 meta-packages + Flatpaks |
 | `plasma` | `image_profiles/plasma/` | KDE Plasma | 25 meta-packages + Flatpaks |
 | `cosmic` | `image_profiles/cosmic/` | COSMIC | 25 meta-packages + Flatpaks |
+| `gamescope` | `image_profiles/gamescope/` | gamescope + Steam Big Picture | meta-packages |
 | `kiosk` | `image_profiles/kiosk/` | Cage + labwc (Firefox) | 17 packages |
 | `server` | `image_profiles/server/` | None (headless) | 170 explicit packages |
 

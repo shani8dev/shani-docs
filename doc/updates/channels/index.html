@@ -240,9 +240,9 @@
 https://downloads.shani.dev/&lt;edition&gt;/stable.txt
 https://downloads.shani.dev/&lt;edition&gt;/iso-latest.txt
 https://downloads.shani.dev/&lt;edition&gt;/iso-stable.txt</code></pre>
-<p>Where <code>&lt;edition&gt;</code> is <code>gnome</code> or <code>plasma</code> (the only two editions with signed ISOs on R2).</p>
+<p>Where <code>&lt;edition&gt;</code> is <code>niri</code>, <code>gnome</code> or <code>plasma</code> (the editions with signed ISOs on R2).</p>
 <p>Each file contains the date of the current release:</p>
-<pre><code>20260518</code></pre>
+<pre><code>20261205</code></pre>
 <p>When <code>shani-deploy</code> checks for updates, it fetches these pointer files and compares them to the currently installed version.</p>
 <blockquote><strong>Note:</strong> COSMIC, Kiosk, and Server profiles are available as base images (<code>.zst</code> send-streams) only — they do not have signed ISOs on R2. See <a href="/doc/enterprise/cloud-images/">Cloud Images Beyond AWS</a> for deployment options.</blockquote>
 <h3 id="promotion-flow">Promotion Flow</h3>
@@ -281,7 +281,7 @@ sudo shani-deploy --set-channel stable
 sudo shani-deploy --set-channel latest</code></pre>
 <h2 id="see-also">See Also</h2>
 <ul>
-<li><a href="/doc/updates/system/">System Updates</a> — How Shani Cassini and shani-deploy manage updates</li>
+<li><a href="/doc/updates/system/">System Updates</a> — How Shani Shell (Niri), Shani Cassini (GNOME, Plasma, COSMIC) and shani-deploy manage updates</li>
 <li><a href="https://blog.shani.dev/post/shani-deploy-reference">shani-deploy Reference</a> — Command reference</li>
 <li><a href="/doc/arch/build-pipeline/">Build Pipeline</a> — How images are produced</li>
 </ul></div>

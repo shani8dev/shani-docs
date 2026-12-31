@@ -58,7 +58,7 @@ for one run).
 
 Manage them with:
 - `shani-backup home list` / `shani-backup home create` / `shani-backup home delete`
-- The **Backup** page in Shani Cassini (GUI)
+- **Settings › System › Backup** on the Niri edition, or the **Backup** page in Shani Cassini on GNOME, Plasma and COSMIC
 - Chronoa senses/skills (`snapshot_status`)
 
 Manual snapshots (below) are still useful for one-off experiments, but the

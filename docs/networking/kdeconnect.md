@@ -6,7 +6,7 @@ updated: 2026-08-28
 
 # KDE Connect — Link Desktop and Mobile Devices
 
-KDE Connect integrates your phone (Android/iOS) with your Shani OS desktop over the local network. It's pre-installed on the **KDE Plasma** edition natively (`kdeconnect`) and on the **GNOME** edition via **GSConnect** (a GNOME Shell extension implementing the same KDE Connect protocol). COSMIC users can run KDE Connect inside Distrobox or via `nix-env -iA nixpkgs.kdeconnect`. Firewall rules are pre-configured in the `public` zone on all desktop editions — no manual firewall setup is needed after a fresh install.
+KDE Connect integrates your phone (Android/iOS) with your Shani OS desktop over the local network. On the **Niri** edition, Shani Shell speaks the KDE Connect protocol itself — no app to install on the computer. It's pre-installed on the **KDE Plasma** edition natively (`kdeconnect`) and on the **GNOME** edition via **GSConnect** (a GNOME Shell extension implementing the same KDE Connect protocol). COSMIC users can run KDE Connect inside Distrobox or via `nix-env -iA nixpkgs.kdeconnect`. Firewall rules are pre-configured in the `public` zone on all desktop editions — no manual firewall setup is needed after a fresh install.
 
 Features include: shared clipboard, file transfer, remote input (use your phone as a touchpad/keyboard), notification mirroring, media controls, and running pre-defined remote commands. GSConnect's feature set closely mirrors native KDE Connect, though a few advanced features (custom remote commands, some plugin settings) are more limited in its GNOME Extensions preferences UI than in KDE's System Settings module.
 
@@ -20,6 +20,8 @@ Install the KDE Connect app on your phone:
 - **iOS:** [App Store](https://apps.apple.com/app/kde-connect/id1580245991)
 
 Both devices must be on the same Wi-Fi network.
+
+**Niri:** Open the **Devices** app (or **Pair a phone** in the sidebar, `Super`+`,`), choose the phone running the KDE Connect app, and accept the request on the phone. Calls, messages and files with the paired phone then appear in the shell's **Calls**, **Messages** and **Files**.
 
 **KDE Plasma:** Open **KDE Connect** from the system tray or app launcher — your phone should appear automatically. Click **Pair** and accept the request on the phone.
 

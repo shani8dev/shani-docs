@@ -7,7 +7,7 @@
 
   <!-- ═══ SEO ══════════════════════════════════════════════════════════ -->
 <title>Accessibility — Shani OS Docs</title>
-  <meta name="description" id="meta-desc"     content="Shani OS pre-installs a full accessibility stack on every desktop edition (GNOME, KDE Plasma, and COSMIC) — a screen reader, speech synthesis, braille disp…">
+  <meta name="description" id="meta-desc"     content="Shani OS pre-installs a full accessibility stack on every desktop edition (Niri, GNOME, KDE Plasma, and COSMIC) — a screen reader, speech synthesis, braill…">
   <meta name="keywords"    id="meta-keywords" content="">
   <meta name="author"      content="Shrinivas Kumbhar">
   <meta name="robots"      content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
@@ -15,7 +15,7 @@
 
   <meta property="og:site_name" id="og-site-name" content="Shani OS Docs">
   <meta property="og:title"     id="og-title"     content="Accessibility">
-  <meta property="og:description" id="og-desc"    content="Shani OS pre-installs a full accessibility stack on every desktop edition (GNOME, KDE Plasma, and COSMIC) — a screen reader, speech synthesis, braille disp…">
+  <meta property="og:description" id="og-desc"    content="Shani OS pre-installs a full accessibility stack on every desktop edition (Niri, GNOME, KDE Plasma, and COSMIC) — a screen reader, speech synthesis, braill…">
   <meta property="og:type"      id="og-type"      content="article">
   <meta property="og:url"       id="og-url"       content="https://docs.shani.dev/doc/system/accessibility/">
   <meta property="og:image"     id="og-image"     content="https://shani.dev/assets/images/gnome-screenshot.jpg">
@@ -25,10 +25,10 @@
   <meta name="twitter:card"        content="summary_large_image">
   <meta name="twitter:site"        id="tw-site"  content="@shani8dev">
   <meta name="twitter:title"       id="tw-title" content="Accessibility">
-  <meta name="twitter:description" id="tw-desc"  content="Shani OS pre-installs a full accessibility stack on every desktop edition (GNOME, KDE Plasma, and COSMIC) — a screen reader, speech synthesis, braille disp…">
+  <meta name="twitter:description" id="tw-desc"  content="Shani OS pre-installs a full accessibility stack on every desktop edition (Niri, GNOME, KDE Plasma, and COSMIC) — a screen reader, speech synthesis, braill…">
   <meta name="twitter:image"       id="tw-image" content="https://shani.dev/assets/images/gnome-screenshot.jpg">
 
-  <script type="application/ld+json" id="ld-doc">{"@context":"https://schema.org","@type":"TechArticle","headline":"Accessibility","description":"Shani OS pre-installs a full accessibility stack on every desktop edition (GNOME, KDE Plasma, and COSMIC) — a screen reader, speech synthesis, braille disp…","url":"https://docs.shani.dev/doc/system/accessibility/","datePublished":"2026-08-28T00:00:00.000Z","dateModified":"2026-08-28T00:00:00.000Z","author":{"@type":"Person","name":"Shrinivas Kumbhar"},"publisher":{"@type":"Organization","name":"Shani OS Docs","logo":{"@type":"ImageObject","url":"https://shani.dev/assets/images/logo.svg"}},"image":"https://shani.dev/assets/images/gnome-screenshot.jpg","isPartOf":{"@type":"WebSite","name":"Shani OS Docs","url":"https://docs.shani.dev"}}</script>
+  <script type="application/ld+json" id="ld-doc">{"@context":"https://schema.org","@type":"TechArticle","headline":"Accessibility","description":"Shani OS pre-installs a full accessibility stack on every desktop edition (Niri, GNOME, KDE Plasma, and COSMIC) — a screen reader, speech synthesis, braill…","url":"https://docs.shani.dev/doc/system/accessibility/","datePublished":"2026-08-28T00:00:00.000Z","dateModified":"2026-08-28T00:00:00.000Z","author":{"@type":"Person","name":"Shrinivas Kumbhar"},"publisher":{"@type":"Organization","name":"Shani OS Docs","logo":{"@type":"ImageObject","url":"https://shani.dev/assets/images/logo.svg"}},"image":"https://shani.dev/assets/images/gnome-screenshot.jpg","isPartOf":{"@type":"WebSite","name":"Shani OS Docs","url":"https://docs.shani.dev"}}</script>
   <script type="application/ld+json" id="ld-breadcrumb">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Shani OS Docs","item":"https://docs.shani.dev/"},{"@type":"ListItem","position":2,"name":"Accessibility","item":"https://docs.shani.dev/doc/system/accessibility/"}]}</script>
 
   <link rel="alternate" type="application/rss+xml" title="Shani OS Docs Feed" href="/feed.xml">
@@ -230,10 +230,11 @@
           <span><i class="fa-regular fa-clock"></i> 2026-08-28</span>
         </div>
       </div>
-      <div class="prose"><p>Shani OS pre-installs a full accessibility stack on every desktop edition (GNOME, KDE Plasma, and COSMIC) — a screen reader, speech synthesis, braille display support, and a complete set of input methods for non-Latin scripts. None of it needs to be installed separately; it's a matter of turning on what you need.</p>
+      <div class="prose"><p>Shani OS pre-installs a full accessibility stack on every desktop edition (Niri, GNOME, KDE Plasma, and COSMIC) — a screen reader, speech synthesis, braille display support, and a complete set of input methods for non-Latin scripts. None of it needs to be installed separately; it's a matter of turning on what you need.</p>
 <h2 id="screen-reader-orca">Screen Reader — Orca</h2>
 <p><strong>Orca</strong> reads screen content aloud and supports full keyboard navigation without a mouse.</p>
 <ul>
+<li><strong>Niri:</strong> Settings › Personal › Accessibility › <strong>Screen reader</strong>; the shell's own controls are labelled for Orca. It can also be switched on from the first page of first-boot setup, before any account exists</li>
 <li><strong>GNOME:</strong> Settings → Accessibility → Screen Reader, or toggle instantly with <code>Super+Alt+S</code></li>
 <li><strong>KDE Plasma / COSMIC:</strong> launch <code>orca</code> directly, or add it as a startup application; Orca is a GTK/AT-SPI application and works under any desktop that implements the AT-SPI accessibility bus (GNOME, KDE, and COSMIC all do)</li>
 </ul>
@@ -254,6 +255,7 @@ brltty -E   # discover devices without starting the daemon</code></pre>
 <h2 id="input-methods-ibus">Input Methods — IBus</h2>
 <p>IBus provides input method support for scripts that need composition (can't be typed with a simple keymap), with several engines pre-installed:</p>
 <table><thead><tr><th>Engine</th><th>Language / Script</th></tr></thead><tbody><tr><td><code>ibus-typing-booster</code></td><td>Predictive typing / autocomplete for any language</td></tr><tr><td><code>ibus-libpinyin</code></td><td>Chinese (Pinyin)</td></tr><tr><td><code>ibus-anthy</code></td><td>Japanese</td></tr><tr><td><code>ibus-hangul</code></td><td>Korean</td></tr><tr><td><code>ibus-unikey</code></td><td>Vietnamese</td></tr></tbody></table>
+<p><strong>Niri uses fcitx5 instead of IBus</strong> — the input method that works with niri — with the same languages: <code>fcitx5-m17n</code> (Indic and many other scripts), <code>fcitx5-rime</code> (Chinese), <code>fcitx5-mozc</code> and <code>fcitx5-anthy</code> (Japanese), <code>fcitx5-hangul</code> (Korean) and <code>fcitx5-unikey</code> (Vietnamese). English and Hindi phonetic are set up from the start. Add keyboard layouts in <strong>Settings › Personal › Keyboard &amp; input</strong>; the on-screen keyboard switches language and layout too.</p>
 <p><strong>Enabling an input method:</strong></p>
 <ul>
 <li>GNOME: Settings → Keyboard → Input Sources → Add an Input Source, then select the language</li>
@@ -265,7 +267,7 @@ ibus-daemon --version
 ibus list-engine    # list all available engines</code></pre>
 <p>For Indic scripts (Devanagari, Bengali, Gujarati, Gurmukhi, Kannada, Malayalam, Oriya, Tamil, Telugu), rendering is handled by pre-configured fontconfig rules and Noto fonts rather than a dedicated IBus engine — see <a href="/doc/intro/whats-included/">What's Included</a>.</p>
 <h2 id="other-desktop-accessibility-settings">Other Desktop Accessibility Settings</h2>
-<p>Beyond the tools above, both desktops expose standard accessibility options that don't require any extra packages:</p>
+<p>Beyond the tools above, every desktop exposes standard accessibility options that don't require any extra packages. On <strong>Niri</strong>, <strong>Settings › Personal › Accessibility</strong> has high contrast, large text (125 %), invert colours, reduce motion, reduce transparency, mono audio, a screen-edge flash and spoken notifications for alerts, and the screen keyboard; the <strong>Magnifier</strong> app zooms, <strong>Live Captions</strong> (<code>Super+Alt+C</code>) captions any sound, and <code>Super+Alt+S</code> reads the selected text aloud. On GNOME and KDE:</p>
 <ul>
 <li><strong>High contrast / large text:</strong> GNOME Settings → Accessibility → Seeing; KDE System Settings → Appearance → Accessibility</li>
 <li><strong>Sticky keys / slow keys / bounce keys:</strong> GNOME Settings → Accessibility → Typing; KDE System Settings → Input Devices → Keyboard → Accessibility</li>

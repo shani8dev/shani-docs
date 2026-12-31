@@ -275,7 +275,7 @@ __NV_PRIME_RENDER_OFFLOAD=1 __GLX_VENDOR_LIBRARY_NAME=nvidia &lt;app&gt;</code><
 <pre><code class="language-bash">switcherooctl list                          # the GPUs, with DRI_PRIME each answers to
 switcherooctl launch -g 1 blender            # run this on GPU 1 (the discrete one)
 switcherooctl launch glxgears                # no -g: the first non-default GPU</code></pre>
-<p>It is also what <strong>Shani Cassini's Graphics page</strong> reads, over D-Bus rather than by parsing this output: <code>net.hadess.SwitcherooControl</code> on the system bus exposes <code>HasDualGpu</code>, <code>NumGPUs</code> and a per-GPU <code>Name</code> / <code>DRI_PRIME</code> / <code>Default</code> set. That page reports it and does not offer a switch, because the service implements <strong>no call that changes anything</strong> — <code>SetDefault</code> and <code>ListDevices</code> do not exist, and <code>switcherooctl list</code> is a pretty-printer over the same properties. Per-app selection is the whole of what is available.</p>
+<p>It is also what <strong>Shani Cassini's Graphics page</strong> (GNOME, Plasma, COSMIC) reads, over D-Bus rather than by parsing this output: <code>net.hadess.SwitcherooControl</code> on the system bus exposes <code>HasDualGpu</code>, <code>NumGPUs</code> and a per-GPU <code>Name</code> / <code>DRI_PRIME</code> / <code>Default</code> set. That page reports it and does not offer a switch, because the service implements <strong>no call that changes anything</strong> — <code>SetDefault</code> and <code>ListDevices</code> do not exist, and <code>switcherooctl list</code> is a pretty-printer over the same properties. Per-app selection is the whole of what is available.</p>
 <p>Check which GPU rendered something:</p>
 <pre><code class="language-bash"># While the app runs — processes using the NVIDIA GPU appear here
 nvidia-smi</code></pre>
@@ -289,17 +289,17 @@ cat /sys/bus/pci/devices/0000:01:00.0/power/control          # auto | on</code><
 <pre><code class="language-bash">for d in /sys/bus/pci/devices/*/power; do
   printf '%-40s %s\n' &quot;$(basename &quot;$(dirname &quot;$d&quot;)&quot;)&quot; &quot;$(cat &quot;$d/runtime_status&quot;)&quot;
 done</code></pre>
-<p>Shani Cassini's Graphics page reads exactly this per card and shows it next to the driver, so <code>power active</code> or <code>power suspended</code> appears on each GPU row.</p>
+<p>Shani Cassini's Graphics page reads exactly this per card and shows it next to the driver, so <code>power active</code> or <code>power suspended</code> appears on each GPU row. On the Niri edition, <strong>Settings › System › Graphics &amp; drivers</strong> lists each GPU with its bound driver; read the power state from the command above.</p>
 <hr>
 <h2 id="external-gpus-egpu">External GPUs (eGPU)</h2>
-<p>A Thunderbolt/USB4 eGPU works as a normal second device — no special setup on Shani OS, and it shows up in the same <code>lspci</code> and Cassini output as a built-in card. Two things are worth knowing before buying one:</p>
+<p>A Thunderbolt/USB4 eGPU works as a normal second device — no special setup on Shani OS, and it shows up in the same <code>lspci</code>, Settings and Cassini output as a built-in card. Two things are worth knowing before buying one:</p>
 <ul>
 <li><strong>Hot-unplug is not supported.</strong> Pulling the cable while it is in use hangs or</li>
 <p>freezes the machine. Shut down, or at minimum switch to the internal GPU and unmount what is using it, before unplugging.</p>
 <li><strong>Check the port's wiring.</strong> Offload only reaches displays wired directly to</li>
 <p>the dGPU. On a laptop whose HDMI/DP ports go through the iGPU, an eGPU's own ports are the ones that get the dGPU's adapters.</p>
 </ul>
-<p>A GPU with no driver bound still appears in Cassini's Graphics list with an empty driver — that is what a present-but-unusable card looks like from underneath, and it is deliberately not hidden.</p>
+<p>A GPU with no driver bound still appears — as <strong>no driver bound</strong> in <strong>Settings › System › Graphics &amp; drivers</strong> on Niri, and with an empty driver in Cassini's Graphics list — that is what a present-but-unusable card looks like from underneath, and it is deliberately not hidden.</p>
 <hr>
 <h2 id="wayland-notes">Wayland Notes</h2>
 <p>Wayland is the default session on every Shani OS edition.</p>

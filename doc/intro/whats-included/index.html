@@ -246,7 +246,7 @@
 <h2 id="security">Security</h2>
 <ul>
 <li><strong>Mandatory Access Control:</strong> AppArmor enabled by default with policies enforced at boot</li>
-<li><strong>Firewall:</strong> firewalld active with pre-configured rules for KDE Connect and Waydroid</li>
+<li><strong>Firewall:</strong> firewalld active with pre-configured rules for KDE Connect (the protocol Shani Shell's phone link also speaks) and Waydroid</li>
 <li><strong>Intrusion Prevention:</strong> fail2ban for automated log-based banning</li>
 <li><strong>TPM:</strong> tpm2-tools and tpm2-tss for hardware security module interaction</li>
 <li><strong>Smart Card &amp; Hardware Keys:</strong> opensc, ccid, libfido2 (FIDO2/U2F security keys)</li>
@@ -255,17 +255,19 @@
 </ul>
 <h2 id="desktop-applications">Desktop &amp; Applications</h2>
 <ul>
-<li><strong>Desktop Environment:</strong> GNOME, KDE Plasma, or COSMIC (chosen at download), Wayland-first with full X11 compatibility</li>
-<li><strong>Pre-installed Apps (every edition):</strong> Vivaldi browser, OnlyOffice, Gear Lever, Warehouse, Flatseal, Pods, BoxBuddy</li>
+<li><strong>Desktop Environment:</strong> Niri with Shani Shell (the default), GNOME, KDE Plasma, or COSMIC (chosen at download), Wayland-first with full X11 compatibility</li>
+<li><strong>Pre-installed Apps (every edition):</strong> Vivaldi browser, OnlyOffice</li>
+<li><strong>GNOME, Plasma and COSMIC also get:</strong> Gear Lever, Warehouse, Flatseal, Pods, BoxBuddy</li>
+<li><strong>Niri (Shani Shell):</strong> the shell's own 67 apps — among them Files, Text Editor, Image and Document Viewer, Media Player, Photos, Paint, Mail, Calendar, Contacts, Calls and Messages, Maps, Weather, Notes, Tasks, Calculator, Software (Flathub, Snap Store, Nix tools and AppImages — what Gear Lever, Warehouse and Flatseal do elsewhere), Containers (Podman and Distrobox — Pods and BoxBuddy elsewhere), Backup, Disks, System Monitor and Chronoa; plus KeePassXC, GNOME Boxes, Connections, Network Displays, qBittorrent and a few GNOME games</li>
 <li><strong>KDE extras:</strong> Kate, Okular, Gwenview, Elisa, Haruna, Kamoso, KolourPaint, KRDC, KGet, KTorrent, KCalc, Skanlite, ISO Image Writer, Filelight (disk usage), Partitionmanager, KBackup, Spectacle (screenshots), Sweeper (cache/history cleaner), Print Manager, and games</li>
 <li><strong>GNOME extras:</strong> Papers, Loupe, Showtime, Decibels, GNOME Text Editor, GNOME Calculator, GNOME Calendar, GNOME Maps, Simple Scan, Gnote, Meld, Boxes, GPaste (clipboard manager), Malcontent (parental controls), Rygel (DLNA/UPnP media sharing), Deja Dup (backup), GNOME Firmware, GSmartControl, and games</li>
 <li><strong>COSMIC extras:</strong> COSMIC Terminal, COSMIC Text Editor, COSMIC Files, COSMIC Settings, COSMIC Applets, COSMIC Panel — a complete Rust-built desktop from System76</li>
-<li><strong>Package Formats:</strong> Flatpak (primary, from Flathub, auto-updates every 12 hours), AppImage via Gear Lever, Nix package manager (pre-installed)</li>
+<li><strong>Package Formats:</strong> Flatpak (primary, from Flathub, auto-updates every 12 hours), AppImage via Gear Lever (or Software on Niri), Nix package manager (pre-installed)</li>
 <li><strong>Containers:</strong> Podman (rootless), podman-docker, buildah, skopeo, Distrobox, LXC, LXD, Apptainer, Snap</li>
 </ul>
 <h3 id="image-profiles">Image Profiles</h3>
-<p>Shani OS ships in five build profiles, each a distinct set of packages and system configuration:</p>
-<table><thead><tr><th>Profile</th><th>Desktop</th><th>Best for</th></tr></thead><tbody><tr><td><code>gnome</code></td><td>GNOME</td><td>Touchpad/laptop users, GNOME ecosystem</td></tr><tr><td><code>plasma</code></td><td>KDE Plasma</td><td>Customization-heavy workflows, KDE ecosystem</td></tr><tr><td><code>cosmic</code></td><td>COSMIC</td><td>Modern Rust-based desktop, System76 hardware</td></tr><tr><td><code>kiosk</code></td><td>Cage + labwc (Firefox)</td><td>Single-purpose deployments — digital signage, kiosks, locked-down environments. Runs full-screen Firefox in a Cage/LabWC Wayland session with tmpfs home.</td></tr><tr><td><code>server</code></td><td>None (headless)</td><td>Cloud instances, VMs, homelab servers</td></tr></tbody></table>
+<p>Shani OS ships in seven build profiles, each a distinct set of packages and system configuration:</p>
+<table><thead><tr><th>Profile</th><th>Desktop</th><th>Best for</th></tr></thead><tbody><tr><td><code>niri</code></td><td>Niri + Shani Shell</td><td>The default and the AI desktop: one launcher, the shell's own apps, Chronoa built in, desktop/tablet/handheld layouts</td></tr><tr><td><code>gnome</code></td><td>GNOME</td><td>Touchpad/laptop users, GNOME ecosystem</td></tr><tr><td><code>plasma</code></td><td>KDE Plasma</td><td>Customization-heavy workflows, KDE ecosystem</td></tr><tr><td><code>cosmic</code></td><td>COSMIC</td><td>Modern Rust-based desktop, System76 hardware</td></tr><tr><td><code>kiosk</code></td><td>Cage + labwc (Firefox)</td><td>Single-purpose deployments — digital signage, kiosks, locked-down environments. Runs full-screen Firefox in a Cage/LabWC Wayland session with tmpfs home.</td></tr><tr><td><code>gamescope</code></td><td>gamescope + Steam Big Picture</td><td>A gaming console: boots straight into Steam, with a maintenance desktop behind it</td></tr><tr><td><code>server</code></td><td>None (headless)</td><td>Cloud instances, VMs, homelab servers</td></tr></tbody></table>
 <p>All desktop profiles share the same base packages (<code>shani-core</code>, <code>shani-deploy</code>, <code>shani-settings</code>, networking, printing, scanning, multimedia, Bluetooth). They differ only in the desktop metapackage and edition-specific Flatpak sets. The server profile replaces the GUI stack with <code>systemd-networkd</code>, <code>cloud-init</code>, and container tooling. See <a href="/doc/enterprise/fleet/">Fleet Deployment</a> for full profile details.</p>
 <h2 id="multimedia">Multimedia</h2>
 <ul>
@@ -294,7 +296,7 @@
 <li><strong>Mesh VPN / Tunneling:</strong> Tailscale, cloudflared</li>
 <li><strong>DNS &amp; Discovery:</strong> dnsmasq, openresolv, Avahi (mDNS/DNS-SD)</li>
 <li><strong>Web Server:</strong> Caddy 2.10.x with automatic HTTPS via Let's Encrypt</li>
-<li><strong>Remote Desktop:</strong> FreeRDP client; kRDP/kRFB (KDE); gnome-remote-desktop (GNOME)</li>
+<li><strong>Remote Desktop:</strong> FreeRDP client; kRDP/kRFB (KDE); gnome-remote-desktop (GNOME); on Niri, <strong>Settings › Connections › Sharing › Share this screen</strong> (VNC through wayvnc, off until switched on, always with a password) and GNOME Connections to reach other computers</li>
 <li><strong>Bluetooth:</strong> Full BlueZ stack, active by default — see <a href="/doc/networking/bluetooth/">Bluetooth</a></li>
 </ul>
 <h2 id="gaming">Gaming</h2>
@@ -303,7 +305,7 @@
 <li><strong>Racing Wheels:</strong> Logitech, Thrustmaster, Fanatec with full force feedback</li>
 <li><strong>RGB Peripherals:</strong> OpenRGB udev rules for keyboards, mice, headsets, fans from all major manufacturers</li>
 <li><strong>GameMode:</strong> Auto-applies CPU governor, I/O priority, and GPU performance mode when games are launched</li>
-<li><strong>Full stack (KDE Plasma only):</strong> Steam, Heroic, Lutris, RetroArch, Bottles, GOverlay, Oversteer, Piper, AntiMicroX pre-installed as Flatpaks — install the same apps yourself on GNOME</li>
+<li><strong>Full stack (KDE Plasma only):</strong> Steam, Heroic, Lutris, RetroArch, Bottles, GOverlay, Oversteer, Piper, AntiMicroX pre-installed as Flatpaks — install the same apps yourself on GNOME or Niri (on Niri, <code>Super</code>+<code>G</code> opens the shell's game overlay)</li>
 </ul>
 <p>Full guide: <a href="/doc/software/gaming/">Gaming</a>.</p>
 <h2 id="shell-experience">Shell Experience</h2>

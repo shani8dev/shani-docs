@@ -46,7 +46,9 @@ sudo cryptsetup luksConvertKey --pbkdf argon2id /dev/nvme0n1p2
 
 ### From the desktop
 
-**Shani Cassini → Encryption → Set up automatic unlock** does the same:
+On the **Niri** edition, **Settings › Privacy & security › Security › Automatic unlock** does the same: choose **No PIN** or **Ask for a PIN**, enter your disk passphrase, and it runs `gen-efi enroll-tpm2` through the administrator prompt. The same section turns it off again.
+
+On **GNOME, Plasma and COSMIC**, **Shani Cassini → Encryption → Set up automatic unlock** does the same:
 enter your disk passphrase (and optionally a boot PIN) and it runs
 `gen-efi enroll-tpm2` for you. **Check** shows whether automatic unlock is on;
 **Turn Off…** removes it.

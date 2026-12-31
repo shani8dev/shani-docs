@@ -10,15 +10,16 @@ This guide is for anyone leaving Windows or macOS for Shani OS — whether you a
 
 The single biggest difference: Shani OS is immutable. The operating system is a verified, read-only image. Nothing you do day to day — installing apps, changing settings, clicking the wrong thing — can break it. Updates apply atomically and roll back with one command (`sudo shani-deploy -r`). If a truly fresh start is ever needed, `shani-reset` returns the system to factory state while leaving your personal files untouched.
 
-Everything below applies to every edition — **GNOME**, **KDE Plasma** and **COSMIC**. Where an app differs by edition (the file manager, mainly), the difference is noted.
+Everything below applies to every edition — **Niri** (the default), **GNOME**, **KDE Plasma** and **COSMIC**. Where an app differs by edition (the file manager, mainly), the difference is noted.
 
-| Edition | File manager | Bundled apps | Pre-installed everywhere |
+| Edition | File manager | Bundled apps | System manager |
 |---|---|---|---|
-| GNOME | Files (Nautilus) | GNOME apps, Deja Dup | Vivaldi browser |
-| KDE Plasma | Dolphin | KDE apps | OnlyOffice |
-| COSMIC | COSMIC Files | COSMIC apps | Warehouse |
+| Niri | Files (Shani Shell) | Shani Shell's own apps, Chronoa | Settings, in the shell |
+| GNOME | Files (Nautilus) | GNOME apps, Deja Dup | Shani Cassini |
+| KDE Plasma | Dolphin | KDE apps, the gaming stack | Shani Cassini |
+| COSMIC | COSMIC Files | COSMIC apps, Mission Center | Shani Cassini |
 
-Pick an edition based on desktop taste — all include the same core: Vivaldi, OnlyOffice, Warehouse, IBus input, Nix (Mission Center ships on **COSMIC only**), and the `shani-deploy` update system.
+Pick an edition based on desktop taste — all include the same core: Vivaldi, OnlyOffice, Nix and the `shani-deploy` update system. GNOME, Plasma and COSMIC type in other scripts through IBus; Niri uses fcitx5, and its on-screen keyboard switches language too.
 
 ## Before You Leave Windows or macOS
 
@@ -55,12 +56,12 @@ Every daily habit has an equivalent. The names differ; the workflows do not.
 
 | Windows / macOS | Shani OS |
 |---|---|
-| File Explorer / Finder | Files app — Nautilus (GNOME), Dolphin (KDE Plasma), COSMIC Files (COSMIC) |
+| File Explorer / Finder | Files app — Shani Shell's Files (Niri), Nautilus (GNOME), Dolphin (KDE Plasma), COSMIC Files (COSMIC) |
 | Microsoft Store / Mac App Store | Flathub via **Warehouse** (pre-installed) |
 | Control Panel / System Settings | Settings app of your edition |
-| Task Manager / Activity Monitor | Mission Center (pre-installed on the COSMIC edition), or `htop` in a terminal |
+| Task Manager / Activity Monitor | System Monitor (Niri), Mission Center (pre-installed on the COSMIC edition), or `htop` in a terminal |
 | cmd / PowerShell / Terminal.app | zsh with Starship prompt (pre-configured) |
-| Action Centre / Notification Centre | Desktop notification centre; Shani Cassini sends update and boot-state notifications |
+| Action Centre / Notification Centre | Desktop notification centre. On Niri it is the sidebar (`Super`+`,`) and updates show as a top-bar button; on GNOME, Plasma and COSMIC, Shani Cassini sends update and boot-state notifications |
 
 ### Applications
 
@@ -70,13 +71,13 @@ Every daily habit has an equivalent. The names differ; the workflows do not.
 | MS Office | OnlyOffice (pre-installed) or LibreOffice (Flathub) |
 | Photoshop | GIMP or Krita (Flathub) |
 | Illustrator | Inkscape (Flathub) |
-| Time Machine | restic or borg (documented), Deja Dup (GNOME edition) |
+| Time Machine | restic or borg (documented), Backup (Niri: home-folder snapshots), Deja Dup (GNOME edition) |
 | iCloud Drive | Nextcloud/self-hosted, or any cloud provider in the browser |
-| Keychain | KeePassXC (Flathub); GNOME Keys with Seahorse/Secrets (GNOME edition) |
+| Keychain | KeePassXC (pre-installed on Niri, Flathub elsewhere); Passwords and Keys (Niri); GNOME Keys with Seahorse/Secrets (GNOME edition) |
 
 ### Finding Software
 
-Software discovery is the easiest part of switching. Open **Warehouse**, search, install — no download-and-run installers, no bundled toolbars, no "check this box to decline".
+Software discovery is the easiest part of switching. Open **Software** (Niri) or **Warehouse** (GNOME, Plasma, COSMIC), search, install — no download-and-run installers, no bundled toolbars, no "check this box to decline".
 
 - Thunderbird, LibreOffice, GIMP, Inkscape, Krita, KeePassXC, Discord, Spotify, and thousands more are on Flathub, which is pre-configured out of the box.
 - For CLI tools, Nix is pre-installed; Homebrew is supported for those arriving from macOS.
@@ -131,7 +132,7 @@ Full details including troubleshooting bad USB writes: [Install Steps](../instal
 3. Add your keyboard layouts, including any Indian languages (already configured via IBus).
 4. Set up Thunderbird with your IMAP details; import your Outlook PST if you have one.
 5. Install your usual apps from Warehouse.
-6. Configure a backup: restic or borg for encrypted versioned backups, Deja Dup on GNOME.
+6. Configure a backup: restic or borg for encrypted versioned backups, Backup on Niri, Deja Dup on GNOME.
 7. If you enabled LUKS2, enrol TPM2 auto-unlock per [Getting Started](getting-started).
 
 ## Dual-Boot or Full Replacement
