@@ -2859,7 +2859,7 @@ Yes. The full boot chain is UEFI firmware → Shim (Microsoft-signed) → system
 
 **Where do I report bugs?**
 
-[github.com/shani8dev/shani-os/issues](https://github.com/shani8dev/shani-os/issues) — include the output of `uname -r`, `cat /etc/shani-version`, `cat /data/current-slot`, and relevant `journalctl` logs. (`shani-deploy` has no `--version`; the version is in `/etc/shani-version`, and `shani-deploy --status --json` reports it too.)
+[github.com/shani8dev/shani-install-media/issues](https://github.com/shani8dev/shani-install-media/issues) — include the output of `uname -r`, `cat /etc/shani-version`, `cat /data/current-slot`, and relevant `journalctl` logs. (`shani-deploy` has no `--version`; the version is in `/etc/shani-version`, and `shani-deploy --status --json` reports it too.)
 
 **Where do I ask questions?**
 
@@ -61161,7 +61161,7 @@ journalctl -b 0 -p err --no-pager | tail -30
 lspci | grep -E "VGA|Audio|Network"
 ```
 
-Report bugs at [github.com/shani8dev/shani-os/issues](https://github.com/shani8dev/shani-os/issues) or ask in the [Telegram community](https://t.me/shani8dev).
+Report bugs at [github.com/shani8dev/shani-install-media/issues](https://github.com/shani8dev/shani-install-media/issues) or ask in the [Telegram community](https://t.me/shani8dev).
 
 ## See Also
 

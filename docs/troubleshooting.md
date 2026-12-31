@@ -689,7 +689,7 @@ journalctl -b 0 -p err --no-pager | tail -30
 lspci | grep -E "VGA|Audio|Network"
 ```
 
-Report bugs at [github.com/shani8dev/shani-os/issues](https://github.com/shani8dev/shani-os/issues) or ask in the [Telegram community](https://t.me/shani8dev).
+Report bugs at [github.com/shani8dev/shani-install-media/issues](https://github.com/shani8dev/shani-install-media/issues) or ask in the [Telegram community](https://t.me/shani8dev).
 
 ## See Also
 
