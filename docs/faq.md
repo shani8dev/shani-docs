@@ -342,7 +342,7 @@ Yes, fully free and open source. No accounts, no subscriptions, no paid tiers.
 
 **Is there a commercial support option?**
 
-Enterprise and OEM enquiries: [shani.dev — Enterprise & Vendors](https://shani.dev#enterprise).
+Enterprise and OEM enquiries: [shani.dev — Enterprise & Vendors](https://shani.dev/enterprise/).
 
 **Can I contribute?**
 

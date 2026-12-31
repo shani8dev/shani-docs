@@ -28,7 +28,7 @@
   <meta name="twitter:description" id="tw-desc"  content="Shani OS is an immutable Linux distribution that brings enterprise DevOps practices to desktop computing. Built on Arch Linux with Btrfs filesystem, it pro…">
   <meta name="twitter:image"       id="tw-image" content="https://shani.dev/assets/images/gnome-screenshot.jpg">
 
-  <script type="application/ld+json" id="ld-doc">{"@context":"https://schema.org","@type":"TechArticle","headline":"What is Shani OS?","description":"Shani OS is an immutable Linux distribution that brings enterprise DevOps practices to desktop computing. Built on Arch Linux with Btrfs filesystem, it pro…","url":"https://docs.shani.dev/doc/intro/what-is-shanios/","datePublished":"2026-08-28T00:00:00.000Z","dateModified":"2026-08-28T00:00:00.000Z","author":{"@type":"Person","name":"Shrinivas Kumbhar"},"publisher":{"@type":"Organization","name":"Shani OS Docs","logo":{"@type":"ImageObject","url":"https://shani.dev/assets/images/logo.svg"}},"image":"https://shani.dev/assets/images/gnome-screenshot.jpg","isPartOf":{"@type":"WebSite","name":"Shani OS Docs","url":"https://docs.shani.dev"}}</script>
+  <script type="application/ld+json" id="ld-doc">{"@context":"https://schema.org","@type":"TechArticle","headline":"What is Shani OS?","description":"Shani OS is an immutable Linux distribution that brings enterprise DevOps practices to desktop computing. Built on Arch Linux with Btrfs filesystem, it pro…","url":"https://docs.shani.dev/doc/intro/what-is-shanios/","datePublished":"2026-12-31T00:00:00.000Z","dateModified":"2026-12-31T00:00:00.000Z","author":{"@type":"Person","name":"Shrinivas Kumbhar"},"publisher":{"@type":"Organization","name":"Shani OS Docs","logo":{"@type":"ImageObject","url":"https://shani.dev/assets/images/logo.svg"}},"image":"https://shani.dev/assets/images/gnome-screenshot.jpg","isPartOf":{"@type":"WebSite","name":"Shani OS Docs","url":"https://docs.shani.dev"}}</script>
   <script type="application/ld+json" id="ld-breadcrumb">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Shani OS Docs","item":"https://docs.shani.dev/"},{"@type":"ListItem","position":2,"name":"What is Shani OS?","item":"https://docs.shani.dev/doc/intro/what-is-shanios/"}]}</script>
 
   <link rel="alternate" type="application/rss+xml" title="Shani OS Docs Feed" href="/feed.xml">
@@ -227,10 +227,10 @@
         <h1 class="doc-title">What is Shani OS?</h1>
         <div class="doc-meta">
           <span class="doc-meta__badge">Start Here</span>
-          <span><i class="fa-regular fa-clock"></i> 2026-08-28</span>
+          <span><i class="fa-regular fa-clock"></i> 2026-12-31</span>
         </div>
       </div>
-      <div class="prose"><p>Shani OS is an immutable Linux distribution that brings enterprise DevOps practices to desktop computing. Built on Arch Linux with Btrfs filesystem, it provides atomic updates, instant rollback, and system integrity by design. It ships in three desktop editions today — <strong>GNOME</strong>, <strong>KDE Plasma</strong>, and <strong>COSMIC</strong> — plus a <strong>Kiosk</strong> profile for single-purpose deployments, plus a headless <strong>Server</strong> profile. It works out of the box with no post-install tweaking required.</p>
+      <div class="prose"><p>Shani OS is an immutable Linux distribution that brings enterprise DevOps practices to desktop computing. Built on Arch Linux with Btrfs filesystem, it provides atomic updates, instant rollback, and system integrity by design. It ships in three desktop editions with install ISOs — <strong>Niri</strong> (the default, with <a href="/doc/system/shani-shell/">Shani Shell</a>), <strong>GNOME</strong> and <strong>KDE Plasma</strong> — plus <strong>COSMIC</strong>, <strong>Kiosk</strong> and headless <strong>Server</strong> base images. It works out of the box with no post-install tweaking required.</p>
 <h2 id="core-pillars">Core Pillars</h2>
 <ul>
 <li><strong>Immutability:</strong> The root filesystem (<code>/</code>) is mounted read-only. System binaries and libraries cannot be changed at runtime — by you, by software, or by malware. The only way to modify the OS is through the controlled <code>shani-deploy</code> update pipeline.</li>
@@ -269,12 +269,12 @@
 <li><strong>Web:</strong> <code>shani-website</code> (marketing), <code>shani-docs</code> (documentation), <code>shani-wiki</code> (wiki), <code>shani-blog</code> (blog)</li>
 </ul>
 <h2 id="license">License</h2>
-<p>The Shani OS OS and all build/tooling repos are GPL v3. Server products (<code>shani-platform</code>, <code>shani-insights</code>) have their own licensing.</p>
+<p>The Shani OS image and all build/tooling repos are GPL v3. Server products (<code>shani-platform</code>, <code>shani-insights</code>) have their own licensing.</p>
 <h2 id="how-this-feels-in-practice">How This Feels in Practice</h2>
 <p>The immutable root is transparent in daily use. You edit <code>/etc</code> files normally, install Flatpaks and Nix packages freely, run containers, and manage VMs — all exactly as you would on any Linux system. The difference is that updates never break a running system, rollback is always available, and an attacker who gains root access during a session cannot plant a persistent backdoor into system paths.</p>
 <p>The OS that passed build-time verification is the OS that runs, byte for byte, until the next deliberate <code>shani-deploy</code> update.</p>
 <h2 id="built-in-india">Built in India</h2>
-<p>Shani OS is built in India 🇮🇳 by <a href="https://github.com/Shrinivasvkumbhar">Shrinivas Vishnu Kumbhar</a>. Indian-language support — Devanagari, Bengali, Gujarati, Gurmukhi (Punjabi), Kannada, Malayalam, Oriya, Tamil, and Telugu scripts — is a first-class feature, pre-configured from first boot with IBus multi-language input.</p>
+<p>Shani OS is built in India 🇮🇳 by <a href="https://github.com/Shrinivasvkumbhar">Shrinivas Vishnu Kumbhar</a>. Indian-language support — Devanagari, Bengali, Gujarati, Gurmukhi (Punjabi), Kannada, Malayalam, Oriya, Tamil, and Telugu scripts — is a first-class feature, pre-configured from first boot with multi-language input (Fcitx 5 on Niri, IBus on the other desktops).</p>
 <p>The entire codebase is public at <a href="https://github.com/shani8dev">github.com/shani8dev</a>. Every claim in this documentation is independently verifiable.</p>
 <h2 id="see-also">See Also</h2>
 <ul>

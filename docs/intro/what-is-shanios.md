@@ -2,12 +2,12 @@
 title: What is Shani OS?
 section: Start Here
 order: 20
-updated: 2026-08-28
+updated: 2026-12-31
 ---
 
 # What is Shani OS?
 
-Shani OS is an immutable Linux distribution that brings enterprise DevOps practices to desktop computing. Built on Arch Linux with Btrfs filesystem, it provides atomic updates, instant rollback, and system integrity by design. It ships in three desktop editions today — **GNOME**, **KDE Plasma**, and **COSMIC** — plus a **Kiosk** profile for single-purpose deployments, plus a headless **Server** profile. It works out of the box with no post-install tweaking required.
+Shani OS is an immutable Linux distribution that brings enterprise DevOps practices to desktop computing. Built on Arch Linux with Btrfs filesystem, it provides atomic updates, instant rollback, and system integrity by design. It ships in three desktop editions with install ISOs — **Niri** (the default, with [Shani Shell](../system/shani-shell)), **GNOME** and **KDE Plasma** — plus **COSMIC**, **Kiosk** and headless **Server** base images. It works out of the box with no post-install tweaking required.
 
 ## Core Pillars
 
@@ -57,7 +57,7 @@ Shani OS is built across 15 repositories, each with a specific responsibility:
 
 ## License
 
-The Shani OS OS and all build/tooling repos are GPL v3. Server products (`shani-platform`, `shani-insights`) have their own licensing.
+The Shani OS image and all build/tooling repos are GPL v3. Server products (`shani-platform`, `shani-insights`) have their own licensing.
 
 ## How This Feels in Practice
 
@@ -67,7 +67,7 @@ The OS that passed build-time verification is the OS that runs, byte for byte, u
 
 ## Built in India
 
-Shani OS is built in India 🇮🇳 by [Shrinivas Vishnu Kumbhar](https://github.com/Shrinivasvkumbhar). Indian-language support — Devanagari, Bengali, Gujarati, Gurmukhi (Punjabi), Kannada, Malayalam, Oriya, Tamil, and Telugu scripts — is a first-class feature, pre-configured from first boot with IBus multi-language input.
+Shani OS is built in India 🇮🇳 by [Shrinivas Vishnu Kumbhar](https://github.com/Shrinivasvkumbhar). Indian-language support — Devanagari, Bengali, Gujarati, Gurmukhi (Punjabi), Kannada, Malayalam, Oriya, Tamil, and Telugu scripts — is a first-class feature, pre-configured from first boot with multi-language input (Fcitx 5 on Niri, IBus on the other desktops).
 
 The entire codebase is public at [github.com/shani8dev](https://github.com/shani8dev). Every claim in this documentation is independently verifiable.
 

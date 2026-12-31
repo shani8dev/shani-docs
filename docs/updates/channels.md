@@ -89,5 +89,5 @@ sudo shani-deploy --set-channel latest
 ## See Also
 
 - [System Updates](system) — How Shani Shell (Niri), Shani Cassini (GNOME, Plasma, COSMIC) and shani-deploy manage updates
-- [shani-deploy Reference](https://blog.shani.dev/post/shani-deploy-reference) — Command reference
+- [Updates on Shani OS](https://blog.shani.dev/post/shani-os-updates/) — every shani-deploy command, with examples
 - [Build Pipeline](../arch/build-pipeline.md) — How images are produced

@@ -79,8 +79,9 @@ CONFIG.NAV_TREE = [
   {
     "title": "Your System",
     "icon": "fa-solid fa-sliders",
-    "blurb": "Hardware, sound, graphics, power, printing, users and everyday settings.",
+    "blurb": "The desktop, hardware, sound, graphics, power, printing, users and everyday settings.",
     "children": [
+      { "title": "The Shani Shell Desktop", "slug": "system/shani-shell" },
       { "title": "Shani Cassini (System Manager)", "slug": "system/cassini" },
       { "title": "Accessibility", "slug": "system/accessibility" },
       { "title": "Hardware", "slug": "system/hardware" },

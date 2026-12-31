@@ -231,7 +231,7 @@
         </div>
       </div>
       <div class="prose"><p>Shani OS is designed for fleet-scale management. Every machine pulls from the same GPG-verified image. Updates are atomic and all-or-nothing. Rollback requires no reimaging. The fleet stays uniform because the OS is replaced wholesale on each update — never patched in place.</p>
-<p>Enterprise contact and OEM enquiries: <a href="https://shani.dev#enterprise">shani.dev — Enterprise &amp; Vendors</a>.</p>
+<p>Enterprise contact and OEM enquiries: <a href="https://shani.dev/enterprise/">shani.dev — Enterprise &amp; Vendors</a>.</p>
 <h2 id="why-immutability-solves-fleet-management">Why Immutability Solves Fleet Management</h2>
 <p>Traditional fleet management tooling (Ansible, Puppet, Chef, Salt) solves a problem Shani OS makes unnecessary: reconciling the actual state of a mutable system with the desired state. You write playbooks to install packages, configure files, enable services, and fix drift. You run them on a schedule.</p>
 <p>On Shani OS, the root filesystem is physically read-only. A machine cannot drift from the OS image it booted. The only way the OS changes is through <code>shani-deploy</code>, which replaces it atomically. Configuration lives in the <code>/etc</code> OverlayFS overlay (in <code>@data</code>) — tracked separately from the OS image and surviving every update.</p>
@@ -513,7 +513,7 @@ ssh admin@machine-name.tailnet.ts.net 'sudo shani-deploy -r &amp;&amp; sudo rebo
 <li><strong>Machine-readable output is available for most modes</strong>, not only <code>--verify</code>. <code>shani-health --verify --json</code> gives a structured pass/fail summary; every other mode (<code>--boot</code>, <code>--security</code>, <code>--storage-info</code>, <code>--network</code>, <code>--hardware</code>, <code>--packages</code>) accept the same flags.</li>
 <li><strong>No remote push/enrollment mechanism.</strong> Machines pull updates on their own schedule (timer or user-triggered); there's no server-initiated "deploy to these 200 machines now" push.</li>
 </ul>
-<p>If your organisation needs one of these, <a href="https://shani.dev#enterprise">contact the project</a> — enterprise/OEM engagement is exactly the context in which contributing this kind of tooling upstream is on the table.</p>
+<p>If your organisation needs one of these, <a href="https://shani.dev/enterprise/">contact the project</a> — enterprise/OEM engagement is exactly the context in which contributing this kind of tooling upstream is on the table.</p>
 <hr>
 <blockquote>⚠️ <strong>Not in the image:</strong> <code>mail</code> is not in the image. Commands below that use mail will not run as written.</blockquote>
 <h2 id="see-also">See Also</h2>

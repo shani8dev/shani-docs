@@ -9,7 +9,7 @@ updated: 2026-08-28
 
 Shani OS is designed for fleet-scale management. Every machine pulls from the same GPG-verified image. Updates are atomic and all-or-nothing. Rollback requires no reimaging. The fleet stays uniform because the OS is replaced wholesale on each update — never patched in place.
 
-Enterprise contact and OEM enquiries: [shani.dev — Enterprise & Vendors](https://shani.dev#enterprise).
+Enterprise contact and OEM enquiries: [shani.dev — Enterprise & Vendors](https://shani.dev/enterprise/).
 
 ## Why Immutability Solves Fleet Management
 
@@ -469,7 +469,7 @@ To keep this page honest about what exists versus what a larger enterprise deplo
 - **Machine-readable output is available for most modes**, not only `--verify`. `shani-health --verify --json` gives a structured pass/fail summary; every other mode (`--boot`, `--security`, `--storage-info`, `--network`, `--hardware`, `--packages`) accept the same flags.
 - **No remote push/enrollment mechanism.** Machines pull updates on their own schedule (timer or user-triggered); there's no server-initiated "deploy to these 200 machines now" push.
 
-If your organisation needs one of these, [contact the project](https://shani.dev#enterprise) — enterprise/OEM engagement is exactly the context in which contributing this kind of tooling upstream is on the table.
+If your organisation needs one of these, [contact the project](https://shani.dev/enterprise/) — enterprise/OEM engagement is exactly the context in which contributing this kind of tooling upstream is on the table.
 
 ---
 

@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; img-src 'self' https://shani.dev data:; connect-src 'self' https://api.github.com https://raw.githubusercontent.com">
+
+  <!-- ═══ SEO ══════════════════════════════════════════════════════════ -->
+<title>The Shani Shell Desktop — Shani OS Docs</title>
+  <meta name="description" id="meta-desc"     content="Shani Shell is the desktop of the Niri edition, the default edition of Shani OS. It is built on niri, which lays windows out side by side in a row you scro…">
+  <meta name="keywords"    id="meta-keywords" content="">
+  <meta name="author"      content="Shrinivas Kumbhar">
+  <meta name="robots"      content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+  <link rel="canonical"    id="canonical-url" href="https://docs.shani.dev/doc/system/shani-shell/">
+
+  <meta property="og:site_name" id="og-site-name" content="Shani OS Docs">
+  <meta property="og:title"     id="og-title"     content="The Shani Shell Desktop">
+  <meta property="og:description" id="og-desc"    content="Shani Shell is the desktop of the Niri edition, the default edition of Shani OS. It is built on niri, which lays windows out side by side in a row you scro…">
+  <meta property="og:type"      id="og-type"      content="article">
+  <meta property="og:url"       id="og-url"       content="https://docs.shani.dev/doc/system/shani-shell/">
+  <meta property="og:image"     id="og-image"     content="https://shani.dev/assets/images/gnome-screenshot.jpg">
+  <meta property="og:image:alt" id="og-image-alt" content="The Shani Shell Desktop">
+  <meta property="og:locale"    content="en_IN">
+
+  <meta name="twitter:card"        content="summary_large_image">
+  <meta name="twitter:site"        id="tw-site"  content="@shani8dev">
+  <meta name="twitter:title"       id="tw-title" content="The Shani Shell Desktop">
+  <meta name="twitter:description" id="tw-desc"  content="Shani Shell is the desktop of the Niri edition, the default edition of Shani OS. It is built on niri, which lays windows out side by side in a row you scro…">
+  <meta name="twitter:image"       id="tw-image" content="https://shani.dev/assets/images/gnome-screenshot.jpg">
+
+  <script type="application/ld+json" id="ld-doc">{"@context":"https://schema.org","@type":"TechArticle","headline":"The Shani Shell Desktop","description":"Shani Shell is the desktop of the Niri edition, the default edition of Shani OS. It is built on niri, which lays windows out side by side in a row you scro…","url":"https://docs.shani.dev/doc/system/shani-shell/","datePublished":"2026-12-31T00:00:00.000Z","dateModified":"2026-12-31T00:00:00.000Z","author":{"@type":"Person","name":"Shrinivas Kumbhar"},"publisher":{"@type":"Organization","name":"Shani OS Docs","logo":{"@type":"ImageObject","url":"https://shani.dev/assets/images/logo.svg"}},"image":"https://shani.dev/assets/images/gnome-screenshot.jpg","isPartOf":{"@type":"WebSite","name":"Shani OS Docs","url":"https://docs.shani.dev"}}</script>
+  <script type="application/ld+json" id="ld-breadcrumb">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Shani OS Docs","item":"https://docs.shani.dev/"},{"@type":"ListItem","position":2,"name":"The Shani Shell Desktop","item":"https://docs.shani.dev/doc/system/shani-shell/"}]}</script>
+
+  <link rel="alternate" type="application/rss+xml" title="Shani OS Docs Feed" href="/feed.xml">
+
+  <!-- ═══ PERFORMANCE ════════════════════════════════════════════════ -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+  <link rel="dns-prefetch" href="https://cdn.jsdelivr.net">
+  <!-- FIX E: preconnect to GitHub Raw for faster doc fetches -->
+  <link rel="preconnect" href="https://raw.githubusercontent.com" crossorigin>
+  <link rel="dns-prefetch" href="https://raw.githubusercontent.com">
+
+  <!-- ═══ FAVICON / PWA ══════════════════════════════════════════════ -->
+  <link rel="icon" id="favicon" type="image/svg+xml" href="https://shani.dev/assets/images/logo.svg">
+  <link rel="manifest" href="/manifest.json">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="theme-color" id="pwa-theme-color" content="#161514">
+
+  <!-- ═══ Theme — applied before CSS to prevent flash ════════════════ -->
+  <script>
+    (function () {
+      try {
+        var pfx = (typeof CONFIG !== 'undefined' && CONFIG.STORAGE_PREFIX)
+                    ? CONFIG.STORAGE_PREFIX + '_'
+                    : 'shanidocs_';
+        var t = localStorage.getItem(pfx + 'theme') ||
+                (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    })();
+  </script>
+
+  <!-- ═══ STYLES ══════════════════════════════════════════════════════ -->
+  <link rel="stylesheet" href="/brand-shani.css">
+  <link rel="stylesheet" href="/style-docs.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" integrity="sha384-/o6I2CkkWC//PSjvWC/eYN7l3xM3tJm8ZzVkCOfp//W05QcE3mlGskpoHB6XqI+B" crossorigin="anonymous">
+
+  <!-- Prism.js syntax highlighting -->
+  <link rel="stylesheet" id="prism-theme"
+        href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" crossorigin="anonymous">
+
+  <!-- KaTeX math -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous" defer></script>
+
+  <!-- Markdown & sanitizer -->
+  <script src="https://cdn.jsdelivr.net/npm/marked@4.3.0/marked.min.js" integrity="sha384-QsSpx6a0USazT7nK7w8qXDgpSAPhFsb2XtpoLFQ5+X2yFN6hvCKnwEzN8M5FWaJb" crossorigin="anonymous" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/dompurify@3.0.6/dist/purify.min.js" integrity="sha384-cwS6YdhLI7XS60eoDiC+egV0qHp8zI+Cms46R0nbn8JrmoAzV9uFL60etMZhAnSu" crossorigin="anonymous" defer></script>
+
+  <!-- Prism language support -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha384-06z5D//U/xpvxZHuUz92xBvq3DqBBFi7Up53HRrbV7Jlv7Yvh/MZ7oenfUe9iCEt" crossorigin="anonymous" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-bash.min.js" integrity="sha384-9WmlN8ABpoFSSHvBGGjhvB3E/D8UkNB9HpLJjBQFC2VSQsM1odiQDv4NbEo+7l15" crossorigin="anonymous" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-yaml.min.js" integrity="sha384-AKAiycghK0jDCjD+aavMHzDkLzRR7Yzcwh3+xL/295cvyVMe+cxQfyQC8xxGGcI8" crossorigin="anonymous" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-json.min.js" integrity="sha384-RhrmFFMb0ZCHImjFMpR/UE3VEtIVTCtNrtKQqXCzqXZNJala02N3UbVhi+qzw3CY" crossorigin="anonymous" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-javascript.min.js" integrity="sha384-D44bgYYKvaiDh4cOGlj1dbSDpSctn2FSUj118HZGmZEShZcO2v//Q5vvhNy206pp" crossorigin="anonymous" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-typescript.min.js" integrity="sha384-PeOqKNW/piETaCg8rqKFy+Pm6KEk7e36/5YZE5XO/OaFdO+/Aw3O8qZ9qDPKVUgx" crossorigin="anonymous" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-python.min.js" integrity="sha384-WJdEkJKrbsqw0evQ4GB6mlsKe5cGTxBOw4KAEIa52ZLB7DDpliGkwdme/HMa5n1m" crossorigin="anonymous" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-css.min.js" integrity="sha384-0mV13Neu0xhJFylI+HV43C+XiR13bGSeL7D0/7e6hK7sJgvyvK6HVjeQwmvXTstY" crossorigin="anonymous" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-go.min.js" integrity="sha384-YxCco6ByOY5rJ3jD18514fa8w5so07zigIyV6tZa3CWSE5vYrbDSuFkZ5zOknnZ6" crossorigin="anonymous" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-markup.min.js" integrity="sha384-HkMr0bZB9kBW4iVtXn6nd35kO/L/dQtkkUBkL9swzTEDMdIe5ExJChVDSnC79aNA" crossorigin="anonymous" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-markup-templating.min.js" integrity="sha384-LMCbF6eKAywctm2tlnguxYpyYDf0/Z3ecx60ugk8J/pydfawrC24sn2gumP8MWBN" crossorigin="anonymous" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-java.min.js" integrity="sha384-DioAMZB4yk91W6LuFit5wJDh8c5Ov09f/MBvja94y0PodMqTpTZeBeejqpRUru7D" crossorigin="anonymous" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-properties.min.js" integrity="sha384-ERMA59XzNH+8QpVm1k3y1MH9gF5oU+zhioXiqJ9+PojFBbV0STwWy8H4x7e6Zexh" crossorigin="anonymous" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-hcl.min.js" integrity="sha384-0y5/QqNYmb5MZoz6vFxQrt5eW0QK+bSYT7E62/nolopV1eoc1hjZtTFWShRJmme9" crossorigin="anonymous" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-docker.min.js" integrity="sha384-44ggPevoK6FC5kDMdbbWoMCAFkSCwaRoXXtKMkslR2lf8Ra3OSzCRrFIyeK+TQBi" crossorigin="anonymous" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-nginx.min.js" integrity="sha384-OdjJsWuHX1UDLZwLom2vRDx/z4CJ3LJK1i9jqIT3OGyJ2y3n7bZ9XDW9jAjRu/W5" crossorigin="anonymous" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-sql.min.js" integrity="sha384-/MKWdycCDliku23mP5sYXbZNuXrzgmQO/jsVxwPFn99dVOaXRyKsqDjarqpueGAp" crossorigin="anonymous" defer></script>
+</head>
+<body>
+
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <noscript>
+    <!-- With scripting off, only script-docs.js ever adds .hidden to
+         #page-loader, and without it that fixed/inset:0/z-index:9999 box
+         covers the entire page - hiding the pre-rendered docs beneath it.
+         CSP allows inline styles, so hiding it here is what makes the
+         already-rendered content readable without JS.
+         Same bug and same fix as shani-blog's index.html; that copy also
+         resets visibility on the following siblings because its content
+         starts visibility:hidden. This site's does not, so it is not
+         needed here - keep the two in step if either loader changes. -->
+    <style>#page-loader { display: none !important; }</style>
+    <div style="text-align:center;padding:1.5rem 2rem;font-family:sans-serif">
+      <strong>JavaScript is off.</strong> The full text of every page is below
+      and the links between pages work, but the sidebar navigation, search and
+      in-page routing need scripting.
+    </div>
+  </noscript>
+
+  <!-- ── Page loader ──────────────────────────────────────────────── -->
+  <div id="page-loader" aria-hidden="true">
+    <div class="loader__logo">
+      <!-- FIX G: explicit width/height to reduce CLS -->
+      <img id="loader-logo-img" src="https://shani.dev/assets/images/logo.svg" alt="Shani OS Docs" width="48" height="48">
+    </div>
+    <div class="loader__track"><div class="loader__bar"></div></div>
+    <p class="loader__text">Loading wiki…</p>
+  </div>
+
+  <!-- ── Auspicious bar ───────────────────────────────────────────── -->
+  <div class="auspicious-bar" aria-label="Shani OS">
+    <a href="https://shani.dev" id="auspicious-link" aria-label="Visit Shani OS">॥ श्री ॥</a>
+  </div>
+
+  <!-- ── Top bar ──────────────────────────────────────────────────── -->
+  <header class="topbar" role="banner">
+    <!-- Mobile menu button -->
+    <button class="topbar__menu-btn btn-icon" id="menu-toggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="wiki-sidebar">
+      <i class="fa-solid fa-bars"></i>
+    </button>
+
+    <!-- Logo -->
+    <a href="/" class="topbar__logo" aria-label="Shani OS Docs home">
+      <!-- FIX G: explicit width/height to reduce CLS -->
+      <img src="" alt="Shani OS" id="logo-img" width="24" height="24">
+      <span class="topbar__logo-word logo__word">wiki</span>
+    </a>
+
+    <!-- Search -->
+    <div class="topbar__search-wrap" role="search">
+      <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+      <input
+        type="search"
+        id="wiki-search"
+        class="topbar__search"
+        placeholder="Search docs… (/ or Ctrl+K)"
+        aria-label="Search documentation"
+        autocomplete="off"
+        spellcheck="false">
+      <div id="search-results" class="search-results" hidden role="listbox" aria-label="Search results"></div>
+    </div>
+
+    <!-- Actions -->
+    <div class="topbar__actions">
+
+      <!-- Font size decrease -->
+      <button class="btn-icon" id="font-decrease" aria-label="Decrease font size" title="Decrease font size (A−)">
+        <i class="fa-solid fa-text-height" style="font-size:0.7rem"></i>
+      </button>
+
+      <!-- Font size increase -->
+      <button class="btn-icon" id="font-increase" aria-label="Increase font size" title="Increase font size (A+)">
+        <i class="fa-solid fa-text-height"></i>
+      </button>
+
+      <!-- Theme toggle -->
+      <button class="btn-icon" id="theme-btn" aria-label="Toggle light/dark theme">
+        <i class="fa-solid fa-moon" id="theme-icon"></i>
+      </button>
+
+      <!-- GitHub link -->
+      <a class="btn-icon"
+         href="https://github.com/shani8dev"
+         target="_blank" rel="noopener"
+         aria-label="View on GitHub">
+        <i class="fa-brands fa-github"></i>
+      </a>
+    </div>
+  </header>
+
+  <!-- Sidebar overlay (mobile) -->
+  <div id="sidebar-overlay" class="sidebar-overlay" aria-hidden="true"></div>
+
+  <!-- ── Sidebar navigation ────────────────────────────────────────── -->
+  <aside class="sidebar" id="wiki-sidebar" role="navigation" aria-label="Documentation navigation">
+    <div class="sidebar__header">
+      <div class="sidebar__section-label">Documentation</div>
+    </div>
+    <nav class="nav-tree" id="wiki-nav" aria-label="Pages"></nav>
+  </aside>
+
+  <!-- Reading progress bar -->
+  <div class="reading-progress" aria-hidden="true">
+    <div class="reading-progress__bar" id="reading-bar"></div>
+  </div>
+
+  <!-- ── Main content ──────────────────────────────────────────────── -->
+  <main class="content" id="main-content" tabindex="-1">
+
+    <!-- Doc content is injected here by the router -->
+    <div class="content__inner" id="doc-content" role="article">
+      <!--
+        Prerendered content below — real text for crawlers and no-JS
+        clients. script-docs.js overwrites this div with the fully
+        interactive render (TOC, copy buttons, Prism, KaTeX, view
+        counts, etc.) once it loads, so markup here only needs to be
+        semantically correct, not byte-identical to the client render.
+      -->
+      <div class="doc-header">
+        <h1 class="doc-title">The Shani Shell Desktop</h1>
+        <div class="doc-meta">
+          <span class="doc-meta__badge">Your System</span>
+          <span><i class="fa-regular fa-clock"></i> 2026-12-31</span>
+        </div>
+      </div>
+      <div class="prose"><p><strong>Shani Shell</strong> is the desktop of the Niri edition, the default edition of Shani OS. It is built on <a href="https://github.com/YaLTeR/niri">niri</a>, which lays windows out side by side in a row you scroll through, and <a href="https://quickshell.org">Quickshell</a>. The bar, the dock, the launcher, Settings, the lock screen and the everyday apps are all part of it.</p>
+<p>GNOME, KDE Plasma and COSMIC keep their own desktops; there, the system pages are in <a href="/doc/system/cassini/">Shani Cassini</a>.</p>
+<h2 id="find-anything">Find Anything</h2>
+<p>Press <code>Super</code>+<code>Space</code> and type. The launcher finds apps, files, settings, contacts, notes and calendar events, and does sums and conversions. <code>Super</code> is the Windows or Command key.</p>
+<ul>
+<li><strong>Settings</strong> has its own search box: type what you want to change, such as "proxy", "lid" or "wallpaper".</li>
+<li><strong>Help</strong>, one of the built-in apps, opens this guide on your desktop.</li>
+<li>Ask <strong>Chronoa</strong>, the assistant, in your own words with <code>Super</code>+<code>A</code>.</li>
+</ul>
+<h2 id="keys-worth-learning-first">Keys Worth Learning First</h2>
+<table><thead><tr><th>Keys</th><th>What it does</th></tr></thead><tbody><tr><td><code>Super</code>+<code>Space</code></td><td>The launcher</td></tr><tr><td><code>Super</code>+<code>O</code></td><td>Every workspace at once</td></tr><tr><td><code>Alt</code>+<code>Tab</code></td><td>Switch windows</td></tr><tr><td><code>Super</code>+<code>E</code></td><td>Files</td></tr><tr><td><code>Super</code>+<code>Enter</code></td><td>A terminal</td></tr><tr><td><code>Super</code>+<code>I</code></td><td>Settings</td></tr><tr><td><code>Super</code>+<code>,</code></td><td>The sidebar: quick settings and notifications</td></tr><tr><td><code>Super</code>+<code>V</code></td><td>Clipboard history</td></tr><tr><td><code>Super</code>+<code>Z</code></td><td>Arrange the window</td></tr><tr><td><code>Super</code>+<code>S</code></td><td>Lens: read or ask about part of the screen</td></tr><tr><td><code>Super</code>+<code>A</code></td><td>Chronoa</td></tr><tr><td><code>Super</code>+<code>L</code></td><td>Lock</td></tr><tr><td><code>Super</code>+<code>Shift</code>+<code>/</code></td><td>All the other shortcuts</td></tr></tbody></table>
+<p>Change any of them in <strong>Settings › Personal › Keyboard &amp; input</strong>.</p>
+<h2 id="where-things-are-in-settings">Where Things Are in Settings</h2>
+<table><thead><tr><th>You want to</th><th>Go to</th></tr></thead><tbody><tr><td>Change the wallpaper, colours, dock or bar</td><td>Settings › Personal › Personalisation</td></tr><tr><td>Arrange screens, or change their size</td><td>Settings › Personal › Displays</td></tr><tr><td>Join Wi-Fi, use a VPN</td><td>Settings › Connections › Network</td></tr><tr><td>Add a printer</td><td>Settings › Connections › Printers</td></tr><tr><td>Choose the default browser or mail app</td><td>Settings › Apps &amp; AI › Default apps</td></tr><tr><td>See who may use the camera or microphone</td><td>Settings › Privacy &amp; security › Privacy</td></tr><tr><td>Update, or go back a version</td><td>Settings › System › Updates</td></tr><tr><td>Free up space</td><td>Settings › System › Storage</td></tr></tbody></table>
+<p>The full list of system pages, beside their names in Shani Cassini, is on <a href="/doc/system/cassini/">Shani Cassini</a>.</p>
+<h2 id="built-in-apps">Built-in Apps</h2>
+<p>Open any of them from the launcher or with <code>shani app &lt;name&gt;</code>. They tile and float like any other window, appear in Alt+Tab, and can be pinned to the dock. Alongside everyday apps (Files, Text Editor, Calendar, Notes, Mail, Photos, Maps, Media Player and more), the shell includes:</p>
+<ul>
+<li><strong>Contacts</strong> — an address book whose vCard files are the same ones Shani Link reads on your phone; sync them with whatever you already use (vdirsyncer, Nextcloud, iCloud, Dropbox).</li>
+<li><strong>Disks</strong> — see every disk and its SMART health, and erase, format, encrypt, or write an install stick. Destructive actions ask twice and need administrator approval.</li>
+<li><strong>Models</strong> — download AI models that run on your machine (Ollama, llama.cpp), see what fits in your RAM, and connect cloud providers (OpenAI, Anthropic, Google Gemini, Groq, OpenRouter; Mistral via OpenRouter) with keys kept in Passwords and Keys.</li>
+<li><strong>Studio</strong> — describe an app and have Chronoa generate a QML app you can open, run, or delete.</li>
+<li><strong>Terminal</strong> — an SSH connection manager: saved hosts, keys, tunnels, snippets, and connection testing.</li>
+<li><strong>Backup</strong> — a timeline of snapshots to restore your home from, in whole or just the paths you pick.</li>
+<li><strong>Mail</strong> — an IMAP mail reader with folders, a message list, reading, and composing.</li>
+<li><strong>Feeds</strong> — an RSS/Atom reader with subscriptions, unread counts, and OPML import.</li>
+<li><strong>Firewall</strong> (in Settings) — firewalld zones, services, and ports, with rich rules for the zone you are using.</li>
+</ul>
+<h2 id="things-worth-knowing-you-can-do">Things Worth Knowing You Can Do</h2>
+<ul>
+<li><strong>Notes</strong> have checklists, attachments (an image on the clipboard becomes a file beside the note), and locked notes sealed with gpg. They live in <code>Documents/Notes</code> and can be mirrored to a mounted cloud folder (Nextcloud, Dropbox, a network drive).</li>
+<li><strong>Calendar</strong> has day and year views, time zones, invitations, and natural-language entry — type "lunch Friday at noon".</li>
+<li><strong>Text Editor</strong> has multiple cursors, column selection, snippets (type a trigger, press Tab), and TextMate grammars for syntax colouring.</li>
+<li><strong>Document Viewer</strong> annotates PDFs with seven tools — pen, highlight, line, arrow, box, blur, and text — and can merge, split, and export pages.</li>
+<li><strong>Clipboard</strong> has one-click transforms (plain text, UPPERCASE, lowercase, Title Case, trim) and optional encrypted history.</li>
+<li><strong>Screenshots</strong> can be pinned in a window above your work, captured as one tall scrolling image, and annotated natively.</li>
+<li><strong>Global menu</strong> — the focused app's menu bar appears in the top bar, macOS-style, read over D-Bus and AT-SPI.</li>
+<li><strong>Windows</strong> — hold the bar's maximize/zoom button for a layout palette, snap windows to screen edges, and see everything at once in the workspace map and ribbon. Hovering a dock tile or a file path shows a preview without opening it.</li>
+<li><strong>Setup</strong> — first-run setup offers to turn Chronoa on or leave it off.</li>
+<li><strong>Privacy</strong> — locked notes and clipboard history are encrypted at rest, and Passwords and Keys keeps passkey references (metadata, not the credentials themselves) alongside your GPG keys.</li>
+</ul>
+<h2 id="see-also">See Also</h2>
+<ul>
+<li><a href="https://shani.dev/shell/">Shani Shell tour</a> — the desktop in pictures and short films, and what it does not do yet</li>
+<li><a href="/doc/system/accessibility/">Accessibility</a> — screen reader, larger text, captions, the magnifier</li>
+<li><a href="/doc/updates/system/">System Updates</a> — updating and going back</li>
+<li><a href="/doc/networking/kdeconnect/">Your phone on the desktop</a> — calls, texts and files</li>
+<li><a href="https://github.com/shani8dev/shani-shell">Shani Shell repository</a> — the full feature list and the source</li>
+</ul></div>
+    </div>
+
+  </main>
+
+  <!-- ── Back to top ───────────────────────────────────────────────── -->
+  <button class="to-top" id="back-top" aria-label="Back to top">
+    <i class="fa-solid fa-arrow-up"></i>
+  </button>
+
+  <!-- ── Toast notification ────────────────────────────────────────── -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- ═══ SCRIPTS ══════════════════════════════════════════════════════ -->
+  <!-- Restore path forwarded by 404.html SPA redirect (/doc/<slug>) -->
+  <script>
+    (function () {
+      var qs = new URLSearchParams(location.search);
+      var p  = qs.get('p');
+      if (!p) return;
+      qs.delete('p');
+      var q = qs.get('q') || ''; qs.delete('q');
+      var h = qs.get('h') || ''; qs.delete('h');
+      var url = decodeURIComponent(p);
+      if (q) url += '?' + decodeURIComponent(q);
+      if (h) url += '#' + decodeURIComponent(h);
+      history.replaceState(null, '', url);
+    })();
+  </script>
+  <script src="/config-docs.js"></script>
+  <script src="/nav-docs.js"></script>
+  <script src="/doc-links.js"></script>
+  <script src="/script-docs.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('/sw.js').catch(function(e) { console.error('SW failed:', e); });
+    }
+  </script>
+</body>
+</html>

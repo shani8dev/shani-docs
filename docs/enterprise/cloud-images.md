@@ -124,7 +124,7 @@ The server profile is built for exactly this usage: headless, `systemd-networkd`
 
 - **Officially supported: AWS only.** The AMI pipeline is tested end-to-end, including the CI build workflow.
 - **Everything else: community/DIY.** The raw artifacts are public and verifiable precisely so this remains possible, but nobody has validated Azure, GCP, Proxmox, or bare-KVM builds against release QA.
-- Issues and improvements for other platforms are welcome upstream at the [shani-install-media](https://github.com/shani8dev/shani-install-media) repository. For organisation-scale needs, [contact the project](https://shani.dev#enterprise).
+- Issues and improvements for other platforms are welcome upstream at the [shani-install-media](https://github.com/shani8dev/shani-install-media) repository. For organisation-scale needs, [contact the project](https://shani.dev/enterprise/).
 
 ---
 

@@ -3,8 +3,8 @@
     "slug": "overview",
     "title": "Overview",
     "section": "Start Here",
-    "description": "Comprehensive guide to the immutable Linux OS with atomic updates. Welcome to the Shani OS technical documentation. This wiki provides comprehensive inform…",
-    "updated": "2026-11-22",
+    "description": "How to install Shani OS, use it, keep it healthy, and how it works underneath. Shani OS is an immutable Linux desktop built on Arch Linux. The OS core is p…",
+    "updated": "2026-12-31",
     "order": 10,
     "draft": false,
     "keywords": ""
@@ -14,7 +14,7 @@
     "title": "What is Shani OS?",
     "section": "Start Here",
     "description": "Shani OS is an immutable Linux distribution that brings enterprise DevOps practices to desktop computing. Built on Arch Linux with Btrfs filesystem, it pro…",
-    "updated": "2026-08-28",
+    "updated": "2026-12-31",
     "order": 20,
     "draft": false,
     "keywords": ""
@@ -306,6 +306,16 @@
     "description": "Homebrew is an optional, user-space package manager that installs software under /home/linuxbrew/. It is useful if you are familiar with macOS tooling, nee…",
     "updated": "2026-08-28",
     "order": 90,
+    "draft": false,
+    "keywords": ""
+  },
+  {
+    "slug": "system/shani-shell",
+    "title": "The Shani Shell Desktop",
+    "section": "Your System",
+    "description": "Shani Shell is the desktop of the Niri edition, the default edition of Shani OS. It is built on niri, which lays windows out side by side in a row you scro…",
+    "updated": "2026-12-31",
+    "order": 5,
     "draft": false,
     "keywords": ""
   },

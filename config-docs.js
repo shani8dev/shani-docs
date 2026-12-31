@@ -20,12 +20,12 @@ const CONFIG = {
   HOME_TASKS: [
     { title: 'Install Shani OS',            text: 'Download, USB stick, first sign-in',       icon: 'fa-solid fa-download',            slug: 'intro/getting-started' },
     { title: 'Update or roll back',         text: 'Install an update, or undo one',           icon: 'fa-solid fa-rotate',              slug: 'updates/system' },
+    { title: 'Learn the desktop',           text: 'Shani Shell: search, keys, settings',      icon: 'fa-solid fa-desktop',             slug: 'system/shani-shell' },
     { title: 'Fix a problem',               text: 'Boot, updates, sound, graphics, Wi-Fi',    icon: 'fa-solid fa-screwdriver-wrench',  slug: 'troubleshooting' },
     { title: 'Install apps',                text: 'Flathub, permissions, updates',            icon: 'fa-solid fa-box-open',            slug: 'software/flatpak' },
     { title: 'Move from Windows or macOS',  text: 'Where everything is now',                  icon: 'fa-solid fa-right-left',          slug: 'intro/switching-from-windows' },
     { title: 'Back up your files',          text: 'Snapshots and copies on another disk',     icon: 'fa-solid fa-hard-drive',          slug: 'system/backup' },
     { title: 'Connect your phone',          text: 'Files, notifications, calls',              icon: 'fa-solid fa-mobile-screen',       slug: 'networking/kdeconnect' },
-    { title: 'Play games',                  text: 'Steam, controllers, performance',          icon: 'fa-solid fa-gamepad',             slug: 'software/gaming' },
   ],
   SITE_KEYWORDS:    'Shani OS, immutable Linux, documentation, Arch Linux, Btrfs, Secure Boot',
   // ── Branding ─────────────────────────────────────────────────

@@ -1,5 +1,5 @@
 // sw.js — docs.shani.dev
-const SHELL_CACHE = 'shanidocs-822a981dcae1';
+const SHELL_CACHE = 'shanidocs-79ea6febbc40';
 const DOC_CACHE   = 'shanidocs-docs-v1';
 const SHELL = [
   '/',
