@@ -1,6 +1,7 @@
 ---
 title: Headscale (Self-Hosted Tailscale Alternative)
-section: Self-Hosting & Servers
+section: Self-Hosted Networking
+order: 90
 updated: 2026-08-28
 ---
 

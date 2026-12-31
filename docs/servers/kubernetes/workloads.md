@@ -1,6 +1,7 @@
 ---
 title: Kubernetes — Workload Patterns
-section: Self-Hosting & Servers
+section: Kubernetes & Clusters
+order: 20
 updated: 2026-08-28
 ---
 

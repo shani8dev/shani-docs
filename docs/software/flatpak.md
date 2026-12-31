@@ -1,6 +1,7 @@
 ---
 title: Flatpak
-section: Software & Apps
+section: Apps & Gaming
+order: 10
 updated: 2026-08-28
 ---
 

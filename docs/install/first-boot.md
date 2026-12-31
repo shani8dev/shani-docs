@@ -1,6 +1,7 @@
 ---
 title: First Boot
-section: Installation
+section: Install
+order: 40
 updated: 2026-12-31
 ---
 

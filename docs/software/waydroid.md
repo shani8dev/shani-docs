@@ -1,6 +1,7 @@
 ---
 title: Android (Waydroid)
-section: Software & Apps
+section: Apps & Gaming
+order: 40
 updated: 2026-08-28
 ---
 

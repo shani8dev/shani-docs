@@ -1,6 +1,7 @@
 ---
 title: NFS File Sharing
-section: Networking
+section: Network & Sharing
+order: 130
 updated: 2026-08-28
 ---
 

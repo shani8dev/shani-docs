@@ -1,6 +1,7 @@
 ---
 title: LXC and LXD
-section: Software & Apps
+section: Development & Containers
+order: 60
 updated: 2026-08-28
 ---
 

@@ -1,6 +1,7 @@
 ---
 title: Filesystem Structure
-section: Architecture
+section: How It Works
+order: 50
 updated: 2026-08-28
 ---
 

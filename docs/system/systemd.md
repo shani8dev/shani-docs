@@ -1,6 +1,7 @@
 ---
 title: Systemd
-section: System
+section: Your System
+order: 140
 updated: 2026-08-28
 ---
 

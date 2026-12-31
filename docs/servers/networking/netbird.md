@@ -1,6 +1,7 @@
 ---
 title: NetBird
-section: Self-Hosting & Servers
+section: Self-Hosted Networking
+order: 140
 updated: 2026-08-28
 ---
 

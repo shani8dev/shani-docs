@@ -1,6 +1,7 @@
 ---
-title: Networking — Troubleshooting
-section: Networking
+title: Network Troubleshooting
+section: Help
+order: 40
 updated: 2026-08-28
 ---
 

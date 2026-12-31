@@ -1,6 +1,7 @@
 ---
 title: Fail2ban (Brute-Force Protection)
-section: Networking
+section: Network Services
+order: 40
 updated: 2026-08-28
 ---
 

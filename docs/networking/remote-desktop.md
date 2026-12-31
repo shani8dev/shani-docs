@@ -1,6 +1,7 @@
 ---
 title: Remote Desktop
-section: Networking
+section: Network & Sharing
+order: 50
 updated: 2026-08-28
 ---
 

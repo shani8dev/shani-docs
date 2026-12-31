@@ -1,6 +1,7 @@
 ---
 title: Tailscale VPN
-section: Networking
+section: Network & Sharing
+order: 70
 updated: 2026-08-28
 ---
 

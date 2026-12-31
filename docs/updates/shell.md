@@ -1,6 +1,7 @@
 ---
 title: Shell & Environment
-section: Updates & Config
+section: Your System
+order: 120
 updated: 2026-09-24
 ---
 

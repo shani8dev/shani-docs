@@ -1,6 +1,7 @@
 ---
 title: Hardware
-section: System
+section: Your System
+order: 30
 updated: 2026-08-28
 ---
 

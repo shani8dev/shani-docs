@@ -1,6 +1,7 @@
 ---
 title: Hardware Authentication
-section: Security
+section: Security & Privacy
+order: 70
 updated: 2026-08-28
 ---
 

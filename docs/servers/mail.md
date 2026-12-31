@@ -1,6 +1,7 @@
 ---
 title: Mail Servers
-section: Self-Hosting & Servers
+section: Self-Hosted Apps
+order: 130
 updated: 2026-08-28
 ---
 

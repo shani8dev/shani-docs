@@ -1,6 +1,7 @@
 ---
 title: Bottles (Windows Compatibility)
-section: Software & Apps
+section: Apps & Gaming
+order: 30
 updated: 2026-08-28
 ---
 

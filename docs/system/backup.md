@@ -1,6 +1,7 @@
 ---
 title: Backup & Recovery
-section: System
+section: Updates & Recovery
+order: 20
 updated: 2026-08-28
 ---
 

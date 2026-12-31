@@ -1,6 +1,7 @@
 ---
 title: System Config
-section: Updates & Config
+section: Your System
+order: 110
 updated: 2026-08-28
 ---
 

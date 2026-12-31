@@ -1,6 +1,7 @@
 ---
 title: ZeroTier (Self-Hosted Controller)
-section: Self-Hosting & Servers
+section: Self-Hosted Networking
+order: 310
 updated: 2026-08-28
 ---
 

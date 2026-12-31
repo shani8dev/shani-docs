@@ -1,6 +1,7 @@
 ---
 title: Productivity — Wikis & Knowledge Bases
-section: Self-Hosting & Servers
+section: Self-Hosted Apps
+order: 80
 updated: 2026-08-28
 ---
 

@@ -1,6 +1,7 @@
 ---
 title: OpenStack & Private Cloud
-section: Self-Hosting & Servers
+section: Kubernetes & Clusters
+order: 110
 updated: 2026-08-28
 ---
 

@@ -1,6 +1,7 @@
 ---
 title: Fingerprint Login
-section: Security
+section: Security & Privacy
+order: 60
 updated: 2026-09-26
 ---
 

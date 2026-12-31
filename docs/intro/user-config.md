@@ -1,6 +1,7 @@
 ---
 title: User Configuration
-section: Introduction
+section: Install
+order: 50
 updated: 2026-08-28
 ---
 

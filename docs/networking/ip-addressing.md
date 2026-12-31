@@ -1,6 +1,7 @@
 ---
 title: IP Addressing & Routing
-section: Networking
+section: Networking Explained
+order: 20
 updated: 2026-08-28
 ---
 

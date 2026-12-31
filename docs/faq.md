@@ -1,6 +1,7 @@
 ---
 title: FAQ
-section: FAQ
+section: Help
+order: 20
 updated: 2026-11-22
 ---
 

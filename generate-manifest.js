@@ -21,6 +21,7 @@
  */
 
 const fs   = require('fs');
+const crypto = require('crypto');
 const path = require('path');
 
 // The one canonical link resolver, shared with the browser renderer in
@@ -385,7 +386,11 @@ function bumpServiceWorkerCache(baseName) {
     console.warn('⚠  sw.js SHELL_CACHE format unrecognized — not bumping');
     return;
   }
-  const stamp = new Date().toISOString().slice(0, 10).replace(/-/g, '');
+  // Named by what is in the files, not by the day: two deploys on one day
+  // shared a name, and a visitor between them kept the first one's scripts.
+  const hash = crypto.createHash('sha256');
+  for (const [, f] of sw.match(/const SHELL\s*=\s*\[([\s\S]*?)\]/)[1].matchAll(/'\/([^']+)'/g)) hash.update(fs.readFileSync(path.join(__dirname, f)));
+  const stamp = hash.digest('hex').slice(0, 12);
   sw = sw.replace(/^const SHELL_CACHE = '.*';$/m, `const SHELL_CACHE = '${baseName}-${stamp}';`);
   fs.writeFileSync(swPath, sw);
   console.log(`✓ sw.js SHELL_CACHE → ${baseName}-${stamp}`);
@@ -760,105 +765,52 @@ function extractNavSlugs(navPath) {
   return slugs;
 }
 
-// ── Generate nav-docs.js from docs/ (merge-preserving) ───────────
-// nav-docs.js used to be hand-maintained and could silently drift from
-// docs/. It is now REGENERATED on every build:
-//   • truth = docs/*.md frontmatter (title, section)
-//   • curated titles/icons/order from the previous file are preserved
-//   • phantoms (nav entries with no .md) are dropped
-//   • orphans (new .md files) are inserted into their frontmatter section
-function parseExistingNavTree(navPath) {
-  if (!fs.existsSync(navPath)) return { tree: [], sections: {} };
-  const src = fs.readFileSync(navPath, 'utf8');
-  try {
-    const fn = new Function(
-      'const CONFIG = {};\n' + src.replace(/^\s*CONFIG\.NAV_TREE\s*=/, 'CONFIG.NAV_TREE =') +
-      ';\nreturn CONFIG.NAV_TREE;'
-    );
-    const tree = fn() || [];
-    const sections = {};
-    const walk = nodes => {
-      for (const n of nodes || []) {
-        if (n.children) {
-          if (n.title && !sections[n.title]) {
-            sections[n.title] = { icon: n.icon || '', titles: {} };
-          }
-          for (const c of n.children) {
-            if (sections[n.title]) sections[n.title].titles[c.slug] = { title: c.title, icon: c.icon };
-          }
-        } else if (n.slug) {
-          // Top-level leaf page (e.g. Overview).
-          (sections.__top = sections.__top || { icon: n.icon || '', leaves: [], titles: {} });
-          if (!sections.__top.titles[n.slug]) sections.__top.titles[n.slug] = { title: n.title };
-        }
-      }
-    };
-    walk(tree);
-    return { tree, sections, topOrder: tree.map(n => ({ title: n.title, slug: n.slug, hasChildren: !!n.children })) };
-  } catch (e) {
-    console.warn(`⚠  Could not parse existing nav-docs.js (${e.message}) — regenerating from scratch`);
-    return { tree: [], sections: {}, topOrder: [] };
-  }
-}
+// ── Section order (nav-sections.json) ─────────────────────────────
+// The sections in reading order, each with its icon and one line of what is
+// in it. A page says which section it is in and where (`section`, `order` in
+// its front matter); a section missing from the file is an error under
+// --strict, so a typo cannot add a new group at the bottom of the menu.
+const NAV_SECTIONS = JSON.parse(fs.readFileSync(path.join(__dirname, 'nav-sections.json'), 'utf8'));
+const sectionRank = name => {
+  const i = NAV_SECTIONS.findIndex(s => s.title === name);
+  return i < 0 ? NAV_SECTIONS.length : i;
+};
+// Same order everywhere a list of pages is made: the menu, the prerendered
+// home page, llms.txt.
+const byNavOrder = (a, b) => sectionRank(a.section) - sectionRank(b.section)
+  || a.section.localeCompare(b.section) || a.order - b.order || a.title.localeCompare(b.title);
 
+// ── Generate nav-docs.js from docs/ and nav-sections.json ─────────
 function generateNavDocs(docList, navPath) {
-  const prev = parseExistingNavTree(navPath);
-  const secMeta = prev.sections || {};
-
-  // Group docs by frontmatter section (fallback: slug prefix).
   const grouped = new Map();      // section -> [{slug,title}]
-  for (const d of docList) {
-    if (!d.slug || d.draft) continue;
-    const section = d.section || d.slug.split('/')[0] || 'Reference';
-    if (!grouped.has(section)) grouped.set(section, []);
-    grouped.get(section).push({ slug: d.slug, title: d.title });
+  for (const d of docList.filter(d => d.slug && !d.draft).sort(byNavOrder)) {
+    if (!grouped.has(d.section)) grouped.set(d.section, []);
+    grouped.get(d.section).push(d);
   }
+  const unknown = [...grouped.keys()].filter(s => !NAV_SECTIONS.some(n => n.title === s));
+  for (const s of unknown) console.error(`✗ section "${s}" is not in nav-sections.json (${grouped.get(s).map(d => d.slug).join(', ')})`);
+  if (unknown.length && process.argv.includes('--strict')) process.exit(1);
 
-  // Values are emitted via JSON.stringify (not hand-rolled quoting) and
-  // keys are double-quoted, so the array body is valid JSON — the browser
-  // side (script-docs.js's extractNavTree) parses it with JSON.parse
-  // instead of `new Function`, since it may be parsing content fetched
-  // live from GitHub rather than this trusted local build script's own
-  // output. Trailing commas are still emitted here for readability/diff
-  // stability; the JSON.parse consumer strips them first.
+  // Values are emitted via JSON.stringify and keys are double-quoted, so the
+  // array body is valid JSON — script-docs.js's extractNavTree parses it with
+  // JSON.parse, since it may be reading a copy fetched from GitHub.
   let out = '// AUTO-GENERATED by generate-manifest.js — do not edit by hand.\n';
-  out += '// Titles/icons below are preserved from previous manual curation where\n';
-  out += "// they existed; additions/removals come from docs/*.md frontmatter.\n";
+  out += '// Sections, their order, icons and blurbs: nav-sections.json.\n';
+  out += '// Pages: `title`, `section` and `order` in docs/*.md front matter.\n';
   out += '// Array body is valid JSON (double-quoted keys/strings) — see extractNavTree\n';
   out += '// in script-docs.js, which JSON.parses this rather than evaluating it as JS.\n';
   out += 'CONFIG.NAV_TREE = [\n';
-
-  // Top-level standalone pages (previous tree order, only if still live).
-  const live = new Set(docList.filter(d => d.slug && !d.draft).map(d => d.slug));
-  const topLeaves = (secMeta.__top?.titles) || {};
-  for (const slug of Object.keys(topLeaves)) {
-    if (!live.has(slug)) continue;
-    const icon = secMeta.__top.icon || 'fa-solid fa-house';
-    out += `  { "title": ${JSON.stringify(topLeaves[slug].title)}, "icon": ${JSON.stringify(icon)}, "slug": ${JSON.stringify(slug)} },\n`;
-  }
-
-  // Sections: previous order first, then any newly discovered ones.
-  const prevOrder = prev.topOrder ? prev.topOrder.filter(t => t.hasChildren).map(t => t.title) : [];
-  const allSections = [
-    ...prevOrder.filter(s => grouped.has(s)),
-    ...[...grouped.keys()].filter(s => !prevOrder.includes(s)).sort(),
-  ];
-
-  for (const section of allSections) {
-    const meta = secMeta[section] || {};
-    const icon = meta.icon || 'fa-solid fa-folder';
-    out += `\n  {\n    "title": ${JSON.stringify(section)},\n    "icon": ${JSON.stringify(icon)},\n    "children": [\n`;
-    for (const d of grouped.get(section)) {
-      const kept = meta.titles?.[d.slug];
-      const title = kept?.title || d.title;
-      out += `      { "title": ${JSON.stringify(title)}, "slug": ${JSON.stringify(d.slug)} },\n`;
-    }
+  for (const [section, pages] of grouped) {
+    const meta = NAV_SECTIONS.find(s => s.title === section) || {};
+    out += `\n  {\n    "title": ${JSON.stringify(section)},\n    "icon": ${JSON.stringify(meta.icon || 'fa-solid fa-folder')},\n`;
+    if (meta.blurb) out += `    "blurb": ${JSON.stringify(meta.blurb)},\n`;
+    out += '    "children": [\n';
+    for (const d of pages) out += `      { "title": ${JSON.stringify(d.title)}, "slug": ${JSON.stringify(d.slug)} },\n`;
     out += '    ]\n  },\n';
   }
-
   out += '];\n';
   fs.writeFileSync(navPath, out);
-  console.log(`✓ nav-docs.js regenerated (${allSections.length} sections, ${live.size} pages)`);
+  console.log(`✓ nav-docs.js regenerated (${grouped.size} sections, ${docList.filter(d => !d.draft).length} pages)`);
 }
 
 
@@ -977,6 +929,8 @@ function build() {
     docs.push(doc);
     console.log(`  [doc] ${slug}`);
   }
+
+  docs.sort(byNavOrder);
 
   // ── Note drafts (still written to manifest for now — docs relies on
   // per-page `noindex`/sitemap filtering rather than dropping drafts
@@ -1185,10 +1139,6 @@ function generateLlmsFiles() {
 }
 
 // ── Service-worker cache busting ─────────────────────────────────
-  // Same rationale as the blog generator: without a bump, the cache-first
-  // SW serves stale script-docs.js/config-docs.js after every deploy.
-  bumpServiceWorkerCache('shanidocs');
-
   // ── AI discoverability ───────────────────────────────────────────
   generateLlmsFiles();
 
@@ -1284,6 +1234,10 @@ function generateLlmsFiles() {
   // ── Regenerate nav-docs.js from docs/ frontmatter ───────────────
   // Runs BEFORE the drift check so the check validates the fresh file.
   generateNavDocs(docs, NAV_PATH);
+
+  // Last: it reads the files written above. Without a new name the cache-first
+  // service worker serves the old scripts after a deploy.
+  bumpServiceWorkerCache('shanidocs');
 
   // ── Drift check ─────────────────────────────────────────────────
   const docSlugs = docs.map(d => d.slug);

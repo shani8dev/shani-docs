@@ -1,6 +1,7 @@
 ---
 title: Hysteria 2 (High-Loss Networks)
-section: Self-Hosting & Servers
+section: Self-Hosted Networking
+order: 100
 updated: 2026-08-28
 ---
 

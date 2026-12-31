@@ -1,6 +1,7 @@
 ---
 title: Gluetun (VPN Client Container)
-section: Self-Hosting & Servers
+section: Self-Hosted Networking
+order: 70
 updated: 2026-08-28
 ---
 

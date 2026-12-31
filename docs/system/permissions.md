@@ -1,6 +1,7 @@
 ---
-title: ch* Commands (chmod, chown, chattr, ACLs)
-section: System
+title: File Permissions & Attributes
+section: Your System
+order: 100
 updated: 2026-08-28
 ---
 

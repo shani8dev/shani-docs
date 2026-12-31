@@ -36,7 +36,7 @@ node generate-manifest.js           # rebuilds manifest, sitemap, stubs, nav-doc
 node generate-manifest.js --strict  # also fails on any nav/content drift
 ```
 
-The generator preserves hand-curated titles/icons in `nav-docs.js`; new files are appended to their section automatically. A drift check reports ORPHAN files (on disk but not in nav) and PHANTOM nav entries (in nav but no file).
+`nav-docs.js` is generated: sections come from `nav-sections.json`, and each page's `title`, `section` and `order` from its front matter. A drift check reports ORPHAN files (on disk but not in nav) and PHANTOM nav entries (in nav but no file).
 
 ## Local Preview
 

@@ -1,6 +1,7 @@
 ---
 title: Compliance & Benchmarks
-section: Enterprise
+section: Fleets & Enterprise
+order: 40
 updated: 2026-08-28
 ---
 

@@ -1,6 +1,7 @@
 ---
 title: Databases — PostgreSQL & MariaDB
-section: Self-Hosting & Servers
+section: Databases, DevOps & Monitoring
+order: 30
 updated: 2026-08-28
 ---
 

@@ -1,6 +1,7 @@
 ---
 title: gpsd (GPS Daemon)
-section: Networking
+section: Network Services
+order: 150
 updated: 2026-08-28
 ---
 

@@ -1,6 +1,7 @@
 ---
 title: Kerberos
-section: Networking
+section: Network Services
+order: 110
 updated: 2026-08-28
 ---
 

@@ -1,6 +1,7 @@
 ---
 title: Bluetooth
-section: Networking
+section: Network & Sharing
+order: 20
 updated: 2026-08-28
 ---
 

@@ -1,6 +1,7 @@
 ---
 title: Wi-Fi & Wireless Firmware
-section: Networking
+section: Network & Sharing
+order: 10
 updated: 2026-08-28
 ---
 

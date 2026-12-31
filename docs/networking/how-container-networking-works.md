@@ -1,6 +1,7 @@
 ---
 title: How Container Networking Works
-section: Networking
+section: Networking Explained
+order: 50
 updated: 2026-08-28
 ---
 

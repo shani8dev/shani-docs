@@ -1,6 +1,7 @@
 ---
 title: Pangolin
-section: Self-Hosting & Servers
+section: Self-Hosted Networking
+order: 200
 updated: 2026-08-28
 ---
 

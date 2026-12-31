@@ -1,6 +1,7 @@
 ---
 title: Xray / V2Ray — Protocol-Obfuscating Proxy
-section: Self-Hosting & Servers
+section: Self-Hosted Networking
+order: 300
 updated: 2026-08-28
 ---
 

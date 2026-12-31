@@ -3,35 +3,26 @@
   <channel>
     <title>Shani OS Docs</title>
     <link>https://docs.shani.dev/</link>
-    <description>Comprehensive technical documentation for Shani OS — the immutable Linux OS.</description>
+    <description>Install Shani OS, keep it up to date, undo a bad update, and find out how each part works.</description>
     <language>en-IN</language>
-    <lastBuildDate>Thu, 31 Dec 2026 09:21:15 GMT</lastBuildDate>
+    <lastBuildDate>Thu, 31 Dec 2026 10:15:01 GMT</lastBuildDate>
     <atom:link href="https://docs.shani.dev/feed.xml" rel="self" type="application/rss+xml"/>
-    <item>
-      <title>First Boot</title>
-      <link>https://docs.shani.dev/doc/install/first-boot/</link>
-      <guid isPermaLink="true">https://docs.shani.dev/doc/install/first-boot/</guid>
-      <description>Boot Splash Every desktop edition boots with the Shani OS splash (the shani-splash package, Plymouth theme shani-osk). It keeps the firmware's logo on scre…</description>
-      <pubDate>Thu, 31 Dec 2026 00:00:00 GMT</pubDate>
-      <category>Installation</category>
-      <author>Shrinivas Kumbhar</author>
-    </item>
     <item>
       <title>Getting Started</title>
       <link>https://docs.shani.dev/doc/intro/getting-started/</link>
       <guid isPermaLink="true">https://docs.shani.dev/doc/intro/getting-started/</guid>
       <description>A complete walkthrough: choose your edition, download and verify the ISO, install, and configure Shani OS for daily use. Choosing Your Edition Three editio…</description>
       <pubDate>Thu, 31 Dec 2026 00:00:00 GMT</pubDate>
-      <category>Introduction</category>
+      <category>Start Here</category>
       <author>Shrinivas Kumbhar</author>
     </item>
     <item>
-      <title>Shani Cassini (System Manager)</title>
-      <link>https://docs.shani.dev/doc/system/cassini/</link>
-      <guid isPermaLink="true">https://docs.shani.dev/doc/system/cassini/</guid>
-      <description>Shani Cassini is the Shani OS system manager — named after the spacecraft that orbited and watched over Saturn. It is part of the GNOME, KDE Plasma and COS…</description>
+      <title>First Boot</title>
+      <link>https://docs.shani.dev/doc/install/first-boot/</link>
+      <guid isPermaLink="true">https://docs.shani.dev/doc/install/first-boot/</guid>
+      <description>Boot Splash Every desktop edition boots with the Shani OS splash (the shani-splash package, Plymouth theme shani-osk). It keeps the firmware's logo on scre…</description>
       <pubDate>Thu, 31 Dec 2026 00:00:00 GMT</pubDate>
-      <category>System</category>
+      <category>Install</category>
       <author>Shrinivas Kumbhar</author>
     </item>
     <item>
@@ -40,7 +31,16 @@
       <guid isPermaLink="true">https://docs.shani.dev/doc/updates/system/</guid>
       <description>Shani OS updates are atomic — the running system is never modified. Updates are written to the inactive slot, verified, and activated on the next reboot. T…</description>
       <pubDate>Thu, 31 Dec 2026 00:00:00 GMT</pubDate>
-      <category>Updates &amp; Config</category>
+      <category>Updates &amp; Recovery</category>
+      <author>Shrinivas Kumbhar</author>
+    </item>
+    <item>
+      <title>Shani Cassini (System Manager)</title>
+      <link>https://docs.shani.dev/doc/system/cassini/</link>
+      <guid isPermaLink="true">https://docs.shani.dev/doc/system/cassini/</guid>
+      <description>Shani Cassini is the Shani OS system manager — named after the spacecraft that orbited and watched over Saturn. It is part of the GNOME, KDE Plasma and COS…</description>
+      <pubDate>Thu, 31 Dec 2026 00:00:00 GMT</pubDate>
+      <category>Your System</category>
       <author>Shrinivas Kumbhar</author>
     </item>
     <item>
@@ -49,16 +49,7 @@
       <guid isPermaLink="true">https://docs.shani.dev/doc/arch/dracut-module/</guid>
       <description>Shani OS ships a custom dracut module (99shanios) that adds three hooks to the initramfs. These hooks implement the two features that require early-boot ac…</description>
       <pubDate>Thu, 03 Dec 2026 00:00:00 GMT</pubDate>
-      <category>Architecture</category>
-      <author>Shrinivas Kumbhar</author>
-    </item>
-    <item>
-      <title>FAQ</title>
-      <link>https://docs.shani.dev/doc/faq/</link>
-      <guid isPermaLink="true">https://docs.shani.dev/doc/faq/</guid>
-      <description>Answers to the most common questions about Shani OS — software installation, updates, hardware, security, and the immutable architecture in plain terms. In…</description>
-      <pubDate>Sun, 22 Nov 2026 00:00:00 GMT</pubDate>
-      <category>FAQ</category>
+      <category>How It Works</category>
       <author>Shrinivas Kumbhar</author>
     </item>
     <item>
@@ -67,7 +58,7 @@
       <guid isPermaLink="true">https://docs.shani.dev/doc/overview/</guid>
       <description>Comprehensive guide to the immutable Linux OS with atomic updates. Welcome to the Shani OS technical documentation. This wiki provides comprehensive inform…</description>
       <pubDate>Sun, 22 Nov 2026 00:00:00 GMT</pubDate>
-      <category>Overview</category>
+      <category>Start Here</category>
       <author>Shrinivas Kumbhar</author>
     </item>
     <item>
@@ -76,7 +67,16 @@
       <guid isPermaLink="true">https://docs.shani.dev/doc/troubleshooting/</guid>
       <description>The most important thing to know about troubleshooting Shani OS is that the worst case is almost always &quot;rollback and reboot.&quot; The architecture is built to…</description>
       <pubDate>Sun, 22 Nov 2026 00:00:00 GMT</pubDate>
-      <category>Troubleshooting</category>
+      <category>Help</category>
+      <author>Shrinivas Kumbhar</author>
+    </item>
+    <item>
+      <title>FAQ</title>
+      <link>https://docs.shani.dev/doc/faq/</link>
+      <guid isPermaLink="true">https://docs.shani.dev/doc/faq/</guid>
+      <description>Answers to the most common questions about Shani OS — software installation, updates, hardware, security, and the immutable architecture in plain terms. In…</description>
+      <pubDate>Sun, 22 Nov 2026 00:00:00 GMT</pubDate>
+      <category>Help</category>
       <author>Shrinivas Kumbhar</author>
     </item>
     <item>
@@ -85,7 +85,7 @@
       <guid isPermaLink="true">https://docs.shani.dev/doc/networking/nut/</guid>
       <description>NUT monitors uninterruptible power supplies, power distribution units, automatic transfer switches and solar controllers, and triggers a graceful system sh…</description>
       <pubDate>Sat, 10 Oct 2026 00:00:00 GMT</pubDate>
-      <category>Networking</category>
+      <category>Network Services</category>
       <author>Shrinivas Kumbhar</author>
     </item>
     <item>
@@ -94,7 +94,7 @@
       <guid isPermaLink="true">https://docs.shani.dev/doc/security/fingerprint-login/</guid>
       <description>Shani OS installs fprintd and libfprint on every edition through the shani-peripherals package, and fprintd is enabled at boot, so supported readers are de…</description>
       <pubDate>Sat, 26 Sep 2026 00:00:00 GMT</pubDate>
-      <category>Security</category>
+      <category>Security &amp; Privacy</category>
       <author>Shrinivas Kumbhar</author>
     </item>
     <item>
@@ -103,7 +103,7 @@
       <guid isPermaLink="true">https://docs.shani.dev/doc/security/tpm2/</guid>
       <description>TPM2 enrollment seals your LUKS2 disk encryption key into your machine's Trusted Platform Module. Once enrolled, the disk unlocks automatically at boot — n…</description>
       <pubDate>Fri, 25 Sep 2026 00:00:00 GMT</pubDate>
-      <category>Security</category>
+      <category>Security &amp; Privacy</category>
       <author>Shrinivas Kumbhar</author>
     </item>
     <item>
@@ -112,7 +112,7 @@
       <guid isPermaLink="true">https://docs.shani.dev/doc/updates/shell/</guid>
       <description>Shani OS ships a fully configured terminal environment: Zsh as the default shell, with Bash and Fish configured the same way, a Starship prompt, fuzzy hist…</description>
       <pubDate>Thu, 24 Sep 2026 00:00:00 GMT</pubDate>
-      <category>Updates &amp; Config</category>
+      <category>Your System</category>
       <author>Shrinivas Kumbhar</author>
     </item>
     <item>
@@ -121,7 +121,7 @@
       <guid isPermaLink="true">https://docs.shani.dev/doc/software/shani-platform-api/</guid>
       <description>platform.shani.dev is the unified backend for the Shani OS commercial planes: fleet management, billing, licensing, notifications, and the org-scoped fleet…</description>
       <pubDate>Fri, 18 Sep 2026 00:00:00 GMT</pubDate>
-      <category>Software &amp; Apps</category>
+      <category>Development &amp; Containers</category>
       <author>Shrinivas Kumbhar</author>
     </item>
     <item>
@@ -130,16 +130,7 @@
       <guid isPermaLink="true">https://docs.shani.dev/doc/software/ai-development/</guid>
       <description>Shani OS supports every major style of AI-assisted coding: cloud assistants (GitHub Copilot, Anthropic, OpenAI-backed tools), editor extensions (Continue, …</description>
       <pubDate>Sun, 30 Aug 2026 00:00:00 GMT</pubDate>
-      <category>Software &amp; Apps</category>
-      <author>Shrinivas Kumbhar</author>
-    </item>
-    <item>
-      <title>AI &amp; LLMs</title>
-      <link>https://docs.shani.dev/doc/servers/ai-llms/</link>
-      <guid isPermaLink="true">https://docs.shani.dev/doc/servers/ai-llms/</guid>
-      <description>Run large language models, vision pipelines, image generation, speech-to-text, and AI coding assistants entirely on your own hardware. No API keys. No usag…</description>
-      <pubDate>Sat, 29 Aug 2026 00:00:00 GMT</pubDate>
-      <category>Self-Hosting &amp; Servers</category>
+      <category>Development &amp; Containers</category>
       <author>Shrinivas Kumbhar</author>
     </item>
     <item>
@@ -148,196 +139,16 @@
       <guid isPermaLink="true">https://docs.shani.dev/doc/software/gpu-containers/</guid>
       <description>Shani OS is an immutable OS built for reproducibility. GPU drivers are pre-installed and OS-managed, while heavy user-space stacks (CUDA, ROCm, OpenMPI, NC…</description>
       <pubDate>Sat, 29 Aug 2026 00:00:00 GMT</pubDate>
-      <category>Software &amp; Apps</category>
+      <category>Development &amp; Containers</category>
       <author>Shrinivas Kumbhar</author>
     </item>
     <item>
-      <title>Boot Process</title>
-      <link>https://docs.shani.dev/doc/arch/boot/</link>
-      <guid isPermaLink="true">https://docs.shani.dev/doc/arch/boot/</guid>
-      <description>Shani OS uses a fully measured, signed boot chain built on systemd-boot, dracut-generated Unified Kernel Images (UKIs), and optionally TPM2 + Secure Boot v…</description>
-      <pubDate>Fri, 28 Aug 2026 00:00:00 GMT</pubDate>
-      <category>Architecture</category>
-      <author>Shrinivas Kumbhar</author>
-    </item>
-    <item>
-      <title>Btrfs Deep Dive</title>
-      <link>https://docs.shani.dev/doc/arch/btrfs/</link>
-      <guid isPermaLink="true">https://docs.shani.dev/doc/arch/btrfs/</guid>
-      <description>Shani OS leverages advanced Btrfs features for immutability, efficiency, and data integrity. Copy-on-Write (CoW) Btrfs CoW minimises storage duplication: S…</description>
-      <pubDate>Fri, 28 Aug 2026 00:00:00 GMT</pubDate>
-      <category>Architecture</category>
-      <author>Shrinivas Kumbhar</author>
-    </item>
-    <item>
-      <title>Build Pipeline</title>
-      <link>https://docs.shani.dev/doc/arch/build-pipeline/</link>
-      <guid isPermaLink="true">https://docs.shani.dev/doc/arch/build-pipeline/</guid>
-      <description>Shani OS images are produced by a multi-stage build pipeline that takes a package list, an overlay filesystem, and a profile-specific customization script,…</description>
-      <pubDate>Fri, 28 Aug 2026 00:00:00 GMT</pubDate>
-      <category>Architecture</category>
-      <author>Shrinivas Kumbhar</author>
-    </item>
-    <item>
-      <title>Filesystem Structure</title>
-      <link>https://docs.shani.dev/doc/arch/filesystem/</link>
-      <guid isPermaLink="true">https://docs.shani.dev/doc/arch/filesystem/</guid>
-      <description>Shani OS uses Btrfs with a sophisticated subvolume layout housed in a single Btrfs partition (plus a 1 GB FAT32 ESP). The design separates the immutable OS…</description>
-      <pubDate>Fri, 28 Aug 2026 00:00:00 GMT</pubDate>
-      <category>Architecture</category>
-      <author>Shrinivas Kumbhar</author>
-    </item>
-    <item>
-      <title>Overlay Filesystem</title>
-      <link>https://docs.shani.dev/doc/arch/overlay/</link>
-      <guid isPermaLink="true">https://docs.shani.dev/doc/arch/overlay/</guid>
-      <description>Shani OS uses Linux OverlayFS to present a fully writable /etc on top of a read-only root filesystem. This is what makes the immutable OS feel transparent …</description>
-      <pubDate>Fri, 28 Aug 2026 00:00:00 GMT</pubDate>
-      <category>Architecture</category>
-      <author>Shrinivas Kumbhar</author>
-    </item>
-    <item>
-      <title>Atomic Updates</title>
-      <link>https://docs.shani.dev/doc/concepts/atomic-updates/</link>
-      <guid isPermaLink="true">https://docs.shani.dev/doc/concepts/atomic-updates/</guid>
-      <description>Shani OS uses an intelligent multi-layered update system with automatic checking, user notifications, and the shani-deploy tool for atomic system updates. …</description>
-      <pubDate>Fri, 28 Aug 2026 00:00:00 GMT</pubDate>
-      <category>Concepts</category>
-      <author>Shrinivas Kumbhar</author>
-    </item>
-    <item>
-      <title>Blue-Green Deployment</title>
-      <link>https://docs.shani.dev/doc/concepts/blue-green/</link>
-      <guid isPermaLink="true">https://docs.shani.dev/doc/concepts/blue-green/</guid>
-      <description>Shani OS implements blue-green deployment using Btrfs subvolumes — a strategy adapted from DevOps for desktop Linux. How It Works 1. System maintains @blue…</description>
-      <pubDate>Fri, 28 Aug 2026 00:00:00 GMT</pubDate>
-      <category>Concepts</category>
-      <author>Shrinivas Kumbhar</author>
-    </item>
-    <item>
-      <title>Immutability</title>
-      <link>https://docs.shani.dev/doc/concepts/immutability/</link>
-      <guid isPermaLink="true">https://docs.shani.dev/doc/concepts/immutability/</guid>
-      <description>Shani OS's immutability fundamentally changes how you interact with the system. Understanding this concept is key to using Shani OS effectively. What &quot;Immu…</description>
-      <pubDate>Fri, 28 Aug 2026 00:00:00 GMT</pubDate>
-      <category>Concepts</category>
-      <author>Shrinivas Kumbhar</author>
-    </item>
-    <item>
-      <title>Persistence Strategy</title>
-      <link>https://docs.shani.dev/doc/concepts/persistence/</link>
-      <guid isPermaLink="true">https://docs.shani.dev/doc/concepts/persistence/</guid>
-      <description>Shani OS selectively persists data across immutable system updates through bind mounts and dedicated Btrfs subvolumes. Three Categories ❌ Replaced on Updat…</description>
-      <pubDate>Fri, 28 Aug 2026 00:00:00 GMT</pubDate>
-      <category>Concepts</category>
-      <author>Shrinivas Kumbhar</author>
-    </item>
-    <item>
-      <title>Cloud Images Beyond AWS</title>
-      <link>https://docs.shani.dev/doc/enterprise/cloud-images/</link>
-      <guid isPermaLink="true">https://docs.shani.dev/doc/enterprise/cloud-images/</guid>
-      <description>What exists today for non-AWS targets, what you can build yourself, and how far official support extends. Current Reality There are two distribution paths:…</description>
-      <pubDate>Fri, 28 Aug 2026 00:00:00 GMT</pubDate>
-      <category>Enterprise</category>
-      <author>Shrinivas Kumbhar</author>
-    </item>
-    <item>
-      <title>Compliance &amp; Benchmarks</title>
-      <link>https://docs.shani.dev/doc/enterprise/compliance/</link>
-      <guid isPermaLink="true">https://docs.shani.dev/doc/enterprise/compliance/</guid>
-      <description>How Shani OS maps to common audit frameworks, what is satisfied by construction versus what remains an administrative action, and how to generate evidence …</description>
-      <pubDate>Fri, 28 Aug 2026 00:00:00 GMT</pubDate>
-      <category>Enterprise</category>
-      <author>Shrinivas Kumbhar</author>
-    </item>
-    <item>
-      <title>Fleet Monitoring Runbook</title>
-      <link>https://docs.shani.dev/doc/enterprise/fleet-monitoring/</link>
-      <guid isPermaLink="true">https://docs.shani.dev/doc/enterprise/fleet-monitoring/</guid>
-      <description>Shani OS ships no fleet dashboard by design — no central console, no MDM server, no agent phoning home. Observability is composed from standard pieces you …</description>
-      <pubDate>Fri, 28 Aug 2026 00:00:00 GMT</pubDate>
-      <category>Enterprise</category>
-      <author>Shrinivas Kumbhar</author>
-    </item>
-    <item>
-      <title>OEM &amp; Fleet Deployment</title>
-      <link>https://docs.shani.dev/doc/enterprise/fleet/</link>
-      <guid isPermaLink="true">https://docs.shani.dev/doc/enterprise/fleet/</guid>
-      <description>Shani OS is designed for fleet-scale management. Every machine pulls from the same GPG-verified image. Updates are atomic and all-or-nothing. Rollback requ…</description>
-      <pubDate>Fri, 28 Aug 2026 00:00:00 GMT</pubDate>
-      <category>Enterprise</category>
-      <author>Shrinivas Kumbhar</author>
-    </item>
-    <item>
-      <title>Pre-Installation Setup</title>
-      <link>https://docs.shani.dev/doc/install/pre-install/</link>
-      <guid isPermaLink="true">https://docs.shani.dev/doc/install/pre-install/</guid>
-      <description>BIOS/UEFI Configuration Configure your firmware before installation (typically accessed via F2, F10, Del, or Esc during startup): 1. Enable UEFI Boot — Dis…</description>
-      <pubDate>Fri, 28 Aug 2026 00:00:00 GMT</pubDate>
-      <category>Installation</category>
-      <author>Shrinivas Kumbhar</author>
-    </item>
-    <item>
-      <title>System Requirements</title>
-      <link>https://docs.shani.dev/doc/install/requirements/</link>
-      <guid isPermaLink="true">https://docs.shani.dev/doc/install/requirements/</guid>
-      <description>Hardware Requirements | Component | Minimum | Recommended | |-----------|---------|-------------| | Processor | x8664 dual-core with VT-x/AMD-V | x8664 qua…</description>
-      <pubDate>Fri, 28 Aug 2026 00:00:00 GMT</pubDate>
-      <category>Installation</category>
-      <author>Shrinivas Kumbhar</author>
-    </item>
-    <item>
-      <title>Installation Steps</title>
-      <link>https://docs.shani.dev/doc/install/steps/</link>
-      <guid isPermaLink="true">https://docs.shani.dev/doc/install/steps/</guid>
-      <description>Installation takes approximately 10–15 minutes. Step-by-Step 1. Boot from USB — Press F12, F2, or Del during startup. Select your USB drive from the boot m…</description>
-      <pubDate>Fri, 28 Aug 2026 00:00:00 GMT</pubDate>
-      <category>Installation</category>
-      <author>Shrinivas Kumbhar</author>
-    </item>
-    <item>
-      <title>How Shani OS Compares</title>
-      <link>https://docs.shani.dev/doc/intro/comparison/</link>
-      <guid isPermaLink="true">https://docs.shani.dev/doc/intro/comparison/</guid>
-      <description>Immutable, atomic-update Linux distributions share one idea: the running system is never modified in place. Updates land as a complete, verified image; rol…</description>
-      <pubDate>Fri, 28 Aug 2026 00:00:00 GMT</pubDate>
-      <category>Introduction</category>
-      <author>Shrinivas Kumbhar</author>
-    </item>
-    <item>
-      <title>Migrating from Traditional Linux</title>
-      <link>https://docs.shani.dev/doc/intro/migrating/</link>
-      <guid isPermaLink="true">https://docs.shani.dev/doc/intro/migrating/</guid>
-      <description>If you're coming from Ubuntu, Fedora, Arch, or any mutable Linux distro, the main adjustment is how you install software and make system-level changes. Eve…</description>
-      <pubDate>Fri, 28 Aug 2026 00:00:00 GMT</pubDate>
-      <category>Introduction</category>
-      <author>Shrinivas Kumbhar</author>
-    </item>
-    <item>
-      <title>System Optimizations</title>
-      <link>https://docs.shani.dev/doc/intro/optimizations/</link>
-      <guid isPermaLink="true">https://docs.shani.dev/doc/intro/optimizations/</guid>
-      <description>Shani OS includes extensive performance, gaming, and reliability optimizations out of the box, eliminating the need for manual tweaking. These enterprise-g…</description>
-      <pubDate>Fri, 28 Aug 2026 00:00:00 GMT</pubDate>
-      <category>Introduction</category>
-      <author>Shrinivas Kumbhar</author>
-    </item>
-    <item>
-      <title>Switching from Windows &amp; macOS</title>
-      <link>https://docs.shani.dev/doc/intro/switching-from-windows/</link>
-      <guid isPermaLink="true">https://docs.shani.dev/doc/intro/switching-from-windows/</guid>
-      <description>This guide is for anyone leaving Windows or macOS for Shani OS — whether you are migrating one laptop, setting up a family machine, or moving because your …</description>
-      <pubDate>Fri, 28 Aug 2026 00:00:00 GMT</pubDate>
-      <category>Introduction</category>
-      <author>Shrinivas Kumbhar</author>
-    </item>
-    <item>
-      <title>User Configuration</title>
-      <link>https://docs.shani.dev/doc/intro/user-config/</link>
-      <guid isPermaLink="true">https://docs.shani.dev/doc/intro/user-config/</guid>
-      <description>The primary user is automatically configured with appropriate permissions during installation. Shani OS also watches for newly created users: the shani-use…</description>
-      <pubDate>Fri, 28 Aug 2026 00:00:00 GMT</pubDate>
-      <category>Introduction</category>
+      <title>AI &amp; LLMs</title>
+      <link>https://docs.shani.dev/doc/servers/ai-llms/</link>
+      <guid isPermaLink="true">https://docs.shani.dev/doc/servers/ai-llms/</guid>
+      <description>Run large language models, vision pipelines, image generation, speech-to-text, and AI coding assistants entirely on your own hardware. No API keys. No usag…</description>
+      <pubDate>Sat, 29 Aug 2026 00:00:00 GMT</pubDate>
+      <category>Self-Hosted Apps</category>
       <author>Shrinivas Kumbhar</author>
     </item>
     <item>
@@ -346,7 +157,7 @@
       <guid isPermaLink="true">https://docs.shani.dev/doc/intro/what-is-shanios/</guid>
       <description>Shani OS is an immutable Linux distribution that brings enterprise DevOps practices to desktop computing. Built on Arch Linux with Btrfs filesystem, it pro…</description>
       <pubDate>Fri, 28 Aug 2026 00:00:00 GMT</pubDate>
-      <category>Introduction</category>
+      <category>Start Here</category>
       <author>Shrinivas Kumbhar</author>
     </item>
     <item>
@@ -355,16 +166,205 @@
       <guid isPermaLink="true">https://docs.shani.dev/doc/intro/whats-included/</guid>
       <description>Shani OS comes fully equipped with a comprehensive software stack, carefully curated for desktop computing, development, gaming, and professional workloads…</description>
       <pubDate>Fri, 28 Aug 2026 00:00:00 GMT</pubDate>
-      <category>Introduction</category>
+      <category>Start Here</category>
       <author>Shrinivas Kumbhar</author>
     </item>
     <item>
-      <title>Apache HTTP Server</title>
-      <link>https://docs.shani.dev/doc/networking/apache/</link>
-      <guid isPermaLink="true">https://docs.shani.dev/doc/networking/apache/</guid>
-      <description>Apache is a full-featured, battle-tested web server. On Shani OS, Caddy is the recommended reverse proxy for self-hosted services due to its automatic HTTP…</description>
+      <title>Switching from Windows &amp; macOS</title>
+      <link>https://docs.shani.dev/doc/intro/switching-from-windows/</link>
+      <guid isPermaLink="true">https://docs.shani.dev/doc/intro/switching-from-windows/</guid>
+      <description>This guide is for anyone leaving Windows or macOS for Shani OS — whether you are migrating one laptop, setting up a family machine, or moving because your …</description>
       <pubDate>Fri, 28 Aug 2026 00:00:00 GMT</pubDate>
-      <category>Networking</category>
+      <category>Start Here</category>
+      <author>Shrinivas Kumbhar</author>
+    </item>
+    <item>
+      <title>Migrating from Traditional Linux</title>
+      <link>https://docs.shani.dev/doc/intro/migrating/</link>
+      <guid isPermaLink="true">https://docs.shani.dev/doc/intro/migrating/</guid>
+      <description>If you're coming from Ubuntu, Fedora, Arch, or any mutable Linux distro, the main adjustment is how you install software and make system-level changes. Eve…</description>
+      <pubDate>Fri, 28 Aug 2026 00:00:00 GMT</pubDate>
+      <category>Start Here</category>
+      <author>Shrinivas Kumbhar</author>
+    </item>
+    <item>
+      <title>How Shani OS Compares</title>
+      <link>https://docs.shani.dev/doc/intro/comparison/</link>
+      <guid isPermaLink="true">https://docs.shani.dev/doc/intro/comparison/</guid>
+      <description>Immutable, atomic-update Linux distributions share one idea: the running system is never modified in place. Updates land as a complete, verified image; rol…</description>
+      <pubDate>Fri, 28 Aug 2026 00:00:00 GMT</pubDate>
+      <category>Start Here</category>
+      <author>Shrinivas Kumbhar</author>
+    </item>
+    <item>
+      <title>System Requirements</title>
+      <link>https://docs.shani.dev/doc/install/requirements/</link>
+      <guid isPermaLink="true">https://docs.shani.dev/doc/install/requirements/</guid>
+      <description>Hardware Requirements | Component | Minimum | Recommended | |-----------|---------|-------------| | Processor | x8664 dual-core with VT-x/AMD-V | x8664 qua…</description>
+      <pubDate>Fri, 28 Aug 2026 00:00:00 GMT</pubDate>
+      <category>Install</category>
+      <author>Shrinivas Kumbhar</author>
+    </item>
+    <item>
+      <title>Pre-Installation Setup</title>
+      <link>https://docs.shani.dev/doc/install/pre-install/</link>
+      <guid isPermaLink="true">https://docs.shani.dev/doc/install/pre-install/</guid>
+      <description>BIOS/UEFI Configuration Configure your firmware before installation (typically accessed via F2, F10, Del, or Esc during startup): 1. Enable UEFI Boot — Dis…</description>
+      <pubDate>Fri, 28 Aug 2026 00:00:00 GMT</pubDate>
+      <category>Install</category>
+      <author>Shrinivas Kumbhar</author>
+    </item>
+    <item>
+      <title>Installation Steps</title>
+      <link>https://docs.shani.dev/doc/install/steps/</link>
+      <guid isPermaLink="true">https://docs.shani.dev/doc/install/steps/</guid>
+      <description>Installation takes approximately 10–15 minutes. Step-by-Step 1. Boot from USB — Press F12, F2, or Del during startup. Select your USB drive from the boot m…</description>
+      <pubDate>Fri, 28 Aug 2026 00:00:00 GMT</pubDate>
+      <category>Install</category>
+      <author>Shrinivas Kumbhar</author>
+    </item>
+    <item>
+      <title>User Configuration</title>
+      <link>https://docs.shani.dev/doc/intro/user-config/</link>
+      <guid isPermaLink="true">https://docs.shani.dev/doc/intro/user-config/</guid>
+      <description>The primary user is automatically configured with appropriate permissions during installation. Shani OS also watches for newly created users: the shani-use…</description>
+      <pubDate>Fri, 28 Aug 2026 00:00:00 GMT</pubDate>
+      <category>Install</category>
+      <author>Shrinivas Kumbhar</author>
+    </item>
+    <item>
+      <title>Backup &amp; Recovery</title>
+      <link>https://docs.shani.dev/doc/system/backup/</link>
+      <guid isPermaLink="true">https://docs.shani.dev/doc/system/backup/</guid>
+      <description>Shani OS protects the OS layer via atomic updates and Btrfs slot snapshots. User data and container state must be backed up independently to protect agains…</description>
+      <pubDate>Fri, 28 Aug 2026 00:00:00 GMT</pubDate>
+      <category>Updates &amp; Recovery</category>
+      <author>Shrinivas Kumbhar</author>
+    </item>
+    <item>
+      <title>shani-health Reference</title>
+      <link>https://docs.shani.dev/doc/updates/shani-health/</link>
+      <guid isPermaLink="true">https://docs.shani.dev/doc/updates/shani-health/</guid>
+      <description>shani-health is the system health and diagnostics CLI for Shani OS. It provides a comprehensive single-command view of your system's state: boot chain, sec…</description>
+      <pubDate>Fri, 28 Aug 2026 00:00:00 GMT</pubDate>
+      <category>Updates &amp; Recovery</category>
+      <author>Shrinivas Kumbhar</author>
+    </item>
+    <item>
+      <title>Factory Reset (shani-reset)</title>
+      <link>https://docs.shani.dev/doc/updates/shani-reset/</link>
+      <guid isPermaLink="true">https://docs.shani.dev/doc/updates/shani-reset/</guid>
+      <description>shani-reset wipes all persistent system state stored in /data and reboots the machine. On the next boot, systemd-tmpfiles recreates the /data structure, th…</description>
+      <pubDate>Fri, 28 Aug 2026 00:00:00 GMT</pubDate>
+      <category>Updates &amp; Recovery</category>
+      <author>Shrinivas Kumbhar</author>
+    </item>
+    <item>
+      <title>Release Channels</title>
+      <link>https://docs.shani.dev/doc/updates/channels/</link>
+      <guid isPermaLink="true">https://docs.shani.dev/doc/updates/channels/</guid>
+      <description>Shani OS publishes releases through two channels: latest and stable. This page explains the difference and how promotion works. Channel Overview | Channel …</description>
+      <pubDate>Fri, 28 Aug 2026 00:00:00 GMT</pubDate>
+      <category>Updates &amp; Recovery</category>
+      <author>Shrinivas Kumbhar</author>
+    </item>
+    <item>
+      <title>Command Cheatsheet</title>
+      <link>https://docs.shani.dev/doc/system/cheatsheet/</link>
+      <guid isPermaLink="true">https://docs.shani.dev/doc/system/cheatsheet/</guid>
+      <description>One-line-per-task reference for daily Shani OS operation. Printable. Full detail lives in the pages linked at the bottom. | Task | Go-to command | |------|…</description>
+      <pubDate>Fri, 28 Aug 2026 00:00:00 GMT</pubDate>
+      <category>Help</category>
+      <author>Shrinivas Kumbhar</author>
+    </item>
+    <item>
+      <title>Network Troubleshooting</title>
+      <link>https://docs.shani.dev/doc/networking/troubleshooting/</link>
+      <guid isPermaLink="true">https://docs.shani.dev/doc/networking/troubleshooting/</guid>
+      <description>Troubleshooting | Issue | Solution | |-------|----------| | TUN/TAP device not found | Run sudo modprobe tun on the host | | Clients can't route traffic | …</description>
+      <pubDate>Fri, 28 Aug 2026 00:00:00 GMT</pubDate>
+      <category>Help</category>
+      <author>Shrinivas Kumbhar</author>
+    </item>
+    <item>
+      <title>Network Debugging Quick Reference</title>
+      <link>https://docs.shani.dev/doc/networking/network-debugging-quick-reference/</link>
+      <guid isPermaLink="true">https://docs.shani.dev/doc/networking/network-debugging-quick-reference/</guid>
+      <description>Network Debugging Quick Reference These commands are the foundation of diagnosing connectivity, DNS, and firewall problems on any Linux host. TCP connectio…</description>
+      <pubDate>Fri, 28 Aug 2026 00:00:00 GMT</pubDate>
+      <category>Help</category>
+      <author>Shrinivas Kumbhar</author>
+    </item>
+    <item>
+      <title>Flatpak</title>
+      <link>https://docs.shani.dev/doc/software/flatpak/</link>
+      <guid isPermaLink="true">https://docs.shani.dev/doc/software/flatpak/</guid>
+      <description>Flatpak is the primary method for installing GUI applications on Shani OS. Flathub is pre-configured and ready to use from first boot — no setup required. …</description>
+      <pubDate>Fri, 28 Aug 2026 00:00:00 GMT</pubDate>
+      <category>Apps &amp; Gaming</category>
+      <author>Shrinivas Kumbhar</author>
+    </item>
+    <item>
+      <title>Gaming</title>
+      <link>https://docs.shani.dev/doc/software/gaming/</link>
+      <guid isPermaLink="true">https://docs.shani.dev/doc/software/gaming/</guid>
+      <description>Shani OS pre-installs GameMode and broad controller/RGB hardware support on every edition. The full gaming app stack (Steam, Lutris, Heroic, RetroArch, and…</description>
+      <pubDate>Fri, 28 Aug 2026 00:00:00 GMT</pubDate>
+      <category>Apps &amp; Gaming</category>
+      <author>Shrinivas Kumbhar</author>
+    </item>
+    <item>
+      <title>Bottles (Windows Compatibility)</title>
+      <link>https://docs.shani.dev/doc/software/bottles/</link>
+      <guid isPermaLink="true">https://docs.shani.dev/doc/software/bottles/</guid>
+      <description>Bottles is the recommended tool for running non-gaming Windows software on Shani OS. It manages Wine environments (&quot;bottles&quot;), handles runtime dependencies…</description>
+      <pubDate>Fri, 28 Aug 2026 00:00:00 GMT</pubDate>
+      <category>Apps &amp; Gaming</category>
+      <author>Shrinivas Kumbhar</author>
+    </item>
+    <item>
+      <title>Android (Waydroid)</title>
+      <link>https://docs.shani.dev/doc/software/waydroid/</link>
+      <guid isPermaLink="true">https://docs.shani.dev/doc/software/waydroid/</guid>
+      <description>Waydroid runs a full Android system in a container on Shani OS. It integrates with the Wayland compositor so Android apps appear as native windows. Waydroi…</description>
+      <pubDate>Fri, 28 Aug 2026 00:00:00 GMT</pubDate>
+      <category>Apps &amp; Gaming</category>
+      <author>Shrinivas Kumbhar</author>
+    </item>
+    <item>
+      <title>Virtual Machines</title>
+      <link>https://docs.shani.dev/doc/software/vms/</link>
+      <guid isPermaLink="true">https://docs.shani.dev/doc/software/vms/</guid>
+      <description>Shani OS ships a full virtualisation stack pre-installed and ready to use. VM disk images live in dedicated Btrfs subvolumes (@libvirt and @qemu) with noda…</description>
+      <pubDate>Fri, 28 Aug 2026 00:00:00 GMT</pubDate>
+      <category>Apps &amp; Gaming</category>
+      <author>Shrinivas Kumbhar</author>
+    </item>
+    <item>
+      <title>AppImage</title>
+      <link>https://docs.shani.dev/doc/software/appimage/</link>
+      <guid isPermaLink="true">https://docs.shani.dev/doc/software/appimage/</guid>
+      <description>AppImages are self-contained executable bundles that run on any Linux system without installation. Gear Lever (pre-installed) provides a GUI for managing A…</description>
+      <pubDate>Fri, 28 Aug 2026 00:00:00 GMT</pubDate>
+      <category>Apps &amp; Gaming</category>
+      <author>Shrinivas Kumbhar</author>
+    </item>
+    <item>
+      <title>Snaps</title>
+      <link>https://docs.shani.dev/doc/software/snaps/</link>
+      <guid isPermaLink="true">https://docs.shani.dev/doc/software/snaps/</guid>
+      <description>Snap packages are sandboxed, self-contained applications published to the Snap Store by Canonical and third-party developers. Shani OS ships with snapd pre…</description>
+      <pubDate>Fri, 28 Aug 2026 00:00:00 GMT</pubDate>
+      <category>Apps &amp; Gaming</category>
+      <author>Shrinivas Kumbhar</author>
+    </item>
+    <item>
+      <title>Nix Package Manager</title>
+      <link>https://docs.shani.dev/doc/software/nix/</link>
+      <guid isPermaLink="true">https://docs.shani.dev/doc/software/nix/</guid>
+      <description>Nix is pre-installed on Shani OS and is the recommended way to install CLI tools, language runtimes, and developer libraries. All Nix data lives in the ded…</description>
+      <pubDate>Fri, 28 Aug 2026 00:00:00 GMT</pubDate>
+      <category>Apps &amp; Gaming</category>
       <author>Shrinivas Kumbhar</author>
     </item>
   </channel>

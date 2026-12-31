@@ -1,6 +1,7 @@
 ---
 title: dnscrypt-proxy (Encrypted DNS)
-section: Networking
+section: Network & Sharing
+order: 160
 updated: 2026-08-28
 ---
 

@@ -1,6 +1,7 @@
 ---
 title: Productivity — Publishing & Design Tools
-section: Self-Hosting & Servers
+section: Self-Hosted Apps
+order: 100
 updated: 2026-08-28
 ---
 

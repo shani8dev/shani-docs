@@ -1,6 +1,7 @@
 ---
 title: Power Management
-section: System
+section: Your System
+order: 60
 updated: 2026-08-28
 ---
 

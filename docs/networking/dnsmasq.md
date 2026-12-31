@@ -1,6 +1,7 @@
 ---
 title: dnsmasq (Local DNS)
-section: Networking
+section: Network Services
+order: 50
 updated: 2026-08-28
 ---
 

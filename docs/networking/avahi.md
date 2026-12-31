@@ -1,6 +1,7 @@
 ---
 title: Avahi (mDNS)
-section: Networking
+section: Network & Sharing
+order: 150
 updated: 2026-08-28
 ---
 

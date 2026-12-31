@@ -1,6 +1,7 @@
 ---
 title: systemd-nspawn
-section: Software & Apps
+section: Development & Containers
+order: 70
 updated: 2026-08-28
 ---
 

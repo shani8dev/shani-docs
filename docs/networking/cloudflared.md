@@ -1,6 +1,7 @@
 ---
 title: Cloudflared Tunnels
-section: Networking
+section: Network Services
+order: 30
 updated: 2026-08-28
 ---
 

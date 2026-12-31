@@ -649,22 +649,25 @@ above.
 
 ### Sections and page counts
 
-| Section | Pages | Covers |
+| Section | Pages | Contents |
 |---|---|---|
-| **Introduction** | 8 | What is Shani OS, comparison, getting started, migrating, optimizations, switching from Windows, user config, what's included |
-| **Installation** | 4 | Requirements, pre-install, steps, first boot |
-| **Concepts** | 4 | Atomic updates, blue-green, immutability, persistence |
-| **Architecture** | 6 | Boot, Btrfs, build pipeline, dracut, filesystem, overlay |
-| **Security** | 14 | AppArmor, audit, features, fwupd, gen-efi, gocryptfs, hardware auth, keyring, LUKS, lynis, permissions, rkhunter, secure boot, TPM2 |
-| **Networking** | 11 | Apache, avahi, bind, bluetooth, dnsmasq, exim, firewalld, iptables/nftables, OpenSSH, Samba,wireless — native/system services, `pacman -S` + `systemctl enable`, confirmed per-file. (31 self-hosted network apps such as AdGuard Home, Tailscale, Pi-hole, Traefik, etc. were moved to the `Self-Hosting & Servers` section.) |
-| **Self-Hosting & Servers** | 75 | 44 original server application docs (Kubernetes, databases, monitoring, mail, media, etc.) + 31 containerized network apps (AdGuard Home, Tailscale, Pi-hole, Traefik, etc.) folded in from the former Networking section, all confirmed per-file |
-| **System** | 16 | Accessibility, audio, backup, cheatsheet, cronie, GPU, hardware, kernel modules, logging, permissions, power, printing, process management, storage, systemd, users & groups |
-| **Self-Hosting & Servers** | 44 | AI/LLMs, backups-sync, BI (now incl. Matomo), clusters, communication, databases (MongoDB, PostgreSQL, Redis, other), devops (CI/CD, other — containers merged into other), devtools (single top-level file: version control + CI/CD/registries, flattened from a 2-file subdirectory), education (now incl. Open edX, Gitea Classroom), finance, game servers, home automation (now incl. WLED), IoT (now incl. SCADA), Kubernetes (gitops, networking, observability, operations, overview, security, storage, troubleshooting, workloads — 9 sub-pages), mail, management, media, medical, monitoring (Grafana, logs, Prometheus, uptime — now incl. all-in-one platforms), OpenStack, productivity (file-sync, knowledge-base, notes-bookmarks, project-management, publishing-design, utilities — 6 sub-pages), security (Authelia — now incl. Vaultwarden + general security Key Concepts, pki-secrets-siem, policies — 3 files, down from 4) |
-| **Software** | 19 | AI dev, AppImage, Apptainer, bottles, containers, development, distrobox, flatpak, gaming, GPU containers, homebrew, LXC/LXD, Nix, shani-pkgbuilds, shani-repo, snaps, systemd-nspawn, VMs, Waydroid |
-| **Enterprise** | 4 | Cloud images, compliance, fleet monitoring, OEM & fleet deployment |
-| **Updates** | 7 | Channels, config, shani-health, shani-reset, shell, system, user-setup |
-| **FAQ** | 1 | General FAQ |
-| **Troubleshooting** | 1 | Troubleshooting guide |
+| **Start Here** | 7 | What Shani OS is, how it compares, and moving over from another system. |
+| **Install** | 5 | Check your computer, write the USB stick, install, and set up the first sign-in. |
+| **Updates & Recovery** | 5 | Update, roll back, back up, and get a broken system running again. |
+| **Help** | 5 | Fixes for common problems, short answers, and a command cheatsheet. |
+| **Apps & Gaming** | 9 | Install apps from Flathub and other sources, play games, run Windows and Android apps. |
+| **Your System** | 19 | Hardware, sound, graphics, power, printing, users and everyday settings. |
+| **Network & Sharing** | 18 | Wi-Fi, Bluetooth, your phone, VPNs, file sharing, remote access and the firewall. |
+| **Security & Privacy** | 15 | Disk encryption, Secure Boot, TPM unlock, fingerprints, and checking the system. |
+| **Development & Containers** | 11 | Toolchains, AI coding tools, containers, and building packages for Shani OS. |
+| **How It Works** | 10 | The two system slots, the read-only system, the boot chain and the build. |
+| **Network Services** | 16 | Daemons in the image: web, DNS, mail, directory, monitoring and UPS. |
+| **Networking Explained** | 5 | The ideas behind it: IP, routing, firewalls and container networks. |
+| **Self-Hosted Apps** | 19 | Run your own files, media, notes, mail, home automation and AI. |
+| **Self-Hosted Networking** | 31 | Reverse proxies, ad-blocking DNS, VPN servers and network management. |
+| **Databases, DevOps & Monitoring** | 14 | Databases, code hosting, CI, dashboards, logs, sign-on and secrets. |
+| **Kubernetes & Clusters** | 11 | From one node to a cluster: workloads, storage, networking and private cloud. |
+| **Fleets & Enterprise** | 4 | Deploy and look after many machines, cloud images and compliance. |
 
 ### Content gaps identified (need adding)
 
@@ -677,11 +680,12 @@ Every page uses YAML frontmatter:
 ---
 title: Page Title
 section: Section Name
+order: 20
 updated: 2026-08-28
 ---
 ```
 
-The `section` field must match an existing nav section. New files are auto-appended to their section by `generate-manifest.js`.
+The sections, their order, icons and one-line descriptions are in `nav-sections.json`; `section` must be one of its titles (`--strict` fails otherwise). `order` places the page inside its section (tens, so a page fits between two). `nav-docs.js` is generated from these: change a title, section or position in the page, not there. The home page's "What do you want to do?" links are `HOME_TASKS` in `config-docs.js`.
 
 ### Quality conventions
 

@@ -1,6 +1,7 @@
 ---
 title: Nginx Proxy Manager
-section: Self-Hosting & Servers
+section: Self-Hosted Networking
+order: 160
 updated: 2026-08-28
 ---
 

@@ -1,6 +1,7 @@
 ---
 title: Network Tools
-section: Networking
+section: Network & Sharing
+order: 180
 updated: 2026-08-28
 ---
 

@@ -1,6 +1,7 @@
 ---
 title: Command Cheatsheet
-section: System
+section: Help
+order: 30
 updated: 2026-08-28
 ---
 

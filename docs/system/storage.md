@@ -1,6 +1,7 @@
 ---
 title: Storage
-section: System
+section: Your System
+order: 80
 updated: 2026-08-28
 ---
 

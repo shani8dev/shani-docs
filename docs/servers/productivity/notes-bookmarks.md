@@ -1,6 +1,7 @@
 ---
 title: Productivity — Notes, Bookmarks & RSS
-section: Self-Hosting & Servers
+section: Self-Hosted Apps
+order: 70
 updated: 2026-08-28
 ---
 

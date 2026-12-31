@@ -1,6 +1,7 @@
 ---
 title: Homebrew
-section: Software & Apps
+section: Apps & Gaming
+order: 90
 updated: 2026-08-28
 ---
 

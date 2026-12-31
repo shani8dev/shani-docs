@@ -1,6 +1,7 @@
 ---
 title: Productivity — Household & Personal Utilities
-section: Self-Hosting & Servers
+section: Self-Hosted Apps
+order: 110
 updated: 2026-08-28
 ---
 

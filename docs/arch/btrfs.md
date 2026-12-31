@@ -1,6 +1,7 @@
 ---
 title: Btrfs Deep Dive
-section: Architecture
+section: How It Works
+order: 70
 updated: 2026-08-28
 ---
 

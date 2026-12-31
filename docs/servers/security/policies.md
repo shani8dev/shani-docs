@@ -1,6 +1,7 @@
 ---
 title: Security & Identity — Scanning, SBOM & Policy Enforcement
-section: Self-Hosting & Servers
+section: Databases, DevOps & Monitoring
+order: 140
 updated: 2026-08-28
 ---
 

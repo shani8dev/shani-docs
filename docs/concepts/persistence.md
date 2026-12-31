@@ -1,6 +1,7 @@
 ---
 title: Persistence Strategy
-section: Concepts
+section: How It Works
+order: 40
 updated: 2026-08-28
 ---
 

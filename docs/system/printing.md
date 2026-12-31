@@ -1,6 +1,7 @@
 ---
 title: Printing & Scanning
-section: System
+section: Your System
+order: 70
 updated: 2026-08-28
 ---
 

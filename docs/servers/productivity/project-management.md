@@ -1,6 +1,7 @@
 ---
 title: Productivity — Project Management & CRM
-section: Self-Hosting & Servers
+section: Self-Hosted Apps
+order: 90
 updated: 2026-08-28
 ---
 

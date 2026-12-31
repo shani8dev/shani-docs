@@ -1,6 +1,7 @@
 ---
 title: Virtual Networking
-section: Networking
+section: Networking Explained
+order: 40
 updated: 2026-08-28
 ---
 

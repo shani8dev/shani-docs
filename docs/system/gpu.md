@@ -1,6 +1,7 @@
 ---
 title: GPU & Graphics Drivers
-section: System
+section: Your System
+order: 40
 updated: 2026-08-28
 ---
 

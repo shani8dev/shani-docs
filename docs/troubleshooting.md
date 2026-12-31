@@ -1,6 +1,7 @@
 ---
 title: Troubleshooting
-section: Troubleshooting
+section: Help
+order: 10
 updated: 2026-11-22
 ---
 

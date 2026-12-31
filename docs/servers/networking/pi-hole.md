@@ -1,6 +1,7 @@
 ---
 title: Pi-hole
-section: Self-Hosting & Servers
+section: Self-Hosted Networking
+order: 220
 updated: 2026-08-28
 ---
 

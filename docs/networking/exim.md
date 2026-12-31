@@ -1,6 +1,7 @@
 ---
 title: Exim (Mail Transfer Agent)
-section: Networking
+section: Network Services
+order: 80
 updated: 2026-08-28
 ---
 

@@ -1,6 +1,7 @@
 ---
 title: AppArmor (Mandatory Access Control)
-section: Security
+section: Security & Privacy
+order: 110
 updated: 2026-08-28
 ---
 

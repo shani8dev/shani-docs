@@ -1,6 +1,7 @@
 ---
 title: Shani Package Repository
-section: Software & Apps
+section: Development & Containers
+order: 90
 updated: 2026-08-28
 ---
 

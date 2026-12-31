@@ -1,6 +1,7 @@
 ---
 title: OpenSSH
-section: Networking
+section: Network & Sharing
+order: 110
 updated: 2026-08-28
 ---
 

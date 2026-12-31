@@ -1,6 +1,7 @@
 ---
 title: Directory Encryption (gocryptfs)
-section: Security
+section: Security & Privacy
+order: 80
 updated: 2026-08-28
 ---
 

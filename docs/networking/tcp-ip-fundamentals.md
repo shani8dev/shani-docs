@@ -1,6 +1,7 @@
 ---
 title: TCP/IP Fundamentals
-section: Networking
+section: Networking Explained
+order: 10
 updated: 2026-08-28
 ---
 

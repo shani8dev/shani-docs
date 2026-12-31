@@ -1,6 +1,7 @@
 ---
 title: Firewall (firewalld)
-section: Networking
+section: Network & Sharing
+order: 100
 updated: 2026-08-28
 ---
 

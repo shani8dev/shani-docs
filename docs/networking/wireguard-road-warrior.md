@@ -1,6 +1,7 @@
 ---
 title: WireGuard Road Warrior — Split-Tunnel
-section: Networking
+section: Network & Sharing
+order: 90
 updated: 2026-08-28
 ---
 

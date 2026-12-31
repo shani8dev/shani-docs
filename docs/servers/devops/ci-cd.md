@@ -1,6 +1,7 @@
 ---
 title: DevOps — Code Hosting & CI/CD
-section: Self-Hosting & Servers
+section: Databases, DevOps & Monitoring
+order: 60
 updated: 2026-08-28
 ---
 

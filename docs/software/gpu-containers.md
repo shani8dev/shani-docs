@@ -1,6 +1,7 @@
 ---
 title: GPU Acceleration & HPC Containers
-section: Software & Apps
+section: Development & Containers
+order: 50
 updated: 2026-08-29
 ---
 

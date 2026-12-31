@@ -1,6 +1,7 @@
 ---
 title: Release Channels
-section: Updates & Config
+section: Updates & Recovery
+order: 50
 updated: 2026-08-28
 ---
 

@@ -1,6 +1,7 @@
 ---
 title: Pritunl
-section: Self-Hosting & Servers
+section: Self-Hosted Networking
+order: 230
 updated: 2026-08-28
 ---
 

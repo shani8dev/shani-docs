@@ -1,6 +1,7 @@
 ---
 title: Pre-Installation Setup
-section: Installation
+section: Install
+order: 20
 updated: 2026-08-28
 ---
 

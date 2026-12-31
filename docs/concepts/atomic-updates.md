@@ -1,6 +1,7 @@
 ---
 title: Atomic Updates
-section: Concepts
+section: How It Works
+order: 20
 updated: 2026-08-28
 ---
 

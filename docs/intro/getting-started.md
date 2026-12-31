@@ -1,6 +1,7 @@
 ---
 title: Getting Started
-section: Introduction
+section: Start Here
+order: 40
 updated: 2026-12-31
 ---
 

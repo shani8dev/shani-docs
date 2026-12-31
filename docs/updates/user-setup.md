@@ -1,6 +1,7 @@
 ---
 title: User Provisioning (shani-user-setup)
-section: Updates & Config
+section: Your System
+order: 130
 updated: 2026-08-28
 ---
 

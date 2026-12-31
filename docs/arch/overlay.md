@@ -1,6 +1,7 @@
 ---
 title: Overlay Filesystem
-section: Architecture
+section: How It Works
+order: 60
 updated: 2026-08-28
 ---
 

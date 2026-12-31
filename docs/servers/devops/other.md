@@ -1,6 +1,7 @@
 ---
 title: DevOps — Infrastructure as Code, Containers & Utilities
-section: Self-Hosting & Servers
+section: Databases, DevOps & Monitoring
+order: 70
 updated: 2026-08-28
 ---
 

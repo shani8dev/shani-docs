@@ -1,6 +1,7 @@
 ---
 title: Factory Reset (shani-reset)
-section: Updates & Config
+section: Updates & Recovery
+order: 40
 updated: 2026-08-28
 ---
 

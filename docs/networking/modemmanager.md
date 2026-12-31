@@ -1,6 +1,7 @@
 ---
 title: ModemManager (Mobile Broadband)
-section: Networking
+section: Network & Sharing
+order: 30
 updated: 2026-08-28
 ---
 

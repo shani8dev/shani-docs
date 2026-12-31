@@ -1,6 +1,7 @@
 ---
 title: PowerDNS + PowerDNS Admin
-section: Networking
+section: Network Services
+order: 70
 updated: 2026-08-28
 ---
 

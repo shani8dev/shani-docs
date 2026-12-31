@@ -1,6 +1,7 @@
 ---
 title: AI-Assisted Development
-section: Software & Apps
+section: Development & Containers
+order: 20
 updated: 2026-08-30
 ---
 

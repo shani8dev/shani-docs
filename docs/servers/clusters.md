@@ -1,6 +1,7 @@
 ---
 title: Clusters & High Availability
-section: Self-Hosting & Servers
+section: Kubernetes & Clusters
+order: 100
 updated: 2026-08-28
 ---
 

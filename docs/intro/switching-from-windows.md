@@ -1,6 +1,7 @@
 ---
 title: Switching from Windows & macOS
-section: Introduction
+section: Start Here
+order: 50
 updated: 2026-08-28
 ---
 

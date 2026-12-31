@@ -1,6 +1,7 @@
 ---
 title: TPM2 Enrollment
-section: Security
+section: Security & Privacy
+order: 30
 updated: 2026-09-25
 ---
 

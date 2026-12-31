@@ -1,6 +1,7 @@
 ---
 title: How Shani OS Compares
-section: Introduction
+section: Start Here
+order: 70
 updated: 2026-08-28
 ---
 

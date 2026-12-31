@@ -1,6 +1,7 @@
 ---
 title: cronie (Cron Scheduler)
-section: System
+section: Your System
+order: 150
 updated: 2026-08-28
 ---
 

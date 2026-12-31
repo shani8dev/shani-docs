@@ -1,6 +1,7 @@
 ---
 title: gen-efi Reference
-section: Security
+section: Security & Privacy
+order: 50
 updated: 2026-08-28
 ---
 

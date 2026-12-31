@@ -1,6 +1,7 @@
 ---
 title: Samba (SMB/CIFS)
-section: Networking
+section: Network & Sharing
+order: 120
 updated: 2026-08-28
 ---
 

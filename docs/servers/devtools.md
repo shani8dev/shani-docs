@@ -1,6 +1,7 @@
 ---
 title: Dev Tools — Version Control, CI/CD & Registries
-section: Self-Hosting & Servers
+section: Databases, DevOps & Monitoring
+order: 50
 updated: 2026-08-28
 ---
 

@@ -1,6 +1,7 @@
 ---
 title: Pacman Keyring & Trust Root
-section: Security
+section: Security & Privacy
+order: 120
 updated: 2026-08-28
 ---
 

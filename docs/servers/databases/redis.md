@@ -1,6 +1,7 @@
 ---
 title: Databases — Redis & Compatible Alternatives
-section: Self-Hosting & Servers
+section: Databases, DevOps & Monitoring
+order: 40
 updated: 2026-08-28
 ---
 

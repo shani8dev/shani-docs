@@ -1,6 +1,7 @@
 ---
 title: Cloud Images Beyond AWS
-section: Enterprise
+section: Fleets & Enterprise
+order: 30
 updated: 2026-08-28
 ---
 

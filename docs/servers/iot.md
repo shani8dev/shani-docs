@@ -1,6 +1,7 @@
 ---
 title: IoT & Sensor Data
-section: Self-Hosting & Servers
+section: Self-Hosted Apps
+order: 190
 updated: 2026-08-28
 ---
 

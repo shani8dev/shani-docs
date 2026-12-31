@@ -1,6 +1,7 @@
 ---
 title: nbd-server (Network Block Device)
-section: Networking
+section: Network Services
+order: 100
 updated: 2026-08-28
 ---
 

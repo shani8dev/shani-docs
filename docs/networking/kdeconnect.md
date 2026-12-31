@@ -1,6 +1,7 @@
 ---
 title: KDE Connect
-section: Networking
+section: Network & Sharing
+order: 40
 updated: 2026-08-28
 ---
 

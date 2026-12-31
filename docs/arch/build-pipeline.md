@@ -1,6 +1,7 @@
 ---
 title: Build Pipeline
-section: Architecture
+section: How It Works
+order: 100
 updated: 2026-08-28
 ---
 

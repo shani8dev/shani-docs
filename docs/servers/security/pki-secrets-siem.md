@@ -1,6 +1,7 @@
 ---
 title: Security — CrowdSec, PKI, Secrets & SIEM
-section: Self-Hosting & Servers
+section: Databases, DevOps & Monitoring
+order: 130
 updated: 2026-08-28
 ---
 

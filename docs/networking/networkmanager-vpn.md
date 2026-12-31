@@ -1,6 +1,7 @@
 ---
 title: NetworkManager & VPN
-section: Networking
+section: Network & Sharing
+order: 60
 updated: 2026-08-28
 ---
 

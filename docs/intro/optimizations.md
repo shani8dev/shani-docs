@@ -1,6 +1,7 @@
 ---
 title: System Optimizations
-section: Introduction
+section: Your System
+order: 190
 updated: 2026-08-28
 ---
 

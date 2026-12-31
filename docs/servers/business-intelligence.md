@@ -1,6 +1,7 @@
 ---
 title: Business Intelligence & Analytics
-section: Self-Hosting & Servers
+section: Self-Hosted Apps
+order: 180
 updated: 2026-08-28
 ---
 

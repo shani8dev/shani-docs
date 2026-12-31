@@ -13,8 +13,20 @@ const CONFIG = {
   WIKI_URL: 'https://docs.shani.dev',
   // ── Site identity ────────────────────────────────────────────
   SITE_TITLE:       'Shani OS Docs',
-  SITE_TAGLINE:     'Technical Documentation',
-  SITE_DESCRIPTION: 'Comprehensive technical documentation for Shani OS — the immutable Linux OS.',
+  SITE_TAGLINE:     'Documentation',
+  SITE_DESCRIPTION: 'Install Shani OS, keep it up to date, undo a bad update, and find out how each part works.',
+  // [script] "What do you want to do?" on the home page: the tasks people come
+  // for, each straight to the page that answers it.
+  HOME_TASKS: [
+    { title: 'Install Shani OS',            text: 'Download, USB stick, first sign-in',       icon: 'fa-solid fa-download',            slug: 'intro/getting-started' },
+    { title: 'Update or roll back',         text: 'Install an update, or undo one',           icon: 'fa-solid fa-rotate',              slug: 'updates/system' },
+    { title: 'Fix a problem',               text: 'Boot, updates, sound, graphics, Wi-Fi',    icon: 'fa-solid fa-screwdriver-wrench',  slug: 'troubleshooting' },
+    { title: 'Install apps',                text: 'Flathub, permissions, updates',            icon: 'fa-solid fa-box-open',            slug: 'software/flatpak' },
+    { title: 'Move from Windows or macOS',  text: 'Where everything is now',                  icon: 'fa-solid fa-right-left',          slug: 'intro/switching-from-windows' },
+    { title: 'Back up your files',          text: 'Snapshots and copies on another disk',     icon: 'fa-solid fa-hard-drive',          slug: 'system/backup' },
+    { title: 'Connect your phone',          text: 'Files, notifications, calls',              icon: 'fa-solid fa-mobile-screen',       slug: 'networking/kdeconnect' },
+    { title: 'Play games',                  text: 'Steam, controllers, performance',          icon: 'fa-solid fa-gamepad',             slug: 'software/gaming' },
+  ],
   SITE_KEYWORDS:    'Shani OS, immutable Linux, documentation, Arch Linux, Btrfs, Secure Boot',
   // ── Branding ─────────────────────────────────────────────────
   FAVICON_URL:   'https://shani.dev/assets/images/logo.svg',

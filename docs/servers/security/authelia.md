@@ -1,6 +1,7 @@
 ---
 title: Security & Identity — SSO, Directory & Passwordless (Authelia, Authentik, Keycloak, Zitadel, LLDAP, Kanidm)
-section: Self-Hosting & Servers
+section: Databases, DevOps & Monitoring
+order: 120
 updated: 2026-08-28
 ---
 

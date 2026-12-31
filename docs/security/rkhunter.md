@@ -1,6 +1,7 @@
 ---
 title: rkhunter (Rootkit Hunter)
-section: Security
+section: Security & Privacy
+order: 150
 updated: 2026-08-28
 ---
 

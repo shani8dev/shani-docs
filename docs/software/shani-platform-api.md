@@ -1,6 +1,7 @@
 ---
 title: Shani Platform API
-section: Software & Apps
+section: Development & Containers
+order: 110
 updated: 2026-09-18
 ---
 

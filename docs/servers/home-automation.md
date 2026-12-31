@@ -1,6 +1,7 @@
 ---
 title: Home Automation
-section: Self-Hosting & Servers
+section: Self-Hosted Apps
+order: 40
 updated: 2026-08-28
 ---
 

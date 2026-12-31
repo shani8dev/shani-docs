@@ -1,6 +1,7 @@
 ---
 title: Firmware Updates (fwupd)
-section: Security
+section: Security & Privacy
+order: 90
 updated: 2026-08-28
 ---
 

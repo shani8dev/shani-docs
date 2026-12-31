@@ -1,6 +1,7 @@
 ---
 title: Nebula (Overlay Mesh Network)
-section: Self-Hosting & Servers
+section: Self-Hosted Networking
+order: 130
 updated: 2026-08-28
 ---
 

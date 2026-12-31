@@ -1,6 +1,7 @@
 ---
 title: Gaming
-section: Software & Apps
+section: Apps & Gaming
+order: 20
 updated: 2026-08-28
 ---
 

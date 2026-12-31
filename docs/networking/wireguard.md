@@ -1,6 +1,7 @@
 ---
 title: WireGuard (Manual)
-section: Networking
+section: Network & Sharing
+order: 80
 updated: 2026-08-28
 ---
 

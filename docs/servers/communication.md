@@ -1,6 +1,7 @@
 ---
 title: Communication
-section: Self-Hosting & Servers
+section: Self-Hosted Apps
+order: 120
 updated: 2026-08-28
 ---
 

@@ -1,6 +1,7 @@
 ---
 title: Medical & Health
-section: Self-Hosting & Servers
+section: Self-Hosted Apps
+order: 160
 updated: 2026-08-28
 ---
 

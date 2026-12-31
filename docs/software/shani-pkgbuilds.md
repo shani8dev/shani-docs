@@ -1,6 +1,7 @@
 ---
 title: Building & Adding Packages
-section: Software & Apps
+section: Development & Containers
+order: 100
 updated: 2026-08-28
 ---
 

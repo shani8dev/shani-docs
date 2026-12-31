@@ -1,6 +1,7 @@
 ---
 title: iptables and nftables Basics
-section: Networking
+section: Networking Explained
+order: 30
 updated: 2026-08-28
 ---
 

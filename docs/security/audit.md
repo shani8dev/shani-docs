@@ -1,6 +1,7 @@
 ---
 title: Audit (auditd)
-section: Security
+section: Security & Privacy
+order: 130
 updated: 2026-08-28
 ---
 

@@ -1,6 +1,7 @@
 ---
 title: Monitoring — Uptime, Lightweight Dashboards & All-in-One Platforms
-section: Self-Hosting & Servers
+section: Databases, DevOps & Monitoring
+order: 110
 updated: 2026-08-28
 ---
 

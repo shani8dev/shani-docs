@@ -1,6 +1,7 @@
 ---
 title: Databases — Messaging, Analytics & Specialty Stores
-section: Self-Hosting & Servers
+section: Databases, DevOps & Monitoring
+order: 20
 updated: 2026-08-28
 ---
 

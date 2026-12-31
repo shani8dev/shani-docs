@@ -1,6 +1,7 @@
 ---
 title: Monitoring — Grafana, Loki & Tracing
-section: Self-Hosting & Servers
+section: Databases, DevOps & Monitoring
+order: 80
 updated: 2026-08-28
 ---
 

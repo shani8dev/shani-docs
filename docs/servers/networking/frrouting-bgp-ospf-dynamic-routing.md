@@ -1,6 +1,7 @@
 ---
 title: FRRouting — BGP, OSPF & Dynamic Routing
-section: Self-Hosting & Servers
+section: Self-Hosted Networking
+order: 60
 updated: 2026-08-28
 ---
 

@@ -1,6 +1,7 @@
 ---
 title: Unbound
-section: Self-Hosting & Servers
+section: Self-Hosted Networking
+order: 280
 updated: 2026-08-28
 ---
 

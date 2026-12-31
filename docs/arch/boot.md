@@ -1,6 +1,7 @@
 ---
 title: Boot Process
-section: Architecture
+section: How It Works
+order: 80
 updated: 2026-08-28
 ---
 

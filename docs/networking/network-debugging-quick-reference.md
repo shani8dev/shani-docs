@@ -1,6 +1,7 @@
 ---
 title: Network Debugging Quick Reference
-section: Networking
+section: Help
+order: 50
 updated: 2026-08-28
 ---
 

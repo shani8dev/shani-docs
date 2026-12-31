@@ -1,6 +1,7 @@
 ---
 title: Apache HTTP Server
-section: Networking
+section: Network Services
+order: 20
 updated: 2026-08-28
 ---
 

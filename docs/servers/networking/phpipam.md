@@ -1,6 +1,7 @@
 ---
 title: phpIPAM — IP Address Management
-section: Self-Hosting & Servers
+section: Self-Hosted Networking
+order: 210
 updated: 2026-08-28
 ---
 

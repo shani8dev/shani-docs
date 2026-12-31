@@ -1,6 +1,7 @@
 ---
 title: What is Shani OS?
-section: Introduction
+section: Start Here
+order: 20
 updated: 2026-08-28
 ---
 

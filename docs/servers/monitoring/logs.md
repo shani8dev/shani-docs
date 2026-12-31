@@ -1,6 +1,7 @@
 ---
 title: Monitoring — Log Aggregation (ELK, OpenSearch & Vector)
-section: Self-Hosting & Servers
+section: Databases, DevOps & Monitoring
+order: 90
 updated: 2026-08-28
 ---
 

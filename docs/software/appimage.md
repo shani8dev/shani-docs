@@ -1,6 +1,7 @@
 ---
 title: AppImage
-section: Software & Apps
+section: Apps & Gaming
+order: 60
 updated: 2026-08-28
 ---
 

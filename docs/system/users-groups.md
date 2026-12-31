@@ -1,6 +1,7 @@
 ---
 title: Users & Groups
-section: System
+section: Your System
+order: 90
 updated: 2026-08-28
 ---
 

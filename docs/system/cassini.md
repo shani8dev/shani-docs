@@ -1,6 +1,7 @@
 ---
 title: Shani Cassini (System Manager)
-section: System
+section: Your System
+order: 10
 updated: 2026-12-31
 ---
 

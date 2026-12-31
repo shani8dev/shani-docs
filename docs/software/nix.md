@@ -1,6 +1,7 @@
 ---
 title: Nix Package Manager
-section: Software & Apps
+section: Apps & Gaming
+order: 80
 updated: 2026-08-28
 ---
 

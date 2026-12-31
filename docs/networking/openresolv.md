@@ -1,6 +1,7 @@
 ---
 title: openresolv (DNS)
-section: Networking
+section: Network & Sharing
+order: 170
 updated: 2026-08-28
 ---
 

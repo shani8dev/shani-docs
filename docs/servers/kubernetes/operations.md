@@ -1,6 +1,7 @@
 ---
 title: Kubernetes — Cluster Operations & Platform Engineering
-section: Self-Hosting & Servers
+section: Kubernetes & Clusters
+order: 80
 updated: 2026-08-28
 ---
 

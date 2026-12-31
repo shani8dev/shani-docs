@@ -1,6 +1,7 @@
 ---
 title: Blue-Green Deployment
-section: Concepts
+section: How It Works
+order: 30
 updated: 2026-08-28
 ---
 

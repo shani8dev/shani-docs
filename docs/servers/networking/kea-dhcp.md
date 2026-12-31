@@ -1,6 +1,7 @@
 ---
 title: Kea DHCP
-section: Self-Hosting & Servers
+section: Self-Hosted Networking
+order: 110
 updated: 2026-08-28
 ---
 

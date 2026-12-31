@@ -1,6 +1,7 @@
 ---
 title: Databases — MongoDB & FerretDB
-section: Self-Hosting & Servers
+section: Databases, DevOps & Monitoring
+order: 10
 updated: 2026-08-28
 ---
 

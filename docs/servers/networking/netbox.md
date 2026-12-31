@@ -1,6 +1,7 @@
 ---
 title: NetBox
-section: Self-Hosting & Servers
+section: Self-Hosted Networking
+order: 150
 updated: 2026-08-28
 ---
 

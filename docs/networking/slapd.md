@@ -1,6 +1,7 @@
 ---
 title: slapd (OpenLDAP)
-section: Networking
+section: Network Services
+order: 120
 updated: 2026-08-28
 ---
 

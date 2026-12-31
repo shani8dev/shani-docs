@@ -1,6 +1,7 @@
 ---
 title: shani-health Reference
-section: Updates & Config
+section: Updates & Recovery
+order: 30
 updated: 2026-08-28
 ---
 

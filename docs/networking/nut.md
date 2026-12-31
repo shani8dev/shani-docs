@@ -1,6 +1,7 @@
 ---
 title: NUT (Network UPS Tools)
-section: Networking
+section: Network Services
+order: 140
 updated: 2026-10-10
 ---
 

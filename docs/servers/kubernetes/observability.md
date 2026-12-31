@@ -1,6 +1,7 @@
 ---
 title: Kubernetes — Observability (Metrics, Dashboards & SLOs)
-section: Self-Hosting & Servers
+section: Kubernetes & Clusters
+order: 60
 updated: 2026-08-28
 ---
 

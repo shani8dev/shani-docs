@@ -1,6 +1,7 @@
 ---
 title: AI & LLMs
-section: Self-Hosting & Servers
+section: Self-Hosted Apps
+order: 50
 updated: 2026-08-29
 ---
 

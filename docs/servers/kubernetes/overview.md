@@ -1,6 +1,7 @@
 ---
 title: Kubernetes Overview — Key Concepts & Distributions
-section: Self-Hosting & Servers
+section: Kubernetes & Clusters
+order: 10
 updated: 2026-08-28
 ---
 

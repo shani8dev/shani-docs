@@ -1,6 +1,7 @@
 ---
 title: Fleet Monitoring Runbook
-section: Enterprise
+section: Fleets & Enterprise
+order: 20
 updated: 2026-08-28
 ---
 

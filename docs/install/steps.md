@@ -1,6 +1,7 @@
 ---
 title: Installation Steps
-section: Installation
+section: Install
+order: 30
 updated: 2026-08-28
 ---
 

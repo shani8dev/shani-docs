@@ -1,6 +1,7 @@
 ---
 title: Caddy
-section: Networking
+section: Network Services
+order: 10
 updated: 2026-08-28
 ---
 

@@ -1,6 +1,7 @@
 ---
 title: OEM & Fleet Deployment
-section: Enterprise
+section: Fleets & Enterprise
+order: 10
 updated: 2026-08-28
 ---
 

@@ -1,6 +1,7 @@
 ---
 title: Dracut Initramfs Module
-section: Architecture
+section: How It Works
+order: 90
 updated: 2026-12-03
 ---
 

@@ -1,6 +1,7 @@
 ---
 title: Kubernetes — Storage
-section: Self-Hosting & Servers
+section: Kubernetes & Clusters
+order: 40
 updated: 2026-08-28
 ---
 

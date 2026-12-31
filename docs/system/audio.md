@@ -1,6 +1,7 @@
 ---
 title: Audio (PipeWire)
-section: System
+section: Your System
+order: 50
 updated: 2026-08-28
 ---
 

@@ -1,6 +1,7 @@
 ---
 title: snmpd (SNMP)
-section: Networking
+section: Network Services
+order: 130
 updated: 2026-08-28
 ---
 

@@ -1,6 +1,7 @@
 ---
 title: Virtual Machines
-section: Software & Apps
+section: Apps & Gaming
+order: 50
 updated: 2026-08-28
 ---
 

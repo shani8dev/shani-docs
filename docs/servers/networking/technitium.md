@@ -1,6 +1,7 @@
 ---
 title: Technitium DNS Server
-section: Self-Hosting & Servers
+section: Self-Hosted Networking
+order: 260
 updated: 2026-08-28
 ---
 

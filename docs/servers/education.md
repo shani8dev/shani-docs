@@ -1,6 +1,7 @@
 ---
 title: Education & E-Learning
-section: Self-Hosting & Servers
+section: Self-Hosted Apps
+order: 170
 updated: 2026-08-28
 ---
 

@@ -1,6 +1,7 @@
 ---
 title: Apptainer (HPC Containers)
-section: Software & Apps
+section: Development & Containers
+order: 80
 updated: 2026-08-28
 ---
 

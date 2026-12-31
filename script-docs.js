@@ -337,14 +337,12 @@ function renderNavTree(tree, activeSlug) {
       children.className = 'nav-item__children' + (hasActive ? ' is-open' : '');
 
       item.children.forEach(child => {
-        const leaf = document.createElement('div');
+        const leaf = document.createElement('a');
         leaf.className = 'nav-leaf' + (child.slug === activeSlug ? ' is-active' : '');
-        leaf.setAttribute('role', 'button');
-        leaf.setAttribute('tabindex', '0');
-        leaf.setAttribute('aria-label', child.title);
+        leaf.href = `/doc/${child.slug}/`;
+        leaf.dataset.docLink = child.slug;
+        if (child.slug === activeSlug) leaf.setAttribute('aria-current', 'page');
         leaf.innerHTML = `<span class="nav-leaf__dot"></span>${esc(child.title)}`;
-        leaf.addEventListener('click', () => navigate(child.slug));
-        leaf.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); navigate(child.slug); } });
         children.appendChild(leaf);
       });
 
@@ -597,7 +595,7 @@ function renderDoc(slug, raw) {
         ${section ? `<span class="doc-meta__badge">${esc(section)}</span>` : ''}
         ${_relUpd ? `<span title="${esc(fm.updated || fm.date || '')}"><i class="fa-regular fa-clock"></i> ${esc(_relUpd)}</span>` : ''}
         ${_wc > 0 ? `<span><i class="fa-regular fa-file-lines"></i> ${esc(_rt)} · ${WordCount.fmt(_wc)}</span>` : ''}
-        ${CONFIG.VIEW_COUNT_ENABLED !== false && viewCount > 0 ? `<span><i class="fa-regular fa-eye"></i> ${ViewCounter.fmt(viewCount)} views</span>` : ''}
+        ${CONFIG.VIEW_COUNT_ENABLED !== false && viewCount > 0 ? `<span><i class="fa-regular fa-eye"></i> ${ViewCounter.fmt(viewCount)} view${viewCount === 1 ? "" : "s"}</span>` : ''}
         <span class="doc-meta__actions"></span>
       </div>
     </div>
@@ -735,6 +733,22 @@ function processCallouts(html) {
   );
 }
 
+// ── In-app links ──────────────────────────────────────────────────
+// A real <a href>, so it can be opened in a new tab, copied and crawled; a
+// plain click stays in the app.
+function docLinkAttrs(slug) {
+  return `href="/doc/${esc(slug)}/" data-doc-link="${esc(slug)}"`;
+}
+// A section's own page has no address outside the app, so it is a button, not
+// a link a search engine would follow into a 404.
+function sectionSlug(item) { return `_section:${encodeURIComponent(item.title)}`; }
+document.addEventListener('click', e => {
+  const a = e.target.closest?.('a[data-doc-link]');
+  if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+  e.preventDefault();
+  navigate(a.dataset.docLink);
+});
+
 // ── Home ─────────────────────────────────────────────────────────
 function renderHome() {
   const content = $('#doc-content');
@@ -750,49 +764,38 @@ function renderHome() {
   const inner = content.closest('.content__inner');
   if (inner) inner.classList.add('content__inner--wide');
 
-  // Build section cards from the full NAV_TREE
-  const cards = CONFIG.NAV_TREE.map(item => {
-    const isGroup    = !!item.children;
-    const firstChild = isGroup ? item.children[0] : null;
-    // Groups go to their section landing page; standalone items go direct
-    const dest       = item.slug || (isGroup ? `_section:${encodeURIComponent(item.title)}` : '');
-    const countLabel = isGroup ? `${item.children.length} article${item.children.length !== 1 ? 's' : ''}` : 'Reference doc';
-    const firstLabel = firstChild ? firstChild.title : '';
+  const tasks = (CONFIG.HOME_TASKS || []).map(t => `
+    <li><a class="wiki-home__task" ${docLinkAttrs(t.slug)}>
+      <span class="wiki-home__task-icon" aria-hidden="true"><i class="${esc(t.icon)}"></i></span>
+      <span class="wiki-home__task-title">${esc(t.title)}</span>
+      <span class="wiki-home__task-text">${esc(t.text)}</span>
+    </a></li>`).join('');
 
-    return `<button class="wiki-home__card" onclick="navigate('${esc(dest)}')" tabindex="0" aria-label="${esc(item.title)}">
-      <div class="wiki-home__card-icon"><i class="${esc(item.icon || 'fa-solid fa-file')}"></i></div>
-      <div class="wiki-home__card-title">${esc(item.title)}</div>
-      <div class="wiki-home__card-count">${countLabel}</div>
-      ${firstLabel ? `<div class="wiki-home__card-first"><i class="fa-solid fa-arrow-right" style="font-size:0.6rem;margin-right:0.25rem"></i>${esc(firstLabel)}</div>` : ''}
-    </button>`;
+  // One block per section: what is in it, its first pages, and the rest.
+  const shown = 5;
+  const pageLink = c => `<li><a ${docLinkAttrs(c.slug)}>${esc(c.title)}</a></li>`;
+  const sections = CONFIG.NAV_TREE.filter(item => item.children?.length).map(item => {
+    const more = item.children.length - shown;
+    return `<section class="wiki-home__section">
+      <h3 class="wiki-home__section-title"><i class="${esc(item.icon || 'fa-solid fa-folder')}" aria-hidden="true"></i>
+        <button type="button" onclick="navigate('${esc(sectionSlug(item))}')">${esc(item.title)}</button></h3>
+      ${item.blurb ? `<p class="wiki-home__section-blurb">${esc(item.blurb)}</p>` : ''}
+      <ul class="wiki-home__section-pages">${item.children.slice(0, more > 1 ? shown : undefined).map(pageLink).join('')}</ul>
+      ${more > 1 ? `<details class="wiki-home__section-pages"><summary>${more} more<span class="sr-only"> in ${esc(item.title)}</span></summary>
+        <ul>${item.children.slice(shown).map(pageLink).join('')}</ul></details>` : ''}
+    </section>`;
   }).join('');
-
-  // Quick-start: first three articles from the first group with children
-  const firstGroup = CONFIG.NAV_TREE.find(i => i.children?.length);
-  const quickLinks = firstGroup ? firstGroup.children.slice(0, 3).map(c =>
-    `<button class="wiki-home__cta wiki-home__cta--ghost" onclick="navigate('${esc(c.slug)}')" style="font-size:0.8rem;padding:0.4rem 0.85rem">
-      <i class="fa-solid fa-file-lines" style="font-size:0.75rem"></i> ${esc(c.title)}
-    </button>`
-  ).join('') : '';
 
   content.innerHTML = `
     <div class="wiki-home">
       <div class="wiki-home__hero">
-        <div class="wiki-home__eyebrow">${esc(CONFIG.SITE_TAGLINE)}</div>
         <h1 class="wiki-home__title">${esc(CONFIG.SITE_TITLE)}</h1>
         <p class="wiki-home__desc">${esc(CONFIG.SITE_DESCRIPTION)}</p>
-        <div class="wiki-home__actions">
-          ${firstGroup?.children?.[0] ? `<button class="wiki-home__cta" onclick="navigate('${esc(firstGroup.children[0].slug)}')">
-            <i class="fa-solid fa-rocket"></i> Get Started
-          </button>` : ''}
-          <a class="wiki-home__cta wiki-home__cta--ghost" href="https://github.com/${esc(CONFIG.GITHUB_USER)}/${esc(CONFIG.GITHUB_REPO)}" target="_blank" rel="noopener">
-            <i class="fa-brands fa-github"></i> View on GitHub
-          </a>
-          ${quickLinks}
-        </div>
       </div>
-      <div class="wiki-home__sections-label">Browse Documentation</div>
-      <div class="wiki-home__cards">${cards}</div>
+      <h2 class="wiki-home__sections-label">What do you want to do?</h2>
+      <ul class="wiki-home__tasks">${tasks}</ul>
+      <h2 class="wiki-home__sections-label">All documentation</h2>
+      <div class="wiki-home__sections">${sections}</div>
     </div>`;
 }
 
@@ -815,14 +818,13 @@ function renderSectionPage(groupItem) {
   if (inner) inner.classList.add('content__inner--wide');
 
   const articles = (groupItem.children || []).map((child, i) => `
-    <button class="wiki-section__article" onclick="navigate('${esc(child.slug)}')" tabindex="0" aria-label="${esc(child.title)}">
-      <span class="wiki-section__article-num">${String(i + 1).padStart(2, '0')}</span>
+    <a class="wiki-section__article" ${docLinkAttrs(child.slug)}>
+      <span class="wiki-section__article-num" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span>
       <span class="wiki-section__article-body">
         <span class="wiki-section__article-title">${esc(child.title)}</span>
-        <span class="wiki-section__article-slug">${esc(child.slug)}</span>
       </span>
-      <i class="fa-solid fa-chevron-right wiki-section__article-arrow"></i>
-    </button>`).join('');
+      <i class="fa-solid fa-chevron-right wiki-section__article-arrow" aria-hidden="true"></i>
+    </a>`).join('');
 
   content.innerHTML = `
     <div class="wiki-section">
@@ -831,9 +833,8 @@ function renderSectionPage(groupItem) {
           <i class="${esc(groupItem.icon || 'fa-solid fa-folder')}"></i>
         </div>
         <div class="wiki-section__meta">
-          <div class="wiki-section__eyebrow">Documentation</div>
           <h1 class="wiki-section__title">${esc(groupItem.title)}</h1>
-          <div class="wiki-section__count">${groupItem.children?.length || 0} articles in this section</div>
+          <div class="wiki-section__count">${esc(groupItem.blurb || `${groupItem.children?.length || 0} pages in this section`)}</div>
         </div>
       </div>
       <div class="wiki-section__articles">${articles}</div>
@@ -2094,7 +2095,7 @@ const AdminEditor = (() => {
       finally { CONFIG.GITHUB_BRANCH = savedBranch; }
 
       // Open the PR
-      const pr = await GH.createPR(prBranch, baseBranch, msg, `Updated \`docs/${_slug}.md\`\n\n_Created via Shanios Docs inline editor._`);
+      const pr = await GH.createPR(prBranch, baseBranch, msg, `Updated \`docs/${_slug}.md\`\n\n_Created via Shani OS Docs inline editor._`);
 
       Storage.session.remove(`wdraft_${_slug}`);
       setStatus('PR opened', 'ok');

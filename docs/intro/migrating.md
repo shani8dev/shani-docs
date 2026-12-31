@@ -1,6 +1,7 @@
 ---
 title: Migrating from Traditional Linux
-section: Introduction
+section: Start Here
+order: 60
 updated: 2026-08-28
 ---
 

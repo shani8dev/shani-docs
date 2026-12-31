@@ -1,6 +1,7 @@
 ---
 title: Traefik
-section: Self-Hosting & Servers
+section: Self-Hosted Networking
+order: 270
 updated: 2026-08-28
 ---
 

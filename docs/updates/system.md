@@ -1,6 +1,7 @@
 ---
 title: System Updates
-section: Updates & Config
+section: Updates & Recovery
+order: 10
 updated: 2026-12-31
 ---
 

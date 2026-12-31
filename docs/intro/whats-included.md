@@ -1,6 +1,7 @@
 ---
 title: What's Included
-section: Introduction
+section: Start Here
+order: 30
 updated: 2026-08-28
 ---
 

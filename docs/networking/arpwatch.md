@@ -1,6 +1,7 @@
 ---
 title: arpwatch (ARP Monitor)
-section: Networking
+section: Network Services
+order: 160
 updated: 2026-08-28
 ---
 

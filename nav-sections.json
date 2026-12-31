@@ -1,0 +1,87 @@
+[
+  {
+    "title": "Start Here",
+    "icon": "fa-solid fa-compass",
+    "blurb": "What Shani OS is, how it compares, and moving over from another system."
+  },
+  {
+    "title": "Install",
+    "icon": "fa-solid fa-download",
+    "blurb": "Check your computer, write the USB stick, install, and set up the first sign-in."
+  },
+  {
+    "title": "Updates & Recovery",
+    "icon": "fa-solid fa-rotate",
+    "blurb": "Update, roll back, back up, and get a broken system running again."
+  },
+  {
+    "title": "Help",
+    "icon": "fa-solid fa-life-ring",
+    "blurb": "Fixes for common problems, short answers, and a command cheatsheet."
+  },
+  {
+    "title": "Apps & Gaming",
+    "icon": "fa-solid fa-box-open",
+    "blurb": "Install apps from Flathub and other sources, play games, run Windows and Android apps."
+  },
+  {
+    "title": "Your System",
+    "icon": "fa-solid fa-sliders",
+    "blurb": "Hardware, sound, graphics, power, printing, users and everyday settings."
+  },
+  {
+    "title": "Network & Sharing",
+    "icon": "fa-solid fa-wifi",
+    "blurb": "Wi-Fi, Bluetooth, your phone, VPNs, file sharing, remote access and the firewall."
+  },
+  {
+    "title": "Security & Privacy",
+    "icon": "fa-solid fa-shield-halved",
+    "blurb": "Disk encryption, Secure Boot, TPM unlock, fingerprints, and checking the system."
+  },
+  {
+    "title": "Development & Containers",
+    "icon": "fa-solid fa-code",
+    "blurb": "Toolchains, AI coding tools, containers, and building packages for Shani OS."
+  },
+  {
+    "title": "How It Works",
+    "icon": "fa-solid fa-layer-group",
+    "blurb": "The two system slots, the read-only system, the boot chain and the build."
+  },
+  {
+    "title": "Network Services",
+    "icon": "fa-solid fa-server",
+    "blurb": "Daemons in the image: web, DNS, mail, directory, monitoring and UPS."
+  },
+  {
+    "title": "Networking Explained",
+    "icon": "fa-solid fa-diagram-project",
+    "blurb": "The ideas behind it: IP, routing, firewalls and container networks."
+  },
+  {
+    "title": "Self-Hosted Apps",
+    "icon": "fa-solid fa-house-laptop",
+    "blurb": "Run your own files, media, notes, mail, home automation and AI."
+  },
+  {
+    "title": "Self-Hosted Networking",
+    "icon": "fa-solid fa-network-wired",
+    "blurb": "Reverse proxies, ad-blocking DNS, VPN servers and network management."
+  },
+  {
+    "title": "Databases, DevOps & Monitoring",
+    "icon": "fa-solid fa-database",
+    "blurb": "Databases, code hosting, CI, dashboards, logs, sign-on and secrets."
+  },
+  {
+    "title": "Kubernetes & Clusters",
+    "icon": "fa-solid fa-dharmachakra",
+    "blurb": "From one node to a cluster: workloads, storage, networking and private cloud."
+  },
+  {
+    "title": "Fleets & Enterprise",
+    "icon": "fa-solid fa-building",
+    "blurb": "Deploy and look after many machines, cloud images and compliance."
+  }
+]

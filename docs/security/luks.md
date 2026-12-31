@@ -1,6 +1,7 @@
 ---
 title: LUKS Management
-section: Security
+section: Security & Privacy
+order: 20
 updated: 2026-08-28
 ---
 

@@ -1,6 +1,7 @@
 ---
 title: Snaps
-section: Software & Apps
+section: Apps & Gaming
+order: 70
 updated: 2026-08-28
 ---
 

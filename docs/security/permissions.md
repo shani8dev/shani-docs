@@ -1,6 +1,7 @@
 ---
 title: Permissions & Authorization
-section: Security
+section: Security & Privacy
+order: 100
 updated: 2026-08-28
 ---
 

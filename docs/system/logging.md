@@ -1,6 +1,7 @@
 ---
 title: Logging
-section: System
+section: Your System
+order: 160
 updated: 2026-08-28
 ---
 

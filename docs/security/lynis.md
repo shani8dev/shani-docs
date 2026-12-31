@@ -1,6 +1,7 @@
 ---
 title: Lynis (Security Auditing)
-section: Security
+section: Security & Privacy
+order: 140
 updated: 2026-08-28
 ---
 
