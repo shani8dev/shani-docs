@@ -416,6 +416,9 @@ ON-PAGE TOC
   font-family: var(--font-mono); font-size: 0.7rem;
   color: var(--color-accent); font-weight: 700;
 }
+/* a long title wraps under its own words, not under its number */
+.doc-toc__item--h2 > .doc-toc__link { padding-left: 1.5rem; text-indent: -1.5rem; }
+.doc-toc__item--h2 > .doc-toc__link::before { display: inline-block; width: 1.5rem; text-indent: 0; }
 .doc-toc__item--h3 { padding-left: 1rem; }
 .doc-toc__item--h3 > .doc-toc__link::before {
   content: "— ";

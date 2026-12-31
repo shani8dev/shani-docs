@@ -9,14 +9,14 @@ updated: 2026-12-31
 
 How to install Shani OS, use it, keep it healthy, and how it works underneath.
 
-Shani OS is an **immutable Linux desktop** built on Arch Linux. The OS core is permanently read-only — nothing running on your machine can modify it, not even root. It always keeps two complete, bootable copies of the OS on disk. You run on one; updates are prepared on the other. When you're ready, reboot into the new one. If anything goes wrong, reboot back. It ships in three desktop editions with install ISOs — **Niri** (the default: Shani Shell and the Chronoa assistant), **GNOME**, and **KDE Plasma** — plus **COSMIC**, **Kiosk** and headless **Server** profiles built as base images. It works out of the box with no post-install tweaking required.
+Shani OS is an **immutable Linux desktop** built on Arch Linux: the system itself is read-only while you use it, updates arrive whole, and you can always go back to the version before. It works out of the box, with no setup after installing.
 
 ## Common Tasks
 
 Start with what you came to do:
 
 - **[Install an app](software/flatpak)** — open the **Software** app and search; that is the normal way. The terminal commands on that page are optional.
-- **[Print a document](system/printing)** — Settings → Printers → Add Printer.
+- **[Print a document](system/printing)** — **Settings › Connections › Printers**, then add your printer.
 - **[Back up your files](system/backup)** — set up a backup drive in the Backup app.
 - **[Share files with other computers](networking/samba)** or **[connect to Wi-Fi](networking/wireless)**.
 - **[Set up email](servers/mail)** — the Mail app talks to your provider; **[send and receive texts](networking/kdeconnect)** with Shani Link.
